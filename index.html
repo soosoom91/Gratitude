@@ -21,7 +21,7 @@
    COLOUR near-white ground, charcoal ink, one chosen accent used only for the title rule, numbers and buttons
    TYPE Pretendard by default; other Korean faces selectable
    LAYOUT one centred 600px column; fixed bottom tab bar */
-:root{color-scheme:light dark;--f:"Gowun Dodum";--fs:1;--m:#5f6d53;--bgL:#f3f4ef;--cardL:#fbfbf8;--inkL:#262a22;--softL:#6a6f64;--lineL:#dfe2d6;--btnL:#e3e7da;--btnInkL:#4a5641;
+:root{color-scheme:light;--f:"Gowun Dodum";--fs:1;--m:#5f6d53;--bgL:#f3f4ef;--cardL:#fbfbf8;--inkL:#262a22;--softL:#6a6f64;--lineL:#dfe2d6;--btnL:#e3e7da;--btnInkL:#4a5641;
 --bg:light-dark(var(--bgL),color-mix(in srgb,var(--m) 6%,#141414));--card:light-dark(var(--cardL),color-mix(in srgb,var(--m) 8%,#1c1c1c));--ink:light-dark(var(--inkL),#ecebe8);--soft:light-dark(var(--softL),#9b9a96);--line:light-dark(var(--lineL),color-mix(in srgb,var(--m) 18%,#2c2c2c));--mark:light-dark(var(--m),color-mix(in srgb,var(--m) 65%,#fff));--btn:light-dark(var(--btnL),color-mix(in srgb,var(--m) 24%,#1c1c1c));--btnInk:light-dark(var(--btnInkL),color-mix(in srgb,var(--m) 45%,#fff));--a:var(--mark)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -302,6 +302,9 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
     <details class="sec" name="set"><summary><span class="t">색</span><em id="sumTheme"></em><svg class="ln chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody">
       <div class="swatches" id="themes"></div>
     </div></details>
+    <details class="sec" name="set"><summary><span class="t">어두운 화면</span><em id="sumDark"></em><svg class="ln chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody">
+      <div class="seg" id="darkSeg"><button type="button" data-d="off">끄기</button><button type="button" data-d="on">켜기</button></div><p class="note">켜면 휴대폰 설정과 상관없이 어두운 화면으로 보입니다.</p>
+    </div></details>
     <details class="sec" name="set"><summary><span class="t">글씨체</span><em id="sumFont"></em><svg class="ln chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></summary><div class="sbody">
       <div class="fonts" id="fonts"></div>
     </div></details>
@@ -417,15 +420,15 @@ const FONTS=[
  {k:'hand',n:'손글씨',d:'노트에 쓴 듯이',f:'Gaegu',q:'Gaegu:wght@400;700',s:1.14},
  {k:'pen',n:'펜글씨',d:'펜으로 쓴 듯이',f:'Nanum Pen Script',q:'Nanum+Pen+Script',s:1.3}];
 const furl=f=>f.u||`https://fonts.googleapis.com/css2?family=${f.q}&display=swap`;
-let prefs={theme:'khaki',font:'dodum',cal:'dot',size:'m',q:'on'};
+let prefs={theme:'khaki',font:'dodum',cal:'dot',size:'m',q:'on',dark:'off'};
 const SIZES={s:.92,m:1,l:1.1};
-function takePrefs(p){if(!p)return;if(THEMES.some(t=>t.k===p.theme))prefs.theme=p.theme;if(FONTS.some(f=>f.k===p.font))prefs.font=p.font;if(p.cal==='dot'||p.cal==='photo')prefs.cal=p.cal;if(p.size in SIZES)prefs.size=p.size;if(p.q==='on'||p.q==='off')prefs.q=p.q}
+function takePrefs(p){if(!p)return;if(THEMES.some(t=>t.k===p.theme))prefs.theme=p.theme;if(FONTS.some(f=>f.k===p.font))prefs.font=p.font;if(p.cal==='dot'||p.cal==='photo')prefs.cal=p.cal;if(p.size in SIZES)prefs.size=p.size;if(p.q==='on'||p.q==='off')prefs.q=p.q;if(p.dark==='on'||p.dark==='off')prefs.dark=p.dark}
 try{takePrefs(JSON.parse(ls.get(PREF)||'{}'))}catch(e){}
 
-function applyPrefs(){const t=THEMES.find(x=>x.k===prefs.theme)||THEMES[0];const f=FONTS.find(x=>x.k===prefs.font)||FONTS[0];const r=document.documentElement.style;
+function applyPrefs(){const t=THEMES.find(x=>x.k===prefs.theme)||THEMES[0];const f=FONTS.find(x=>x.k===prefs.font)||FONTS[0];const r=document.documentElement.style;document.documentElement.dataset.theme=prefs.dark==='on'?'dark':'light';
   [['--bgL',t.bg],['--cardL',t.card],['--inkL',t.ink],['--softL',t.soft],['--lineL',t.line],['--m',t.m],['--btnL',t.btn],['--btnInkL',t.bi]].forEach(([k,v])=>r.setProperty(k,v));r.setProperty('--f',`"${f.f}"`);r.setProperty('--fs',f.s*SIZES[prefs.size]);
   if($('fontLink').href!==furl(f))$('fontLink').href=furl(f);
-  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=getComputedStyle(document.body||document.documentElement).backgroundColor}
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=prefs.dark==='on'?'#'+[1,3,5].map(i=>Math.round(parseInt(t.m.slice(i,i+2),16)*.06+20*.94).toString(16).padStart(2,'0')).join(''):t.bg}
 applyPrefs();
 
 let entries={};let col=null,prefDoc=null;let cur=today();let photo='';let view=now4();view.setDate(1);let selDay=null;let kwRange='week';
@@ -613,18 +616,20 @@ function loadPreviews(){if(previewLoaded)return;previewLoaded=true;const l=docum
   if(!FONTS.some(f=>f.u===$('fontLink').href)){const p=document.createElement('link');p.rel='stylesheet';p.href=FONTS[0].u;document.head.appendChild(p)}}
 function renderSums(){const t=THEMES.find(x=>x.k===prefs.theme)||THEMES[0],f=FONTS.find(x=>x.k===prefs.font)||FONTS[0];
   $('sumTheme').innerHTML=`<i style="background:${t.m}"></i>${esc(t.n)}`;$('sumFont').textContent=f.n;$('sumSize').textContent={s:'작게',m:'보통',l:'크게'}[prefs.size];
-  $('sumQ').textContent=prefs.q==='on'?'보이기':'숨기기';$('sumCal').textContent=prefs.cal==='photo'?'사진':'점';
+  $('sumQ').textContent=prefs.q==='on'?'보이기':'숨기기';$('sumDark').textContent=prefs.dark==='on'?'켜짐':'꺼짐';$('sumCal').textContent=prefs.cal==='photo'?'사진':'점';
   $('sumLock').textContent=ls.get(PINK)?'켜짐':'꺼짐';$('sumStore').textContent=col?'계정에 저장':'이 기기';
   const d=bkAgo();$('sumBk').textContent=d===null?'안 함':d===0?'오늘':`${d}일 전`}
 function renderPrefs(){renderSums();
   [...$('calStyle').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===prefs.cal));
   [...$('sizeSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===prefs.size));
   [...$('qSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===prefs.q));
+  [...$('darkSeg').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===prefs.dark));
   $('themes').innerHTML=THEMES.map(t=>`<button class="sw" type="button" data-t="${t.k}" aria-pressed="${t.k===prefs.theme}"><i style="background:${t.bg}"><b style="background:${t.m}"></b></i>${t.n}</button>`).join('');
   $('fonts').innerHTML=FONTS.map(f=>`<button class="fo" type="button" data-f="${f.k}" aria-pressed="${f.k===prefs.font}"><b style="font-family:'${f.f}',sans-serif;font-size:${Math.round(19*f.s)}px">오늘도 감사합니다.</b><span>${f.n} · ${f.d}</span></button>`).join('')}
 async function savePrefs(){ls.set(PREF,JSON.stringify(prefs));applyPrefs();renderPrefs();if(prefDoc){try{await prefDoc.set({...prefs,updatedAt:Date.now()})}catch(e){}}}
 $('themes').addEventListener('click',ev=>{const b=ev.target.closest('[data-t]');if(b){prefs.theme=b.dataset.t;savePrefs()}});
 $('sizeSeg').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(b){prefs.size=b.dataset.s;savePrefs()}});
+$('darkSeg').addEventListener('click',ev=>{const b=ev.target.closest('[data-d]');if(b){prefs.dark=b.dataset.d;savePrefs()}});
 $('qSeg').addEventListener('click',ev=>{const b=ev.target.closest('[data-q]');if(b){prefs.q=b.dataset.q;savePrefs();renderQ()}});
 $('calStyle').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(b){prefs.cal=b.dataset.c;savePrefs()}});
 $('fonts').addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(b){prefs.font=b.dataset.f;savePrefs()}});
