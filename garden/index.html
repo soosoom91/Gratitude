@@ -112,14 +112,50 @@ h3{font-size:16px;margin:18px 0 8px;font-weight:700}
 .tg[aria-checked=true] i{background:var(--acc)}
 .tg[aria-checked=true] i::after{transform:translateX(18px)}
 .danger{margin-top:10px;width:100%;min-height:46px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--red);font-weight:600;cursor:pointer}
-#load{position:fixed;inset:0;display:grid;place-items:center;font-size:15px;color:#d8d2c8;pointer-events:none;transition:opacity .8s}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 45%,#3a332c,#1f1b18);color:#e8e2d8;pointer-events:none;transition:opacity 1s}
+#load div{display:grid;justify-items:center;gap:6px;text-align:center}
+#load b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+#load span{font-size:14px;color:#b5ad9f}
+#load span::after{content:"";display:block;width:120px;height:3px;margin:12px auto 0;border-radius:2px;background:linear-gradient(90deg,transparent,#9bc58a,transparent) 0 0/60% 100% no-repeat,rgba(255,255,255,.12);animation:ld 1.4s ease-in-out infinite}
+@keyframes ld{from{background-position:-80% 0,0 0}to{background-position:180% 0,0 0}}
+.welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(20,16,12,.35);backdrop-filter:blur(2px)}
+.wc{width:min(440px,100%);padding:26px 24px 22px;border-radius:30px;background:var(--solid);box-shadow:0 30px 80px rgba(0,0,0,.3);display:grid;gap:14px;animation:pop .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.wc h1{margin:0;font-size:30px;line-height:1.1;font-weight:800;letter-spacing:-.035em}
+.wc p{margin:0;color:var(--soft);font-size:16px}
+.wc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.wc li{display:flex;align-items:center;gap:12px;font-size:15px}
+.wc li svg{flex:none;width:36px;height:36px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.wc li b{font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 6px 12px;border-radius:20px;border:0;background:var(--chip);cursor:pointer;text-align:center;transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card .ring{width:54px;height:54px}
+.card strong{font-size:15px;font-weight:650;line-height:1.25}
+.card small{font-size:13px;line-height:1.3;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.card .mini{display:block;width:60%;height:5px;margin-top:4px;border-radius:3px;background:var(--line);overflow:hidden}
+.card .mini i{display:block;height:100%;border-radius:3px;background:var(--water)}
+.card b.f{position:absolute;top:10px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hint{margin:0;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:8px}
+.tip{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--acc) 10%,transparent);font-size:14px;line-height:1.5}
+.tip svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--acc)}
 @media(min-width:900px){.sheet{left:auto;right:24px;transform:none;bottom:24px;width:400px}.toast{left:calc(50% - 212px)}}
 @media(max-height:700px){.sheet{gap:9px;padding:10px 14px 12px}.hd h2{font-size:21px}.btn{min-height:44px}.tl{height:36px}.row{min-height:48px}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="큰 창과 커튼, 크리스마스 트리가 있는 거실 창가의 나무 선반 위 화분 세 개. 끌어서 둘러보고, 화분을 눌러 가까이 볼 수 있어요."></canvas>
-<div id="load">창가를 준비하는 중…</div>
+<div id="load"><div><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M24 40V24" stroke="#9bc58a" stroke-width="2.4" stroke-linecap="round"/><path d="M24 26c0-7 5-11 12-11 0 7-5 11-12 11Z" fill="#7fb36b"/><path d="M24 29c0-6-4-9-10-9 0 6 4 9 10 9Z" fill="#9bc58a"/></svg><b>작은 창가 정원</b><span>창가를 준비하는 중</span></div></div>
+<div class="welcome" id="welcome" hidden><div class="wc" role="dialog" aria-labelledby="wT">
+  <h1 id="wT">작은 창가 정원</h1>
+  <p>창가 선반의 빈 화분에 바질, 루꼴라, 방울토마토 씨앗을 심어 보세요. 실제 작물이 자라는 시간을 바탕으로, 매일 조금씩 자라요.</p>
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20v-7M12 13c0-4 3-6 7-6 0 4-3 6-7 6ZM12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/></svg><span><b>화분을 눌러</b> 가까이 다가가 씨앗을 심어요</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5c-3 4.4-5.5 7.4-5.5 10.7a5.5 5.5 0 0 0 11 0C17.5 10.9 15 7.9 12 3.5Z"/></svg><span><b>하루 한 번</b> 흙이 마르지 않게 물을 줘요</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M8.3 15.7 18 5M15.7 15.7 6 5"/></svg><span><b>다 자라면</b> 거둬서 수확 기록에 모아요</span></li>
+  </ul>
+  <button class="btn pri" id="wGo" type="button">창가로 가기</button>
+</div></div>
 <header class="top">
   <div class="brand"><b>작은 창가 정원</b><span id="clock"></span></div>
   <div class="tools">
@@ -147,15 +183,23 @@ h3{font-size:16px;margin:18px 0 8px;font-weight:700}
   <p class="note">첫 수확까지 걸리는 대략적인 날짜예요.</p>
   <h3>장식</h3>
   <button class="tg" id="treeTg" type="button" role="switch">크리스마스 트리<i></i></button>
+  <button class="tg" id="sndTg" type="button" role="switch" style="margin-top:8px">효과음<i></i></button>
   <button class="danger" id="reset" type="button">정원 처음부터 다시 시작</button>
 </dialog>
 <dialog id="dRec">
   <div class="dh"><div><h2>수확 기록</h2><p>지금까지 거둔 것들</p></div><button class="x" type="button" data-close aria-label="닫기">×</button></div>
-  <div class="tot" id="tot"></div>
+  <div class="tot" id="tot"></div><p class="note" id="careN" style="margin:-8px 0 8px"></p>
   <h3>식물에게 들려준 말</h3><ul class="notes" id="notes"></ul>
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -180,7 +224,7 @@ const SHELF={x:-.55,y:.57,z:-1.55},SLOT=[-.42,0,.42];
 const POSW=SLOT.map(dx=>[SHELF.x+dx,SHELF.y,SHELF.z]);
 const TREE={x:.82,z:-1.32};
 
-const fresh=()=>({speed:4,last:Date.now(),sel:0,view:-1,tree:true,shape:['round','box','box'],pots:[null,null,null],notes:[],tot:{basil:0,arugula:0,tomato:0}});
+const fresh=()=>({speed:4,last:Date.now(),sel:0,view:-1,tree:true,sound:true,welcomed:false,v:2,care:[],shape:['round','round','round'],pots:[null,null,null],notes:[],tot:{basil:0,arugula:0,tomato:0}});
 let S=fresh();
 
 /* ---------- growth model (ages are in plant days) ---------- */
@@ -213,6 +257,21 @@ const spots=i=>{const p=S.pots[i];if(S.shape[i]!=='box'||!p)return[0];return p.s
 
 /* ---------- UI ---------- */
 let toastT=0;
+function careTip(p){const s=SP[p.sp],a=p.age;
+  if(p.sp==='basil')return a<s.germ?'바질 씨앗은 따뜻한 곳(20~25℃)에서 잘 깨어나요. 흙이 마르지 않게 지켜봐 주세요.':a<s.germ+8?'떡잎이 났어요. 햇빛이 잘 드는 창가가 가장 좋아요.':p.hv?'꽃대가 보이면 바로 따 주세요. 잎의 향과 맛이 오래가요.':'본잎이 6~8장이 되면 맨 위 순을 따 주세요. 곁가지가 늘어나 풍성해져요.';
+  if(p.sp==='arugula')return p.done?'꽃대가 올라오면 잎이 매워져요. 흙을 정리하고 새로 심을 때예요.':a<s.germ?'루꼴라는 서늘한 날씨를 좋아해서 금방 싹을 틔워요.':a<s.germ+5?'싹이 빽빽하면 조금 솎아 주세요. 남은 잎이 더 넓게 자라요.':'잎이 10cm쯤 자라면 겉잎부터 잘라 드세요. 속잎이 계속 자라요.';
+  return a<s.germ?'토마토 씨앗은 따뜻해야 싹이 터요(24~28℃).':a<16?'줄기가 웃자라지 않도록 햇빛을 충분히 쬐어 주세요.':a<52?'줄기와 잎 사이에 나는 곁순은 따 주면 열매에 힘이 모여요.':a<60?'꽃을 살짝 흔들어 주면 꽃가루가 퍼져 열매가 잘 맺혀요.':'빨갛게 익은 것부터 따 주면 다음 열매가 잘 커요.'}
+let AC=null;
+function sfx(kind){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}
+  const a=AC,t=a.currentTime,out=a.createGain();out.connect(a.destination);
+  if(kind==='water'){const n=a.sampleRate*2,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.6+(Math.random()*2-1)*.4;d[i]=l}
+    const src=a.createBufferSource();src.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=1400;f.Q.value=.7;src.connect(f);f.connect(out);
+    const o=t+.95;out.gain.setValueAtTime(0,o);out.gain.linearRampToValueAtTime(.09,o+.25);out.gain.setValueAtTime(.09,o+1.05);out.gain.linearRampToValueAtTime(0,o+1.5);src.start(o);src.stop(o+1.6);return}
+  const notes={chime:[[784,0],[1175,.12],[1568,.24]],plant:[[523,0],[659,.1]],tap:[[988,0]]}[kind]||[];
+  for(const [fq,dl] of notes){const os=a.createOscillator(),g=a.createGain();os.type=kind==='tap'?'sine':'triangle';os.frequency.value=fq;os.connect(g);g.connect(out);
+    g.gain.setValueAtTime(0,t+dl);g.gain.linearRampToValueAtTime(kind==='tap'?.04:.07,t+dl+.015);g.gain.exponentialRampToValueAtTime(.0001,t+dl+(kind==='tap'?.15:1.2));os.start(t+dl);os.stop(t+dl+1.3)}}
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+function markCare(){const d=new Date(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(!S.care.includes(k)){S.care.push(k);S.care=S.care.slice(-400)}}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),4200)}
 const IC={
   water:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5c-3 4.4-5.5 7.4-5.5 10.7a5.5 5.5 0 0 0 11 0C17.5 10.9 15 7.9 12 3.5Z"/></svg>',
@@ -226,7 +285,10 @@ let clearArm=0;
 const segHTML=i=>`<div class="seg" role="group" aria-label="화분 모양"><button type="button" data-a="round" aria-pressed="${S.shape[i]==='round'}">둥근 화분</button><button type="button" data-a="box" aria-pressed="${S.shape[i]==='box'}">긴 화분</button></div>`;
 function ui(){$('bHome').hidden=S.view<0;
   if(S.view<0){$('talk').hidden=true;
-    $('body').innerHTML=`<p class="nx" style="color:var(--soft);font-size:14px">화분을 누르면 가까이 다가가요</p><div class="rows">${S.pots.map((p,k)=>`<button class="row" type="button" data-k="${k}"><i style="background:${GL[k].c}"></i><span><strong>${p?SP[p.sp].n:'빈 화분'}</strong><small>${p?status(p):'씨앗을 기다려요'}</small></span>${p?`<em class="mini" title="흙 촉촉함"><i style="width:${p.moist}%"></i></em>`:''}${flag(p)?'<b class="f"></b>':''}</button>`).join('')}</div>`;return}
+    const ringSVG=(f,inner)=>`<svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="var(--line)" stroke-width="3"/>${f>.01?`<circle cx="24" cy="24" r="21" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(clamp(f)*132).toFixed(1)} 132" transform="rotate(-90 24 24)"/>`:''}${inner}</svg>`;
+    $('body').innerHTML=`<p class="hint"><span>화분을 누르면 가까이 다가가요</span><span>돌본 날 ${S.care.length}일</span></p><div class="cards">${S.pots.map((p,k)=>{const m=p&&miles(p.sp),f=p?p.age/m[m.length-1][1]:0;
+      const inner=p?SP[p.sp].art.replace('<svg ','<svg x="12" y="12" width="24" height="24" '):'<path d="M24 17v14M17 24h14" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/>';
+      return`<button class="card" type="button" data-k="${k}">${ringSVG(f,inner)}<strong>${p?SP[p.sp].n:'빈 화분'}</strong><small>${p?status(p):'씨앗을 기다려요'}</small>${p?`<em class="mini"><i style="width:${p.moist}%"></i></em>`:''}${flag(p)?'<b class="f"></b>':''}</button>`}).join('')}</div>`;return}
   const i=S.view,p=S.pots[i];
   const tabs=`<div class="tabs">${S.pots.map((q,k)=>`<button class="tab" type="button" data-k="${k}" aria-pressed="${k===i}"><i style="background:${GL[k].c}"></i>${q?SP[q.sp].n:'빈 화분'}${flag(q)?'<b></b>':''}</button>`).join('')}</div>`;
   if(!p){$('body').innerHTML=`${tabs}<div class="hd"><div><h2>빈 화분</h2><p>보슬보슬한 흙이 담겨 있어요</p></div>${segHTML(i)}</div><button class="btn pri" type="button" data-a="plant">${IC.seed}씨앗 심기</button>`;$('talk').hidden=true;return}
@@ -234,6 +296,7 @@ function ui(){$('bHome').hidden=S.view<0;
   const tl=`<div class="tl" aria-hidden="true"><div class="tr"></div><div class="fl" style="width:${clamp(p.age/last)*100}%"></div>${m.map(([n,a],j)=>`<div class="m ${p.age>=a?'ok':''}" style="left:${a/last*100}%"></div><div class="lb ${j===m.length-1?'end':''}" style="left:${a/last*100}%">${n}</div>`).join('')}</div>`;
   const rd=ready(p);
   $('body').innerHTML=`${tabs}<div class="hd"><div><h2>${s.n}<em>${s.la}</em></h2><p>${status(p)} · 심은 지 ${days}일째</p></div></div>${tl}<p class="nx">${nextText(p)}</p>
+  <p class="tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20v-7M12 13c0-4 3-6 7-6 0 4-3 6-7 6ZM12 15c0-3-2-5-6-5 0 3 2 5 6 5Z"/></svg><span>${careTip(p)}</span></p>
   <div class="ms"><span>흙</span><div class="bar"><i style="width:${p.moist}%"></i></div><b>${moistWord(p.moist)}</b></div>
   ${p.done?`<button class="btn pri" type="button" data-a="clear2">${IC.seed}화분 비우고 새로 심기</button>`:
   `<div class="acts"><button class="btn" type="button" data-a="water">${IC.water}물 주기</button><button class="btn" type="button" data-a="talk">${IC.talk}말 걸기</button><button class="btn ${rd?'pri':''}" type="button" data-a="harvest" ${rd?'':'disabled'}>${IC.cut}수확</button></div>`}
@@ -247,14 +310,27 @@ if(!T){$('load').textContent='3D를 불러오지 못했어요. 네트워크를 �
 let R;
 try{R=new T.WebGLRenderer({canvas:$('c'),antialias:true})}catch(e){$('load').textContent='이 기기에서는 3D 화면을 열 수 없어요.';return}
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.setClearColor(0x2a2622);
+let composer=null,bloom=null,outPass=null,EXPO=1;
+try{if(T.EffectComposer&&T.UnrealBloomPass&&T.RenderPass&&T.ShaderPass){
+  const rt=new T.WebGLRenderTarget(2,2,{type:T.HalfFloatType,samples:R.capabilities.isWebGL2?4:0});
+  composer=new T.EffectComposer(R,rt);
+  bloom=new T.UnrealBloomPass(new T.Vector2(256,256),.4,.45,.95);
+  outPass=new T.ShaderPass({uniforms:{tDiffuse:{value:null},toneMappingExposure:{value:1},vig:{value:.22}},
+    vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'#include <common>\n#include <tonemapping_pars_fragment>\nuniform sampler2D tDiffuse;uniform float vig;varying vec2 vUv;void main(){vec4 c=texture2D(tDiffuse,vUv);c.rgb=ACESFilmicToneMapping(c.rgb);vec2 d=vUv-.5;c.rgb*=1.-vig*dot(d,d)*2.2;gl_FragColor=LinearTosRGB(vec4(c.rgb,1.));}'});
+  outPass.material.toneMapped=false;
+  composer.addPass(new T.RenderPass(null,null));composer.addPass(bloom);composer.addPass(outPass)}}catch(e){composer=null}
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(40,1,.05,40);
+if(composer){composer.passes[0].scene=scene;composer.passes[0].camera=cam}
+try{if(T.RoomEnvironment){const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;pm.dispose()}}catch(e){}
+let envK=-1;function setEnv(k){envK=k;scene.traverse(o=>{const m=o.material;if(m&&m.isMeshStandardMaterial&&!m.userData.keepEnv)m.envMapIntensity=k})}
 const C=(a,b,t)=>'#'+new T.Color(a).lerp(new T.Color(b),t).getHexString();
 const hemi=new T.HemisphereLight(0xffffff,0x8a7a68,.5);scene.add(hemi);
 const sun=new T.DirectionalLight(0xffffff,2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.5,far:14});sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sun.shadow.radius=6;sun.target.position.set(-.4,.3,-1);scene.add(sun,sun.target);
 const down1=new T.SpotLight(0xffd7a8,0,5,.7,.6,1.5);down1.position.set(SHELF.x,2.55,-1.05);down1.target.position.set(SHELF.x,SHELF.y,SHELF.z);down1.castShadow=true;down1.shadow.mapSize.set(1024,1024);down1.shadow.bias=-.0004;scene.add(down1,down1.target);
 const down2=new T.SpotLight(0xffd2a0,0,6,.9,.8,1.5);down2.position.set(.2,2.55,.6);down2.target.position.set(.2,0,.4);scene.add(down2,down2.target);
-const treeLight=new T.PointLight(0xffc97a,0,3.6,2);const needleM=new T.MeshStandardMaterial({color:'#ffffff',roughness:.9,emissive:'#ffcf80',emissiveIntensity:0});treeLight.position.set(TREE.x,1.05,TREE.z+.15);scene.add(treeLight);
+const treeLight=new T.PointLight(0xffc97a,0,3.6,2);const needleM=new T.MeshStandardMaterial({color:'#ffffff',roughness:.85,emissive:'#ffcf80',emissiveIntensity:0});treeLight.position.set(TREE.x,1.05,TREE.z+.15);scene.add(treeLight);
 
 function canvasTex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...rep)}return t}
 const woodDraw=(base,dark,light)=>(g,w,h)=>{const r=rng(9);g.fillStyle=base;g.fillRect(0,0,w,h);
@@ -269,13 +345,13 @@ const floorTex=canvasTex(1024,1024,(g,w,h)=>{const r=rng(21),rows=8,rh=h/rows;
 /* ---------- room ---------- */
 const M=(c,r=.9,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:r},o));
 const box=(w,h,d,m,x,y,z,cast=true)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;scene.add(o);return o};
-const floor=new T.Mesh(new T.PlaneGeometry(14,14),M('#ffffff',.75,{map:floorTex}));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,3);floor.receiveShadow=true;scene.add(floor);
+const floor=new T.Mesh(new T.PlaneGeometry(16,16),M('#ffffff',.75,{map:floorTex}));floor.rotation.x=-Math.PI/2;floor.position.set(0,0,3);floor.receiveShadow=true;scene.add(floor);
 const wallM=M('#e6e0d6',.95),frameM=M('#d6d0c6',.6),ceilM=M('#f1ede6',1);
 const WIN={x0:-2.5,x1:.35,y0:.4,y1:2.3},WZ=-2;
 box(4,2.7,.12,wallM,WIN.x0-2,1.35,WZ-.06);box(2.4,2.7,.12,wallM,WIN.x1+1.2,1.35,WZ-.06);
 box(WIN.x1-WIN.x0,WIN.y0,.12,wallM,(WIN.x0+WIN.x1)/2,WIN.y0/2,WZ-.06);box(WIN.x1-WIN.x0,2.7-WIN.y1,.12,wallM,(WIN.x0+WIN.x1)/2,(2.7+WIN.y1)/2,WZ-.06);
-box(.12,2.7,7,wallM,2.36,1.35,1.4);
-const ceil=new T.Mesh(new T.PlaneGeometry(14,8),ceilM);ceil.rotation.x=Math.PI/2;ceil.position.set(0,2.7,1.5);scene.add(ceil);
+box(.12,2.7,16,wallM,2.36,1.35,6);
+const ceil=new T.Mesh(new T.PlaneGeometry(16,16),ceilM);ceil.rotation.x=Math.PI/2;ceil.position.set(0,2.7,5);scene.add(ceil);
 box(4.9,.16,.25,M('#ece7df',.9),-.15,2.62,WZ+.13,false);
 for(const [x,y,w,h] of[[WIN.x0,(WIN.y0+WIN.y1)/2,.07,WIN.y1-WIN.y0],[WIN.x1,(WIN.y0+WIN.y1)/2,.07,WIN.y1-WIN.y0],[(WIN.x0+WIN.x1)/2,WIN.y0,WIN.x1-WIN.x0,.07],[(WIN.x0+WIN.x1)/2,WIN.y1,WIN.x1-WIN.x0,.07],[-1.05,(WIN.y0+WIN.y1)/2,.06,WIN.y1-WIN.y0]])box(w,h,.1,frameM,x,y,WZ);
 box(WIN.x1-WIN.x0+.1,.04,.16,frameM,(WIN.x0+WIN.x1)/2,WIN.y0-.02,WZ+.06);
@@ -322,21 +398,22 @@ let fairyA,fairyB;
   const trunk=new T.Mesh(new T.CylinderGeometry(.035,.045,.4,12),M('#5d4634',.9));trunk.position.y=.2;treeG.add(trunk);
   const tiers=[];
   for(let k=0;k<12;k++){const t=k/11,y=.3+t*1.62,rad=.6*(1-t*.92)+.03,h=.34*(1-t*.3);
-    const g=new T.ConeGeometry(rad*.9,h,24,2,true);
-    const m=new T.Mesh(g,M('#3c5a44',1,{side:T.DoubleSide}));m.position.y=y;m.castShadow=true;treeG.add(m);tiers.push([y,rad,h])}
-  const NB=3000,ng=new T.ConeGeometry(.026,.1,6);ng.translate(0,.05,0);
-  const needles=new T.InstancedMesh(ng,needleM,NB),q=new T.Quaternion(),up=new T.Vector3(0,1,0),dir=new T.Vector3(),mx=new T.Matrix4(),col=new T.Color(),sc=new T.Vector3();
-  for(let i=0;i<NB;i++){const [y,rad,h]=tiers[Math.floor(Math.pow(r(),.85)*tiers.length)],u=r(),a=r()*Math.PI*2,rr=rad*(1-u)*.88;
-    dir.set(Math.cos(a),-.25-r()*.35+u*.5,Math.sin(a)).normalize();q.setFromUnitVectors(up,dir);const s2=.7+r()*.7;sc.set(s2,s2*(1-u*.3),s2);
+    const g=new T.ConeGeometry(rad*.8,h,24,2,true);
+    const m=new T.Mesh(g,M('#2a4331',1,{side:T.DoubleSide}));m.position.y=y;m.castShadow=true;treeG.add(m);tiers.push([y,rad,h])}
+  const NB=7000,ng=new T.SphereGeometry(1,6,3);ng.scale(.016,.066,.007);ng.translate(0,.055,0);
+  const needles=new T.InstancedMesh(ng,needleM,NB),q=new T.Quaternion(),qr=new T.Quaternion(),up=new T.Vector3(0,1,0),dir=new T.Vector3(),mx=new T.Matrix4(),col=new T.Color(),sc=new T.Vector3();
+  for(let i=0;i<NB;i++){const [y,rad,h]=tiers[Math.floor(Math.pow(r(),.85)*tiers.length)],u=r(),a=r()*Math.PI*2,outer=i%3===0,rr=rad*(1-u)*(outer?.97:.8);
+    dir.set(Math.cos(a),-.18-r()*.32+u*.3,Math.sin(a)).normalize();q.setFromUnitVectors(up,dir);qr.setFromAxisAngle(dir,r()*Math.PI);q.premultiply(qr);
+    const s2=(outer?.75:1)*(.8+r()*.6)*(1-u*.25)*(.75+.35*(1-y/2));sc.set(s2,s2,s2);
     mx.compose(new T.Vector3(Math.cos(a)*rr,y-h/2+u*h,Math.sin(a)*rr),q,sc);needles.setMatrixAt(i,mx);
-    col.set(C('#35553d','#8fae8f',Math.pow(r(),1.6)));needles.setColorAt(i,col)}
+    col.set(C('#233f2c',outer?'#8fae92':'#5f7f66',Math.pow(r(),outer?1.3:2)));needles.setColorAt(i,col)}
   needles.castShadow=true;treeG.add(needles);
   const pts=[[],[]];
-  for(let i=0;i<1300;i++){const [y,rad,h]=tiers[Math.floor(Math.pow(r(),.8)*tiers.length)],u=r(),a=r()*Math.PI*2,rr=rad*(1-u)*1.08+.03;pts[i%2].push(Math.cos(a)*rr,y-h/2+u*h,Math.sin(a)*rr)}
+  for(let i=0;i<1800;i++){const [y,rad,h]=tiers[Math.floor(Math.pow(r(),.8)*tiers.length)],u=r(),a=r()*Math.PI*2,rr=rad*(1-u)*1.0+.035;pts[i%2].push(Math.cos(a)*rr,y-h/2+u*h,Math.sin(a)*rr)}
   const dot=canvasTex(64,64,g=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,240,200,.85)');gr.addColorStop(1,'rgba(255,220,150,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)});
-  [fairyA,fairyB]=pts.map(a=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));const o=new T.Points(g,new T.PointsMaterial({size:.11,map:dot,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:'#ffe0a0'}));treeG.add(o);return o});
-  const pearl=new T.MeshPhysicalMaterial({color:'#f4f1ea',roughness:.25,clearcoat:1,clearcoatRoughness:.1,sheen:1,sheenColor:new T.Color('#ffffff')});
-  const clear=new T.MeshPhysicalMaterial({color:'#e9eef0',roughness:.12,metalness:.25,clearcoat:1});
+  [fairyA,fairyB]=pts.map(a=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));const o=new T.Points(g,new T.PointsMaterial({size:.11,map:dot,transparent:true,depthWrite:false,blending:T.AdditiveBlending,color:'#ffe0a0'}));o.material.color.setRGB(2.4,1.85,1.1);treeG.add(o);return o});
+  const pearl=new T.MeshPhysicalMaterial({color:'#f6f3ec',roughness:.3,clearcoat:1,clearcoatRoughness:.1,emissive:'#5a4a36',emissiveIntensity:.35});pearl.userData.keepEnv=1;
+  const clear=new T.MeshPhysicalMaterial({color:'#eef2f2',roughness:.15,metalness:.1,clearcoat:1,emissive:'#4a4032',emissiveIntensity:.3});clear.userData.keepEnv=1;
   for(let i=0;i<20;i++){const [y,rad,h]=tiers[1+Math.floor(r()*(tiers.length-2))],u=.15+r()*.5,a=r()*Math.PI*2,rr=rad*(1-u)*1.08+.02,s=.04+r()*.025;
     const o=new T.Mesh(new T.SphereGeometry(s,20,14),i%3?pearl:clear);o.position.set(Math.cos(a)*rr,y-h/2+u*h-.02,Math.sin(a)*rr);o.castShadow=true;treeG.add(o)}
   const sk=new T.CircleGeometry(.72,64),sp=sk.attributes.position;for(let i=1;i<sp.count;i++){const n=1+(r()-.5)*.08;sp.setXY(i,sp.getX(i)*n,sp.getY(i)*n)}
@@ -460,7 +537,7 @@ const can=new T.Group();{const enamel=new T.MeshStandardMaterial({color:'#9db3a6
   const h=new T.Mesh(new T.TorusGeometry(.045,.0055,8,24,Math.PI),enamel);h.position.set(-.02,.1,0);h.castShadow=true;can.add(h);
   const hb=new T.Mesh(new T.TorusGeometry(.03,.005,8,20,Math.PI*1.1),enamel);hb.position.set(-.058,.06,0);hb.rotation.z=Math.PI*.55;can.add(hb)}
 const tip=new T.Object3D();tip.position.set(.152,.125,0);can.add(tip);
-const CAN0={p:new T.Vector3(SHELF.x+.38,.215,SHELF.z+.02),ry:-.4};can.position.copy(CAN0.p);can.rotation.y=CAN0.ry;scene.add(can);
+const CAN0={p:new T.Vector3(SHELF.x+.38,.215,SHELF.z+.02),ry:-.4};can.position.copy(CAN0.p);can.rotation.y=CAN0.ry;can.scale.setScalar(.85);scene.add(can);
 
 /* time of day: hour, sky top, sky bottom, buildings, sun colour, sun strength, hemi sky, hemi ground, hemi strength, interior lights, night */
 const KF=[[0,'#0b1230','#26304f','#1a1f30','#9db0ff',.15,'#3a4060','#2a2420',.28,1,1],[5,'#1b2245','#4b4a6c','#2a2c3e','#b8b6e0',.2,'#4a4f6a','#2a2420',.3,.9,1],[6.5,'#efc0aa','#f6e0cc','#a7a3b0','#ffb88c',1.6,'#ffe2d0','#8a7a68',.5,.2,0],[10,'#b7d3e6','#eef2ee','#c4cad1','#fff3e0',2.6,'#eef3f6','#9a8a76',.6,0,0],[15.5,'#bcd4e3','#f1efe6','#c6c9cd','#fff0d8',2.4,'#eef0f0','#9a8a76',.6,0,0],[18,'#e9a98a','#f4d6bd','#8f8794','#ffa25a',1.5,'#ffd8bd','#7a6250',.45,.4,0],[19.6,'#353a66','#b98a8a','#3a3a4e','#c9a0c8',.4,'#6a6488','#2f2824',.32,.85,1],[21,'#0b1230','#26304f','#1a1f30','#9db0ff',.15,'#3a4060','#2a2420',.28,1,1],[24.01,'#0b1230','#26304f','#1a1f30','#9db0ff',.15,'#3a4060','#2a2420',.28,1,1]];
@@ -470,18 +547,18 @@ function applyTime(){const d=new Date(),h=hourOverride!=null?hourOverride:d.getH
   isNight=n(10)>.5;document.body.classList.toggle('night',isNight);
   drawOutside(c(1),c(2),c(3),n(10));
   sun.color.set(c(4));sun.intensity=n(5);hemi.color.set(c(6));hemi.groundColor.set(c(7));hemi.intensity=n(8);
-  needleM.emissiveIntensity=S.tree?lightsK*.55:0;lightsK=n(9);down1.intensity=lightsK*1.6;down2.intensity=lightsK*1.1;treeLight.intensity=S.tree?(.3+lightsK*2.2):0;
+  needleM.emissiveIntensity=S.tree?lightsK*.22:0;lightsK=n(9);down1.intensity=lightsK*1.6;down2.intensity=lightsK*.7;treeLight.intensity=S.tree?(.3+lightsK*2.2):0;
   const az=isNight?.3:((h-6)/12)*Math.PI;sun.position.set(-.4-Math.cos(az)*3,1.2+3.2*Math.max(.15,Math.sin(az)),-6.5);
-  curtainM.emissiveIntensity=isNight?.02:.12;R.toneMappingExposure=isNight?1.15:.86}
+  curtainM.emissiveIntensity=isNight?.02:.12;hemi.intensity*=.6;EXPO=isNight?.95:.82;R.toneMappingExposure=EXPO;if(Math.abs(envK-(isNight?.05:.28))>.001)setEnv(isNight?.05:.28)}
 
 /* camera */
 const cs={az:-.12,po:1.34,r:5,tg:new T.Vector3(-.1,1,-1.4)},ct={az:-.12,po:1.34,r:5,tg:new T.Vector3(-.1,1,-1.4)};
 let W=1,Hh=1,off=0,zoom=1;
 function frame(){const asp=off<0?W/Hh:W/(Hh+off),tv=Math.tan(20*Math.PI/180);
-  if(S.view<0){const wide=asp>1;ct.tg.set(wide?-.2:-.3,1.0,-1.45);ct.r=(wide?Math.max(3.9,1.6/(tv*asp)):clamp(.9/(tv*asp),4,6.2))*zoom;ct.po=1.38;ct.az=clamp(ct.az,-.5,.5);return}
+  if(S.view<0){const wide=asp>1;ct.tg.set(wide?-.12:-.1,1.02,-1.45);ct.r=(wide?Math.max(4.7,2/(tv*asp)):clamp(1.3/(tv*asp),4.6,8.4))*zoom;ct.po=1.4;ct.az=clamp(ct.az,-.5,.5);return}
   const P=pots[S.view],ps=POSW[S.view],H=P.H,w=S.shape[S.view]==='box'?.27:.2;
   const rH=(w+H*.25)/(tv*asp),rV=((H+.26)/2)/tv*1.2,wide=asp>1;ct.r=(wide?Math.max(1.1,rV*1.25):Math.max(.95,rH,rV))*zoom;ct.po=1.15;ct.tg.set(ps[0],ps[1]+.16+H*.5,ps[2]);ct.az=clamp(ct.az,-.8,.8)}
-function resize(){W=innerWidth;Hh=innerHeight;R.setSize(W,Hh,false);
+function resize(){W=innerWidth;Hh=innerHeight;R.setSize(W,Hh,false);if(composer){composer.setPixelRatio(Math.min(devicePixelRatio,2));composer.setSize(W,Hh)}
   if(W>=900){const sw=$('sheet').offsetWidth+24;cam.aspect=(W+sw)/Hh;cam.setViewOffset(W+sw,Hh,sw,0,W,Hh);off=-1}
   else{off=Math.max(0,$('sheet').offsetHeight*.9);cam.aspect=W/(Hh+off);cam.setViewOffset(W,Hh+off,0,off,W,Hh)}
   cam.updateProjectionMatrix();frame()}
@@ -496,7 +573,7 @@ function tap(e){ray.setFromCamera(new T.Vector2(e.clientX/W*2-1,-(e.clientY/Hh)*
   const hit=ray.intersectObjects(pots.map(p=>p.g).concat(treeG),true)[0];if(!hit)return;
   if(hit.object.userData.pot==null){let o=hit.object;while(o&&o!==treeG)o=o.parent;if(o===treeG&&S.tree)toast(pick(['반짝반짝, 트리 불빛이 창가까지 번져요.','올해도 수고 많았어요.','트리 아래 곰돌이가 정원을 지켜요.']));return}
   const i=hit.object.userData.pot,was=S.view===i;focus(i);const p=S.pots[i];if(!p||!was)return;
-  pots[i].wig=1;const s=SP[p.sp];
+  pots[i].wig=1;sfx('tap');const s=SP[p.sp];
   if(p.age<s.germ)toast('흙 속에서 꼼지락거리는 중이에요.');else if(p.moist<15)toast('잎이 축 처졌어요. 목이 마른가 봐요.');
   else toast(pick({basil:['손끝에 달콤한 바질 향이 묻었어요.','잎이 반들반들해요.'],arugula:['고소하고 톡 쏘는 향이 나요.','잎 가장자리가 들쭉날쭉 귀여워요.'],tomato:['줄기에서 풋풋한 토마토 향이 나요.','줄기의 잔털이 보송보송해요.']}[p.sp]))}
 function focus(i){S.view=i;if(i>=0)S.sel=i;clearArm=0;$('talk').hidden=true;ct.az=i<0?-.12:0;ui();resize();save()}
@@ -505,11 +582,11 @@ function focus(i){S.view=i;if(i>=0)S.sel=i;clearArm=0;$('talk').hidden=true;ct.a
 const tweens=[];function tween(d,f,done){tweens.push({t:0,d,f,done})}
 const drops=[],dropM=new T.MeshStandardMaterial({color:0xcfe6ff,roughness:.1,transparent:true,opacity:.8}),dropG=new T.SphereGeometry(.0028,8,6);
 let pouring=0,busy=false,dropFloor=0;
-function pour(i,then){busy=true;const P=new T.Vector3(...POSW[i]),dx=S.shape[i]==='box'?.27:.2,to=new T.Vector3(P.x-dx,P.y+.21,P.z+.03),fp=can.position.clone(),fr=can.rotation.y;dropFloor=P.y+.15;
+function pour(i,then){busy=true;const P=new T.Vector3(...POSW[i]),dx=S.shape[i]==='box'?.27:.2,to=new T.Vector3(P.x-dx*.85,P.y+.22,P.z-.07),fp=can.position.clone(),fr=can.rotation.y;dropFloor=P.y+.15;
   const lift=k=>Math.sin(k*Math.PI)*.12;
-  tween(.9,k=>{const e=sm(k);can.position.lerpVectors(fp,to,e);can.position.y+=lift(e);can.position.z+=Math.sin(e*Math.PI)*.15;can.rotation.y=lerp(fr,0,e)},()=>
+  tween(.9,k=>{const e=sm(k);can.position.lerpVectors(fp,to,e);can.position.y+=lift(e);can.position.z-=Math.sin(e*Math.PI)*.08;can.rotation.y=lerp(fr,0,e)},()=>
   tween(1.9,k=>{can.rotation.z=-.62*sm(clamp(k*3))*(k>.85?(1-k)/.15:1);can.position.x=to.x+(S.shape[i]==='box'?Math.sin(k*Math.PI*2)*.08:0);pouring=k>.18&&k<.82?1:0},()=>{pouring=0;then&&then();
-  tween(.9,k=>{const e=sm(k);can.position.lerpVectors(to,CAN0.p,e);can.position.y+=lift(e);can.position.z+=Math.sin(e*Math.PI)*.15;can.rotation.y=lerp(0,CAN0.ry,e)},()=>{busy=false})}))}
+  tween(.9,k=>{const e=sm(k);can.position.lerpVectors(to,CAN0.p,e);can.position.y+=lift(e);can.position.z-=Math.sin(e*Math.PI)*.08;can.rotation.y=lerp(0,CAN0.ry,e)},()=>{busy=false})}))}
 function bits(i,color,n){const P=pots[i],base=new T.Vector3(...POSW[i]);base.y+=P.base+P.H*.7;
   for(let k=0;k<n;k++){const m=new T.Mesh(fruitGeo,mat(color,{r:.4}));m.scale.setScalar(.007);m.position.copy(base).add(new T.Vector3((Math.random()-.5)*.12,0,(Math.random()-.5)*.08));scene.add(m);
     const s=m.position.clone(),dx=(Math.random()-.5)*.1;tween(1.1+k*.06,q=>{m.position.set(s.x+dx*q,s.y+Math.sin(q*Math.PI)*.12+q*.06,s.z);m.scale.setScalar(.007*(1-q))},()=>scene.remove(m))}}
@@ -518,18 +595,18 @@ function bits(i,color,n){const P=pots[i],base=new T.Vector3(...POSW[i]);base.y+=
 const lines={water:['흙이 촉촉해졌어요.','꿀꺽꿀꺽, 뿌리까지 스며들어요.','물방울이 반짝여요.'],seedwater:['씨앗이 물을 머금고 기지개를 켜요.','촉촉한 흙 속에서 씨앗이 부풀어요.'],
   reply:['그 말, 잎사귀에 잘 담아둘게요.','오늘 하루도 수고 많았어요.','천천히 자라도 괜찮대요.','햇살 같은 말이네요.','같이 숨 한 번 크게 쉬어요.','작은 일도 소중해요.','들려줘서 고마워요.']};
 function water(){const i=S.view,p=S.pots[i];if(!p||busy)return;if(p.moist>85){toast('흙이 아직 충분히 촉촉해요. 뿌리도 숨 쉴 틈이 필요해요.');return}
-  pour(i,()=>{p.moist=Math.min(100,p.moist+55);toast(pick(p.age<SP[p.sp].germ?lines.seedwater:lines.water));save();ui()})}
+  sfx('water');buzz(12);markCare();pour(i,()=>{p.moist=Math.min(100,p.moist+55);toast(pick(p.age<SP[p.sp].germ?lines.seedwater:lines.water));save();ui()})}
 function harvest(){const i=S.view,p=S.pots[i];if(!ready(p))return;const s=SP[p.sp],mul=spots(i).length;let n;
   if(p.sp==='tomato'){const ks=ripeTrusses(p);n=ks.reduce((a,k)=>a+fruitsIn(k),0);p.picked=ks[ks.length-1]+1;bits(i,'#d8321f',Math.min(n,8))}
   else if(p.sp==='basil'){n=(8+2*Math.min(p.hv,4))*mul;p.hv++;p.lastH=p.age;p.nextH=p.age+s.regrow;bits(i,'#5aa043',8)}
   else{n=([28,22,16][p.hv]||12)*mul;p.hv++;p.lastH=p.age;if(p.hv>=s.cuts)p.done=true;else p.nextH=p.age+s.regrow;bits(i,'#4b8a40',8)}
-  S.tot[p.sp]+=n;pots[i].key='';save();ui();
+  sfx('chime');buzz([10,40,10]);markCare();S.tot[p.sp]+=n;pots[i].key='';save();ui();
   toast(p.sp==='tomato'?`방울토마토 ${n}개를 땄어요!`:p.sp==='basil'?`바질 잎 ${n}장을 땄어요. 곁가지가 더 날 거예요.`:p.done?`루꼴라 ${n}g을 거뒀어요. 이제 꽃대가 올라오네요.`:`루꼴라 ${n}g을 거뒀어요. 다시 자랄 거예요.`)}
 function plant(sp){const i=S.view;$('dSeed').close();
   S.pots[i]={sp,age:0,moist:30,hv:0,lastH:0,nextH:SP[sp].mature,picked:0,done:false,t0:Date.now()};pots[i].key='';save();ui();
   const ps=POSW[i],seeds=[];spots(i).forEach((dx,k)=>{const m=new T.Mesh(fruitGeo,mat('#4a3424',{r:.6}));m.scale.set(.004,.003,.003);m.position.set(ps[0]+dx,ps[1]+.45,ps[2]);scene.add(m);seeds.push(m);
     tween(.7+k*.15,q=>{m.position.y=ps[1]+lerp(.45,pots[i].base+.002,q*q)})});setTimeout(()=>seeds.forEach(s=>scene.remove(s)),1600);
-  toast(`${SP[sp].n} 씨앗을 심고 흙을 살살 덮었어요. 이제 물을 주세요.`)}
+  sfx('plant');buzz(10);markCare();toast(`${SP[sp].n} 씨앗을 심고 흙을 살살 덮었어요. 이제 물을 주세요.`)}
 $('sheet').addEventListener('click',e=>{const t=e.target.closest('[data-k],[data-a]');if(!t)return;
   if(t.dataset.k!=null){focus(+t.dataset.k);return}
   const a=t.dataset.a,i=S.view;
@@ -538,7 +615,7 @@ $('sheet').addEventListener('click',e=>{const t=e.target.closest('[data-k],[data
   else if(a==='talk'){const f=$('talk');f.hidden=!f.hidden;resize();if(!f.hidden)$('talkIn').focus()}
   else if(a==='clear'||a==='clear2'){if(a==='clear'&&!clearArm){clearArm=1;ui();setTimeout(()=>{if(clearArm){clearArm=0;ui()}},3500);return}S.pots[i]=null;clearArm=0;pots[i].key='';save();ui();toast('화분을 비웠어요. 새 씨앗을 기다려요.')}});
 $('talk').addEventListener('submit',e=>{e.preventDefault();const t=$('talkIn').value.trim(),p=S.pots[S.view];if(!t||!p)return;
-  S.notes.unshift({t,d:Date.now(),sp:p.sp});S.notes=S.notes.slice(0,80);$('talkIn').value='';$('talk').hidden=true;pots[S.view].wig=1;resize();toast(pick(lines.reply));save()});
+  S.notes.unshift({t,d:Date.now(),sp:p.sp});S.notes=S.notes.slice(0,80);$('talkIn').value='';$('talk').hidden=true;pots[S.view].wig=1;markCare();sfx('tap');resize();toast(pick(lines.reply));save()});
 $('bHome').onclick=()=>focus(-1);
 
 /* dialogs */
@@ -548,15 +625,16 @@ function openSeeds(){$('seedSub').textContent=`${S.view+1}번 ${S.shape[S.view]=
   $('seeds').innerHTML=Object.entries(SP).map(([k,s])=>`<button class="pk" type="button" data-sp="${k}"><div class="art" style="background:${s.bg}">${s.art}</div><div><strong>${s.n}</strong><em>${s.la}</em><p>${s.desc}</p><p>실제: ${s.real}</p><p class="tm">${spName()}: 첫 수확까지 ${fmt(s.mature/S.speed)}</p></div></button>`).join('');
   $('seeds').querySelectorAll('.pk').forEach(b=>b.onclick=()=>plant(b.dataset.sp));$('dSeed').showModal()}
 function setUI(){$('speeds').innerHTML=SPEEDS.map(x=>`<button class="opt" type="button" role="radio" aria-checked="${x.v===S.speed}" data-v="${x.v}"><i></i><div><b>${x.n}${x.v===4?' (추천)':''}</b><span>${x.d}</span></div></button>`).join('');
-  $('thSp').textContent=spName();$('treeTg').setAttribute('aria-checked',S.tree);
+  $('thSp').textContent=spName();$('treeTg').setAttribute('aria-checked',S.tree);$('sndTg').setAttribute('aria-checked',S.sound);
   $('spTable').innerHTML=Object.values(SP).map(s=>`<tr><td>${s.n}</td><td class="n">약 ${s.mature}일</td><td class="n">${fmt(s.mature/S.speed)}</td></tr>`).join('');
   $('speeds').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.speed=+b.dataset.v;save();setUI();ui()})}
+$('sndTg').onclick=()=>{S.sound=!S.sound;save();setUI();sfx('tap')};
 $('treeTg').onclick=()=>{S.tree=!S.tree;treeG.visible=S.tree;applyTime();save();setUI()};
 $('bSet').onclick=()=>{setUI();$('reset').textContent='정원 처음부터 다시 시작';$('reset').dataset.arm='';$('dSet').showModal()};
 $('reset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='모든 화분과 기록이 지워져요. 한 번 더 누르면 시작해요';return}
   S=fresh();pots.forEach(p=>{p.key='';p.shape=''});treeG.visible=true;save();$('dSet').close();tick();focus(-1);toast('빈 화분 세 개가 다시 기다리고 있어요.')};
 $('bRec').onclick=()=>{$('tot').innerHTML=Object.entries(SP).map(([k,s])=>`<div><b>${S.tot[k]}<small style="font-size:15px;font-weight:600"> ${s.unit}</small></b><span>${s.n} ${s.what}</span></div>`).join('');
-  $('notes').innerHTML=S.notes.length?S.notes.map(n=>`<li>${esc(n.t)}<small>${new Date(n.d).toLocaleDateString('ko-KR')} · ${esc((SP[n.sp]||{}).n||'')}에게</small></li>`).join(''):'<li><small>말 걸기로 건넨 이야기가 여기에 모여요.</small></li>';$('dRec').showModal()};
+  $('careN').textContent=`지금까지 정원을 돌본 날 ${S.care.length}일`;$('notes').innerHTML=S.notes.length?S.notes.map(n=>`<li>${esc(n.t)}<small>${new Date(n.d).toLocaleDateString('ko-KR')} · ${esc((SP[n.sp]||{}).n||'')}에게</small></li>`).join(''):'<li><small>말 걸기로 건넨 이야기가 여기에 모여요.</small></li>';$('dRec').showModal()};
 
 /* loop */
 let lastT=performance.now(),acc=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -570,21 +648,22 @@ function loop(now){const dt=Math.min(.05,(now-lastT)/1000),t=now/1000;lastT=now;
   const f=1-Math.pow(.002,dt);cs.az=lerp(cs.az,ct.az+(reduce?0:Math.sin(t*.1)*.025),f);cs.po=lerp(cs.po,ct.po,f);cs.r=lerp(cs.r,ct.r,f);cs.tg.lerp(ct.tg,f);
   cam.position.set(cs.tg.x+cs.r*Math.sin(cs.po)*Math.sin(cs.az),cs.tg.y+cs.r*Math.cos(cs.po),cs.tg.z+cs.r*Math.sin(cs.po)*Math.cos(cs.az));cam.lookAt(cs.tg);
   acc+=dt;if(acc>2){acc=0;tick()}
-  R.render(scene,cam);requestAnimationFrame(loop)}
+  if(composer){outPass.uniforms.toneMappingExposure.value=EXPO;bloom.strength=isNight?.55:.08;composer.render(dt)}else R.render(scene,cam);requestAnimationFrame(loop)}
 let lastUi='';
-function tick(){sim((Date.now()-S.last)/864e5);S.last=Date.now();
-  pots.forEach((P,i)=>{const p=S.pots[i],k=S.shape[i]+(p?[p.sp,Math.floor(p.age*4),p.hv,p.picked,p.done,p.moist<25?Math.floor(p.moist/8):3].join():'');if(k!==P.key||P.shape!==S.shape[i]){P.key=k;build(i);if(i===S.view)frame()}});
+function tick(){let built=0;sim((Date.now()-S.last)/864e5);S.last=Date.now();
+  pots.forEach((P,i)=>{const p=S.pots[i],k=S.shape[i]+(p?[p.sp,Math.floor(p.age*4),p.hv,p.picked,p.done,p.moist<25?Math.floor(p.moist/8):3].join():'');if(k!==P.key||P.shape!==S.shape[i]){P.key=k;build(i);built=1;if(i===S.view)frame()}});if(built&&envK>=0)setEnv(envK);
   const u=JSON.stringify(S.pots)+S.speed+S.view+S.shape;if(u!==lastUi&&$('talk').hidden){lastUi=u;ui()}
   clock();applyTime();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* boot */
 window.claude?.hot?.snapshot?.(()=>S);
 const start=d=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-  const src=d&&d.pots?d:saved;if(src&&Array.isArray(src.pots)){S=Object.assign(fresh(),src);if(!Array.isArray(S.shape))S.shape=fresh().shape;if(typeof S.view!=='number')S.view=-1}
+  const src=d&&d.pots?d:saved;if(src&&Array.isArray(src.pots)){S=Object.assign(fresh(),src);if(!Array.isArray(S.shape)||!src.v)S.shape=['round','round','round'];S.v=2;if(!Array.isArray(S.care))S.care=[];if(typeof S.view!=='number')S.view=-1}
   if(/hour=/.test(location.search))hourOverride=+location.search.split('hour=')[1];
   treeG.visible=S.tree;tick();focus(S.view);cs.r=ct.r+1.2;cs.tg.copy(ct.tg);cs.po=ct.po;
-  $('load').style.opacity=0;
-  if(S.pots.every(p=>!p))setTimeout(()=>toast('창가 선반에 빈 화분 세 개가 기다려요. 화분을 눌러 씨앗을 심어 볼까요?'),700);
+  setTimeout(()=>{$('load').style.opacity=0;setTimeout(()=>$('load').remove(),1100)},250);
+  if(!S.welcomed){$('welcome').hidden=false;$('wGo').onclick=()=>{S.welcomed=true;save();$('welcome').hidden=true;sfx('tap');toast('창가 선반에 빈 화분 세 개가 기다려요. 화분을 눌러 보세요.')}}
+  else if(S.pots.every(p=>!p))setTimeout(()=>toast('창가 선반에 빈 화분 세 개가 기다려요. 화분을 눌러 씨앗을 심어 볼까요?'),700);
   else{const dry=S.pots.findIndex(p=>p&&p.moist<15);if(dry>=0)setTimeout(()=>toast(`${dry+1}번 화분의 흙이 바싹 말랐어요.`),700);else if(isNight)setTimeout(()=>toast('밤이 됐어요. 트리 불빛 아래 식물들도 쉬어요.'),700)}
   requestAnimationFrame(loop)};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
