@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>감사일기</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#f6f5f2">
+<meta name="theme-color" content="#f3f4ef">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="감사일기">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link id="fontLink" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link id="fontLink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap">
 <style>
 /* VOICE everyday, plain and composed, for anyone
    IDEA a ruled notebook page: a title with one underline, numbered blank lines
@@ -20,7 +20,7 @@
    COLOUR near-white ground, charcoal ink, one chosen accent used only for the title rule, numbers and buttons
    TYPE Pretendard by default; other Korean faces selectable
    LAYOUT one centred 600px column; fixed bottom tab bar */
-:root{color-scheme:light dark;--f:"Pretendard Variable";--fs:1;--m:#2f3135;--bgL:#f6f5f2;--cardL:#fff;--inkL:#222326;--softL:#8b8d91;--lineL:#e3e2de;--btnL:#e8e7e3;--btnInkL:#2f3135;
+:root{color-scheme:light dark;--f:"Gowun Dodum";--fs:1;--m:#5f6d53;--bgL:#f3f4ef;--cardL:#fbfbf8;--inkL:#262a22;--softL:#858a7d;--lineL:#dfe2d6;--btnL:#e3e7da;--btnInkL:#4a5641;
 --bg:light-dark(var(--bgL),color-mix(in srgb,var(--m) 6%,#141414));--card:light-dark(var(--cardL),color-mix(in srgb,var(--m) 8%,#1c1c1c));--ink:light-dark(var(--inkL),#ecebe8);--soft:light-dark(var(--softL),#9b9a96);--line:light-dark(var(--lineL),color-mix(in srgb,var(--m) 18%,#2c2c2c));--mark:light-dark(var(--m),color-mix(in srgb,var(--m) 65%,#fff));--btn:light-dark(var(--btnL),color-mix(in srgb,var(--m) 24%,#1c1c1c));--btnInk:light-dark(var(--btnInkL),color-mix(in srgb,var(--m) 45%,#fff));--a:var(--mark)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -385,7 +385,7 @@ const FONTS=[
  {k:'hand',n:'손글씨',d:'노트에 쓴 듯이',f:'Gaegu',q:'Gaegu:wght@400;700',s:1.14},
  {k:'pen',n:'펜글씨',d:'펜으로 쓴 듯이',f:'Nanum Pen Script',q:'Nanum+Pen+Script',s:1.3}];
 const furl=f=>f.u||`https://fonts.googleapis.com/css2?family=${f.q}&display=swap`;
-let prefs={theme:'ink',font:'pretendard',cal:'dot',size:'m',q:'on'};
+let prefs={theme:'khaki',font:'dodum',cal:'dot',size:'m',q:'on'};
 const SIZES={s:.92,m:1,l:1.1};
 function takePrefs(p){if(!p)return;if(THEMES.some(t=>t.k===p.theme))prefs.theme=p.theme;if(FONTS.some(f=>f.k===p.font))prefs.font=p.font;if(p.cal==='dot'||p.cal==='photo')prefs.cal=p.cal;if(p.size in SIZES)prefs.size=p.size;if(p.q==='on'||p.q==='off')prefs.q=p.q}
 try{takePrefs(JSON.parse(ls.get(PREF)||'{}'))}catch(e){}
