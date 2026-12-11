@@ -223,7 +223,10 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
 .lock .lm{color:var(--mark)}.lock .hz{font-size:22px;letter-spacing:.4em;padding-left:.4em;margin:14px 0 36px;color:var(--ink)}.lock .lead{color:var(--soft);font-size:.9em;margin:0}
 .lock{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:9;padding:24px;text-align:center}
 .lock[hidden]{display:none}
-.lock input{font-size:24px;letter-spacing:.5em;text-align:center;width:8em;border:0;border-bottom:2px solid var(--mark);padding:12px;background:transparent;margin:20px 0 8px;outline:none}
+.pinbox{position:relative;width:150px;margin:22px auto 0;padding:10px 0}.dots{display:flex;justify-content:center;gap:18px}.dots i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 1.25px color-mix(in srgb,var(--mark) 60%,var(--bg));transition:background .12s}.dots i.on{background:var(--mark);box-shadow:none}
+.lock input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;font-size:16px;color:transparent;caret-color:transparent;background:transparent}
+.pinbox.shake .dots{animation:shake .36s}@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}@media(prefers-reduced-motion:reduce){.pinbox.shake .dots{animation:none}}
+.lock #lockMsg{min-height:1.4em;margin-top:14px}
 @media(prefers-reduced-motion:no-preference){.view:not([hidden]){animation:fade .25s ease-out}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 </style>
@@ -378,7 +381,7 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
 </div>
 <div class="lock" id="lock" hidden>
   <form id="unlock"><div class="lm"><svg viewBox="0 0 120 60" width="40" height="20" aria-hidden="true"><circle cx="60" cy="16" r="6" fill="currentColor"/><line x1="30" y1="44" x2="90" y2="44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="hz" lang="zh-Hant" aria-label="사소다정">些少多情</div><p class="lead">비밀번호 4자리</p>
-  <input id="pin" inputmode="numeric" maxlength="4" type="password" aria-label="비밀번호"><p class="note" id="lockMsg"></p></form>
+  <div class="pinbox" id="pinbox"><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" type="password" autocomplete="off" aria-label="비밀번호 4자리"></div><p class="note" id="lockMsg" role="status"></p></form>
 </div>
 
 <script>
@@ -706,8 +709,9 @@ function renderMonth(){brandFont();const keys=monthKeys();if(!mKey||!keys.includ
 [$('mPrev'),$('mNext')].forEach(b=>b.addEventListener('click',()=>{mKey=b.dataset.k;renderMonth();window.scrollTo(0,0)}));
 $('mGrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-day]');if(!b)return;const d=parse(b.dataset.day);view=new Date(d.getFullYear(),d.getMonth(),1);selDay=b.dataset.day;go('calendar')});
 /* ---------- lock ---------- */
-$('unlock').addEventListener('submit',e=>e.preventDefault());
-$('pin').addEventListener('input',async()=>{const v=$('pin').value;if(v.length<4)return;if(await hash(v)===ls.get(PINK)){$('lock').hidden=true;$('pin').value='';maybeIntro()}else{$('lockMsg').textContent='비밀번호가 다릅니다.';$('pin').value=''}});
+$('unlock').addEventListener('submit',e=>e.preventDefault());$('lock').addEventListener('click',()=>$('pin').focus());
+const pinDots=()=>{const n=$('pin').value.length;[...document.querySelectorAll('#pinbox .dots i')].forEach((d,i)=>d.classList.toggle('on',i<n))};
+$('pin').addEventListener('input',async()=>{const el=$('pin');el.value=el.value.replace(/\D/g,'').slice(0,4);pinDots();const v=el.value;if(v.length)$('lockMsg').textContent='';if(v.length<4)return;if(await hash(v)===ls.get(PINK)){$('lock').hidden=true;el.value='';pinDots();maybeIntro()}else{const pb=$('pinbox');pb.classList.remove('shake');void pb.offsetWidth;pb.classList.add('shake');setTimeout(()=>{el.value='';pinDots();$('lockMsg').textContent='비밀번호가 다릅니다.'},360)}});
 if(ls.get(PINK)){$('lock').hidden=false;setTimeout(()=>$('pin').focus(),50)}
 
 /* ---------- boot ---------- */
