@@ -46,9 +46,9 @@ details.guide summary::after{content:"+";font-size:1.2em}
 details.guide[open] summary::after{content:"−"}
 .gd{padding:0 16px 14px;font-size:.94em}
 .gd>p{margin:0 0 10px;color:var(--soft)}
-.gd dl{margin:0 0 10px;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px 4px}
+.gd dl{margin:0 0 14px;display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px 4px}
 .gd dt{font-weight:700;color:var(--mark)}
-.gd dd{margin:0;color:var(--ink)}
+.gd dd{margin:0;color:var(--ink)}.gd dd span{display:block}.gd dd span+span{margin-top:4px}
 .lines{margin:6px 0 0}
 .l{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;align-items:baseline;border-bottom:1px solid var(--line);transition:border-color .2s}
 .l:focus-within{border-bottom-color:var(--mark)}
@@ -245,11 +245,11 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
       <div class="gd">
         <p>세 가지 관점에서 오늘 하루를 떠올려 보세요.</p>
         <dl>
-          <dt>환경</dt><dd>내게 주어진 일상의 조건에 대한 감사입니다. 편안히 쉴 수 있는 집, 일할 수 있는 곳, 자유롭게 움직일 수 있는 몸 등 평소 당연하게 여겼던 것들을 떠올려 보세요.</dd>
-          <dt>선택</dt><dd>오늘 나를 위해 한 선택에 대한 감사입니다. 맛있는 한 끼, 가벼운 산책, 좋아하는 취미, 지금 쓰고 있는 감사일기까지. 나를 위해 보낸 시간을 떠올리고, 그 순간이 왜 좋았는지 함께 적어 보세요.</dd>
-          <dt>관계</dt><dd>주변 사람에게 느낀 감사입니다. 누군가의 따뜻한 말 한마디, 작은 배려, 함께 보낸 시간. 내가 누군가에게 건넨 작은 친절도 좋습니다.</dd>
+          <dt>환경</dt><dd><span>내게 주어진 일상의 조건에 대한 감사입니다.</span><span>편안히 쉴 수 있는 집, 일할 수 있는 곳, 자유롭게 움직일 수 있는 몸 등 평소 당연하게 여겼던 것들입니다.</span></dd>
+          <dt>선택</dt><dd><span>오늘 나를 위해 한 선택에 대한 감사입니다.</span><span>맛있는 한 끼, 가벼운 산책, 좋아하는 취미, 지금 쓰고 있는 감사일기까지. 나를 위해 보낸 시간을 떠올리고, 그 순간이 왜 좋았는지 함께 적어 보세요.</span></dd>
+          <dt>관계</dt><dd><span>주변 사람에게 느낀 감사입니다.</span><span>누군가의 따뜻한 말 한마디, 작은 배려, 함께 보낸 시간. 내가 누군가에게 건넨 작은 친절도 좋습니다.</span></dd>
         </dl>
-        <p class="note" style="margin:0">세 가지를 모두 채우지 않아도 괜찮아요. 사소한 순간 하나면 충분합니다.</p>
+        <p class="note" style="margin:0">세 가지를 모두 채우지 않아도 괜찮아요.<br>사소한 순간 하나면 충분합니다.</p>
       </div>
     </details>
   </section>
