@@ -358,18 +358,24 @@ const DECO={
   rug:{n:'러그',o:[['cream','크림 울','#efe7da'],['sage','세이지','#a6b199'],['terra','테라코타','#c98a6a'],['none','없음','']]},
   chair:{n:'안락의자',o:[['boucle','부클','#efe9df'],['sage','세이지 리넨','#9aa58c'],['olive','올리브 벨벳','#56664a']]},
   light:{n:'조명',o:[['warm','따뜻한 빛','#f3c98a'],['candle','촛불 빛','#e9a160'],['soft','은은한 빛','#f0e2c8']]},
-  garland:{n:'전구 가랜드',o:[['on','켜기','#f6d58f'],['off','끄기','']]}
+  garland:{n:'전구 가랜드',o:[['on','켜기','#f6d58f'],['off','끄기','']]},
+  view:{n:'바깥 풍경',o:[['city','도시','linear-gradient(#9fc3e2 45%,#8a94a4 45% 70%,#6f8a55 70%)'],['forest','숲','linear-gradient(#9fc3e2 40%,#7e9a72 40% 62%,#4e6b42 62%)'],['sea','바다','linear-gradient(#9fc3e2 55%,#3f7896 55%)']]},
+  season:{n:'계절 소품',o:[['auto','지금 계절','linear-gradient(135deg,#f6cdd6 25%,#a9c3c6 25% 50%,#d9843a 50% 75%,#ece3d3 75%)'],['spring','봄 · 벚꽃 가지','#f6cdd6'],['summer','여름 · 유리 풍경','#cfe3e6'],['autumn','가을 · 호박과 억새','#e6b07a'],['winter','겨울 · 랜턴과 리스','#ece3d3'],['none','두지 않기','']]},
+  wallP:{n:'벽 마감',o:[['plain','페인트','#efebe4'],['stripe','줄무늬 벽지','repeating-linear-gradient(90deg,#efe9df 0 8px,#e2d9cb 8px 12px)'],['panel','우드 패널','repeating-linear-gradient(90deg,#efe8dc 0 9px,#d9cebc 9px 10px)']]},
+  curtainS:{n:'커튼 모양',o:[['pleat','주름 커튼','<svg viewBox="0 0 30 30" fill="none" stroke="#8a8070" stroke-width="1.4"><path d="M4 4h22"/><path d="M6 5c-1 7 1 14-1 21M9 5c1 7-1 14 1 21M21 5c1 7-1 14 1 21M24 5c-1 7 1 14-1 21"/></svg>'],['sheer','시어 커튼','<svg viewBox="0 0 30 30" fill="none" stroke="#8a8070" stroke-width="1.2" opacity=".7"><path d="M4 4h22"/><path d="M5 5c2 7 0 14 2 21M8 5c-1 7 1 14 0 21M11 5c1 7 0 14 1 21M19 5c-1 7 0 14-1 21M22 5c1 7-1 14 0 21M25 5c-2 7 0 14-2 21"/></svg>'],['roman','로만 셰이드','<svg viewBox="0 0 30 30" fill="none" stroke="#8a8070" stroke-width="1.4"><rect x="5" y="4" width="20" height="22" rx="1"/><path d="M5 8c5 2 15 2 20 0M5 12c5 2 15 2 20 0"/></svg>']]},
+  lampS:{n:'조명 모양',o:[['drum','드럼 스탠드','<svg viewBox="0 0 30 30" fill="none" stroke="#8a8070" stroke-width="1.4"><path d="M10 5h10l3 7H7Z"/><path d="M15 12v13M10 26h10"/></svg>'],['arc','아크 램프','<svg viewBox="0 0 30 30" fill="none" stroke="#8a8070" stroke-width="1.4"><path d="M23 26V12C23 6 17 4 11 8"/><path d="M6 13a5 5 0 0 1 10 0Z"/><path d="M20 26h6"/></svg>'],['rattan','라탄 펜던트','<svg viewBox="0 0 30 30" fill="none" stroke="#8a8070" stroke-width="1.4"><path d="M15 2v8"/><path d="M6 20a9 9 0 0 1 18 0Z"/><path d="M9 14l3 6M15 11v9M21 14l-3 6"/></svg>']]},
+  rugS:{n:'러그 모양',o:[['round','라운드 울','<svg viewBox="0 0 30 30" fill="none" stroke="#8a8070" stroke-width="1.4"><ellipse cx="15" cy="15" rx="11" ry="8"/><ellipse cx="15" cy="15" rx="7" ry="5"/></svg>'],['stripe','줄무늬 사각','<svg viewBox="0 0 30 30" fill="none" stroke="#8a8070" stroke-width="1.4"><rect x="4" y="8" width="22" height="14"/><path d="M4 11h22M4 19h22"/></svg>'],['jute','황마 브레이드','<svg viewBox="0 0 30 30" fill="none" stroke="#b09070" stroke-width="1.4"><ellipse cx="15" cy="15" rx="11" ry="8"/><ellipse cx="15" cy="15" rx="8" ry="5.5"/><ellipse cx="15" cy="15" rx="4.5" ry="3"/></svg>']]}
 };
 const SCENES=[['auto','지금 시간'],['morning','아침'],['rain','비 오는 오후'],['sunset','해 질 무렵'],['night','늦은 밤']];
 
 /* ---------- state ---------- */
-const fresh=()=>({v:3,speed:4,last:Date.now(),pd:0,sound:true,amb:true,music:false,welcomed:false,scene:'auto',care:[],
+const fresh=()=>({v:3,speed:4,last:Date.now(),pd:0,sound:true,amb:true,music:true,welcomed:false,scene:'auto',care:[],
   slots:SPOTS.map((s,i)=>({on:s.kind==='sill',pot:s.kind==='sill'?['ivory','terra','ivory'][i]:POTFOR[s.kind][0],p:null})),
-  inv:{},made:{},drying:[],deco:{wall:'ivory',wood:'oak',curtain:'linen',rug:'cream',chair:'boucle',light:'warm',garland:'on'},items:{},
+  inv:{},made:{},drying:[],deco:{wall:'ivory',wood:'oak',curtain:'linen',rug:'cream',chair:'boucle',light:'warm',garland:'on',view:'city',season:'auto',wallP:'plain',curtainS:'pleat',lampS:'drum',rugS:'round'},bgm:1,items:{},
   dex:{},log:[],guest:{sparrow:0,butterfly:0,cat:0},hv:0,lastSeen:Date.now()});
 let S=fresh(),ALBUM=[];
 const newPlant=(sp)=>{const s=SP[sp];return{sp,age:0,moist:70,t0:Date.now(),hv:0,lastH:0,nextH:s.mature||0,picked:0,done:false,fert:0,fertAt:-99,mist:0,prune:0,bush:0,seed:Math.floor(Math.random()*1e5),snaps:[],seen:0}};
-function migrate(o){if(!o)return null;if(o.v===3)return Object.assign(fresh(),o,{deco:Object.assign(fresh().deco,o.deco||{})});
+function migrate(o){if(!o)return null;if(o.v===3){const n=Object.assign(fresh(),o,{deco:Object.assign(fresh().deco,o.deco||{})});if(!o.bgm){n.music=true;n.bgm=1}return n}
   const n=fresh();try{n.speed=o.speed||4;n.last=o.last||Date.now();n.sound=o.sound!==false;n.welcomed=!!o.welcomed;n.care=Array.isArray(o.care)?o.care:[];
     (o.pots||[]).forEach((p,i)=>{if(i>2)return;n.slots[i].pot=(o.shape||[])[i]==='box'?'long':n.slots[i].pot;
       if(p&&SP[p.sp])n.slots[i].p=Object.assign(newPlant(p.sp),{age:p.age||0,moist:p.moist??60,t0:p.t0||Date.now(),hv:p.hv||0,lastH:p.lastH||0,nextH:p.nextH||SP[p.sp].mature,picked:p.picked||0,done:!!p.done,bush:Math.min(p.hv||0,3)})});
@@ -484,9 +490,56 @@ function ambience(mode,dt){if(!AC||AC.state!=='running')return;const t=AC.curren
   if(S.amb&&(mode==='morning'||mode==='day')&&(birdT-=dt)<0){birdT=(mode==='morning'?2.5:7)+Math.random()*(mode==='morning'?5:12);const n=2+Math.floor(Math.random()*4),base=2600+Math.random()*1400;
     for(let k=0;k<n;k++){const s=t+k*(.09+Math.random()*.06),o=AC.createOscillator(),g=AC.createGain(),p=AC.createStereoPanner?AC.createStereoPanner():null;o.type='sine';o.frequency.setValueAtTime(base*(1+Math.random()*.3),s);o.frequency.exponentialRampToValueAtTime(base*(.7+Math.random()*.6),s+.07);
       o.connect(g);if(p){p.pan.value=-.6+Math.random()*1.2;g.connect(p);p.connect(master)}else g.connect(master);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.018,s+.01);g.gain.exponentialRampToValueAtTime(.0001,s+.08);o.start(s);o.stop(s+.1)}}
-  if(S.music&&(noteT-=dt)<0){noteT=1.6+Math.random()*2.6;const sc=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.5],f=sc[Math.floor(Math.random()*sc.length)]*(mode==='night'?.5:1);
-    for(const [m,v] of[[1,.035],[2,.008]]){const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*m;o.connect(g);g.connect(musG);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+2.8);o.start(t);o.stop(t+3)}}
-  musG.gain.setTargetAtTime(S.music?1:0,t,.5)}
+  musicStep(mode)}
+
+/* ---------- music: a small generative score for each time of day ----------
+   chords are semitones above the key; each track loops a four-bar progression */
+const TRACKS={
+  morning:{n:'아침 햇살 오르골',bpm:74,key:60,inst:'bell',arp:'up',pad:.35,bass:.5,mel:.3,
+    prog:[[0,4,7,11,14],[5,9,12,16,19],[9,12,16,19,23],[7,11,14,17,21]]},
+  day:{n:'한낮의 기타',bpm:82,key:62,inst:'pluck',arp:'travis',pad:.2,bass:.6,mel:.22,
+    prog:[[0,4,7,11,14],[-3,0,4,7,11],[-5,-1,2,6,9],[-3,1,4,7,9]]},
+  sunset:{n:'노을의 건반',bpm:66,key:63,inst:'ep',arp:'comp',pad:.3,bass:.7,mel:.28,swing:.14,crackle:1,
+    prog:[[0,4,7,11,14],[-3,0,3,7,10],[-4,0,3,7,11],[-2,2,5,9,12]]},
+  night:{n:'밤의 자장가',bpm:54,key:57,inst:'piano',arp:'sparse',pad:.55,bass:.45,mel:.32,
+    prog:[[0,3,7,10,14],[-4,0,3,7,11],[-9,-5,-2,2,7],[-5,-1,2,5,10]]},
+  rain:{n:'빗소리 위 피아노',bpm:62,key:65,inst:'ep',arp:'sparse',pad:.4,bass:.5,mel:.25,crackle:1,
+    prog:[[0,4,7,11,14],[-1,2,5,9,12],[-3,0,3,7,10],[-5,-1,2,5,9]]}
+};
+const mf=m=>440*Math.pow(2,(m-69)/12);
+let mus=null,crackSrc=null,crackG=null;
+function voice(inst,f,t,dur,v){const a=AC,out=a.createGain();out.connect(musG);
+  const env=(g,att,peak,dec)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec)};
+  if(inst==='bell'){for(const [r,k,d] of[[1,1,1.8],[2,.25,.8],[3.01,.08,.4]]){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f*r;o.connect(g);g.connect(out);env(g,.004,v*k,d);o.start(t);o.stop(t+d+.1)}return}
+  if(inst==='pluck'){const o=a.createOscillator(),fl=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.value=f;fl.type='lowpass';fl.Q.value=1.5;fl.frequency.setValueAtTime(Math.min(5000,f*7),t);fl.frequency.exponentialRampToValueAtTime(Math.max(200,f*1.2),t+.35);
+    o.connect(fl);fl.connect(g);g.connect(out);env(g,.003,v*.55,1.1);o.start(t);o.stop(t+1.3);const s=a.createOscillator(),g2=a.createGain();s.frequency.value=f;s.connect(g2);g2.connect(out);env(g2,.003,v*.35,.9);s.start(t);s.stop(t+1);return}
+  if(inst==='ep'||inst==='piano'){const c=a.createOscillator(),m=a.createOscillator(),mg=a.createGain(),g=a.createGain();c.frequency.value=f;m.frequency.value=f*(inst==='ep'?1:2);
+    mg.gain.setValueAtTime(f*(inst==='ep'?2.2:1.1),t);mg.gain.exponentialRampToValueAtTime(f*.05,t+(inst==='ep'?.6:.35));m.connect(mg);mg.connect(c.frequency);c.connect(g);g.connect(out);
+    const d=Math.min(4,dur+1.6);env(g,.006,v*.5,d);c.start(t);m.start(t);c.stop(t+d+.1);m.stop(t+d+.1);return}
+  if(inst==='pad'){const fl=a.createBiquadFilter(),g=a.createGain();fl.type='lowpass';fl.frequency.value=900;fl.connect(g);g.connect(out);
+    for(const dt of[-7,7]){const o=a.createOscillator();o.type='triangle';o.frequency.value=f;o.detune.value=dt;o.connect(fl);o.start(t);o.stop(t+dur+2.2)}
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+dur*.45);g.gain.setValueAtTime(v,t+dur*.8);g.gain.linearRampToValueAtTime(0,t+dur+2);return}
+  if(inst==='bass'){const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(out);env(g,.02,v,Math.min(2.4,dur));o.start(t);o.stop(t+2.6)}}
+function crackle(on){if(on&&!crackSrc){const n=AC.sampleRate*4,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()<.0009?(Math.random()*2-1)*.9:(Math.random()*2-1)*.012;
+    crackSrc=AC.createBufferSource();crackSrc.buffer=b;crackSrc.loop=true;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=2400;f.Q.value=.6;crackG=AC.createGain();crackG.gain.value=0;crackSrc.connect(f);f.connect(crackG);crackG.connect(musG);crackSrc.start()}
+  if(crackG)crackG.gain.setTargetAtTime(on?.35:0,AC.currentTime,1)}
+const SCALE=[0,2,4,7,9];
+function musicStep(mode){const now=AC.currentTime;musG.gain.setTargetAtTime(S.music?.55:0,now,.8);if(!S.music){crackle(false);if(mus)mus.next=0;return}
+  if(!mus||!mus.next)mus={tr:TRACKS[mode]||TRACKS.day,mode,next:now+.15,step:0,mel:12,want:mode};
+  mus.want=mode;const tr=mus.tr,e8=60/tr.bpm/2;crackle(!!tr.crackle);
+  while(mus.next<now+.3){const st=mus.step,bar=Math.floor(st/8)%4,pos=st%8,chord=tr.prog[bar],k=tr.key,t=mus.next+(pos%2&&tr.swing?tr.swing*e8*2:0),bd=e8*8,hum=()=>(Math.random()-.5)*.012;
+    if(pos===0){if(tr.pad)for(const iv of chord.slice(0,4))voice('pad',mf(k-12+iv),t,bd,tr.pad*.045);if(tr.bass)voice('bass',mf(k-24+chord[0]),t+hum(),bd*.5,tr.bass*.16)}
+    if(pos===4&&tr.bass&&tr.arp!=='sparse')voice('bass',mf(k-24+chord[pos===4&&tr.arp==='travis'?0:0]+(tr.arp==='travis'?7:0)),t+hum(),bd*.4,tr.bass*.12);
+    const ins=tr.inst,v=.07;
+    if(tr.arp==='up'){const seq=[0,1,2,3,4,3,2,1];voice(ins,mf(k+12+chord[seq[pos]]),t+hum(),e8,v*(pos===0?1:.7))}
+    else if(tr.arp==='travis'){const seq=[0,2,1,3,0,2,4,3];voice(ins,mf(k+(seq[pos]?12:0)+chord[seq[pos]]),t+hum(),e8*2,v*(pos%2?.6:.85))}
+    else if(tr.arp==='comp'){if(pos===0||pos===5)for(const iv of chord.slice(1))voice(ins,mf(k+iv),t+hum()+Math.random()*.02,e8*3,v*.45)}
+    else if(tr.arp==='sparse'){if(pos===0)for(const iv of chord.slice(0,4))voice(ins,mf(k+iv),t+hum()+iv*.006,e8*6,v*.38);else if(pos%2===0&&Math.random()<.35)voice(ins,mf(k+12+chord[1+Math.floor(Math.random()*4)]),t+hum(),e8*3,v*.32)}
+    // a gentle melody that wanders on the pentatonic scale
+    if(pos%2===0&&Math.random()<tr.mel){mus.mel=clamp(mus.mel+Math.round((Math.random()-.5)*3),5,14);const n=mus.mel,deg=SCALE[n%5]+12*Math.floor(n/5);voice(ins==='pluck'?'bell':ins,mf(k+deg),t+hum(),e8*(2+Math.floor(Math.random()*3)),v*.6)}
+    mus.step++;mus.next+=e8;
+    if(mus.step%32===0&&mus.want!==mus.mode){mus.mode=mus.want;mus.tr=TRACKS[mus.want]||TRACKS.day;mus.next+=e8*2}}}
+const nowTrack=()=>(TRACKS[(mus&&mus.mode)||MOOD]||TRACKS.day).n;
 
 /* ---------- 3D ---------- */
 const T=window.THREE;
@@ -568,7 +621,7 @@ box(.02,WIN.y1-WIN.y0,.25,wallM,WIN.x0-.01,(WIN.y0+WIN.y1)/2,WZ-.125);box(.02,WI
 const outC=document.createElement('canvas');outC.width=1280;outC.height=800;const outTex=new T.CanvasTexture(outC);outTex.encoding=T.sRGBEncoding;
 const outside=new T.Mesh(new T.PlaneGeometry(9,5.6),new T.MeshBasicMaterial({map:outTex,color:0xd0d0d0}));outside.position.set(0,1.75,-4.4);scene.add(outside);
 let outKey='';
-function drawOutside(E){const k=[E.top,E.bot,E.night.toFixed(1),E.dusk.toFixed(1),E.rain?1:0,E.sunX.toFixed(1)].join();if(k===outKey)return;outKey=k;
+function drawOutside(E){const k=[E.view,E.top,E.bot,E.night.toFixed(1),E.dusk.toFixed(1),E.rain?1:0,E.sunX.toFixed(1)].join();if(k===outKey)return;outKey=k;
   const g=outC.getContext('2d'),w=outC.width,h=outC.height,r=rng(77);g.filter='none';
   const gr=g.createLinearGradient(0,h*.3,0,h*.74);gr.addColorStop(0,E.top);gr.addColorStop(1,E.bot);g.fillStyle=gr;g.fillRect(0,0,w,h);
   const glow=(x,y,rad,col)=>{const q=g.createRadialGradient(x,y,0,x,y,rad);q.addColorStop(0,col);q.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));g.fillStyle=q;g.fillRect(0,0,w,h)};
@@ -577,18 +630,9 @@ function drawOutside(E){const k=[E.top,E.bot,E.night.toFixed(1),E.dusk.toFixed(1
     else{const sx=w*(.5+E.sunX*.4),sy=h*(.62-E.sunY*.5);glow(sx,sy,E.dusk>.3?480:260,E.dusk>.3?'rgba(255,190,120,.7)':'rgba(255,248,230,.55)');
       for(let i=0;i<9;i++){const cx=r()*w,cy=h*(.08+r()*.35),cw=120+r()*220;for(let j=0;j<5;j++)glow(cx+(r()-.5)*cw,cy+(r()-.5)*30,40+r()*60,E.dusk>.3?'rgba(255,200,170,.25)':'rgba(255,255,255,.28)')}}}
   else for(let i=0;i<16;i++)glow(r()*w,h*(r()*.5),120+r()*160,E.night>.5?'rgba(60,66,80,.35)':'rgba(205,210,214,.4)');
-  // distant city
-  for(const [base,top,sc,fade] of[[h*.76,h*.5,.6,.55],[h*.84,h*.53,.9,.28]]){let x=-30;
-    while(x<w){const bw=(70+r()*110)*sc,bh=(base-top)*(.45+r()*.55),y0=base-bh;
-      const col=E.night>.5?C('#1a2131',E.bot,fade*.5):C(E.bld,E.bot,fade);g.fillStyle=col;g.fillRect(x,y0,bw,bh+h);
-      if(E.night>.4){const fl=10*sc,cols=Math.floor(bw/(14*sc));for(let yy=y0+8*sc;yy<h;yy+=fl+5*sc)for(let c=0;c<cols;c++)if(r()<.28){g.fillStyle=r()<.6?'rgba(255,205,140,.85)':'rgba(255,240,215,.7)';g.fillRect(x+5*sc+c*14*sc,yy,7*sc,fl*.6)}}
-      x+=bw+(6+r()*40)*sc}}
-  // trees in front (soft, out of focus)
-  if(E.night<.7){const tc=E.rain?C('#56634f',E.bot,.35):E.dusk>.3?C('#4b3f3a','#6f4d38',E.dusk):'#6f8a55';
-    for(let i=0;i<34;i++){const x=r()*w,y=h*(.68+r()*.2),rr=45+r()*80;const q=g.createRadialGradient(x,y,0,x,y,rr);q.addColorStop(0,tc);q.addColorStop(.7,tc);q.addColorStop(1,tc+'00');g.fillStyle=q;g.beginPath();g.arc(x,y,rr,0,7);g.fill()}
-    if(!E.rain&&E.dusk<.3)for(let i=0;i<60;i++){g.fillStyle=`rgba(255,250,220,${.08+r()*.15})`;g.beginPath();g.arc(r()*w,h*(.6+r()*.25),3+r()*8,0,7);g.fill()}}
+  drawLand(g,w,h,r,E);
   {const tc=document.createElement('canvas');tc.width=w;tc.height=h;tc.getContext('2d').drawImage(outC,0,0);g.filter='blur(3px)';g.drawImage(tc,0,0);g.filter='none'}
-  if(E.night>.5)for(let i=0;i<150;i++){const x=r()*w,y=h*(.52+r()*.3),rad=3+r()*12,a=.15+r()*.45,warm=r()<.7;g.fillStyle=warm?`rgba(255,${190+r()*50|0},${120+r()*60|0},${a})`:`rgba(220,235,255,${a})`;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}
+  if(E.night>.5&&E.view==='city')for(let i=0;i<150;i++){const x=r()*w,y=h*(.52+r()*.3),rad=3+r()*12,a=.15+r()*.45,warm=r()<.7;g.fillStyle=warm?`rgba(255,${190+r()*50|0},${120+r()*60|0},${a})`:`rgba(220,235,255,${a})`;g.beginPath();g.arc(x,y,rad,0,7);g.fill()}
   if(E.rain){g.fillStyle=E.night>.5?'rgba(40,46,60,.35)':'rgba(190,198,204,.38)';g.fillRect(0,0,w,h)}
   outTex.needsUpdate=true}
 const glass=new T.Mesh(new T.PlaneGeometry(WIN.x1-WIN.x0,WIN.y1-WIN.y0),new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.06,roughness:.05,metalness:0,clearcoat:1,depthWrite:false}));glass.position.set(0,(WIN.y0+WIN.y1)/2,GZ-.01);scene.add(glass);
@@ -646,7 +690,7 @@ const chairM=M('#efe9df',.95,{map:fabricTex}),legM=woodM;
   const back=mesh(rbox(.8,.56,.18,.08),chairM,0,.68,-.29,chair);back.rotation.x=-.12;
   for(const sx of[-.36,.36]){mesh(rbox(.15,.36,.72,.06),chairM,sx,.5,0,chair)}
   for(const [x,z] of[[-.32,-.28],[.32,-.28],[-.32,.28],[.32,.28]]){const l=mesh(new T.CylinderGeometry(.018,.012,.24,10),legM,x,.12,z,chair);l.rotation.z=x*.3;l.rotation.x=-z*.3}
-  const cush=mesh(rbox(.36,.3,.12,.05),M('#c9a477',1,{map:fabricTex}),.05,.66,-.16,chair);cush.rotation.set(-.25,.2,.1);
+  const cush=mesh(rbox(.36,.3,.12,.05),M('#c9a477',1,{map:fabricTex}),.05,.66,-.16,chair);cush.rotation.set(-.25,.2,.1);chair.userData.cushM=cush.material;
   const throwM=M('#d8cdbd',1,{map:fabricTex,side:T.DoubleSide});const th=new T.PlaneGeometry(.5,.9,10,20),tp=th.attributes.position;for(let i=0;i<tp.count;i++){const y=tp.getY(i);tp.setZ(i,Math.sin(tp.getX(i)*18)*.012)}th.computeVertexNormals();
   const tm=mesh(th,throwM,.37,.45,.05,chair);tm.rotation.set(0,Math.PI/2,0);tm.scale.set(1,.8,1);chair.userData.throwM=throwM}
 const tableG=new T.Group();tableG.position.set(.62,0,.12);scene.add(tableG);
@@ -697,7 +741,7 @@ const decoCol=(k)=>{const o=DECO[k].o.find(x=>x[0]===S.deco[k])||DECO[k].o[0];re
 function applyDeco(){wallM.color.set(decoCol('wall'));const w=S.deco.wood;woodM.color.set(w==='walnut'?'#8d6a50':w==='ash'?'#fff4e4':'#ffffff');
   const cc=decoCol('curtain');curtains.forEach(c=>c.visible=!!cc);if(cc)curtainM.color.set(cc);
   const rc=decoCol('rug');rug.visible=!!rc;if(rc)rugM.color.set(rc);chairM.color.set(decoCol('chair'));
-  garland.visible=S.deco.garland!=='off';const lc=decoCol('light');lampL.color.set(lc);shadeM.emissive.set(lc);applyItems()}
+  garland.visible=S.deco.garland!=='off';const lc=decoCol('light');lampL.color.set(lc);shadeM.emissive.set(lc);applyStyles();applyItems()}
 
 /* time of day and weather */
 // hour, sky top, sky bottom, buildings, sun colour, sun, hemi sky, hemi ground, hemi, lamp, beams, night, dusk
@@ -716,13 +760,13 @@ function applyTime(){const [h,rain]=sceneHour();RAIN=rain;let a=KF[0],b=KF[1];fo
   document.body.classList.toggle('night',isNight||(rain&&night>.3));
   let top=c(1),bot=c(2),bld=c(3);if(rain){top=C(top,night>.5?'#2a303c':'#8e98a4',.8);bot=C(bot,night>.5?'#3a4050':'#c5cbd0',.8);bld=C(bld,'#9aa2aa',.6)}
   const sunX=h<12?-.5+(h-6)/12:(h-12)/12*.9,sunY=Math.max(0,Math.sin(clamp((h-6)/13)*Math.PI));
-  drawOutside({top,bot,bld,night,dusk,rain,sunX,sunY});
+  drawOutside({top,bot,bld,night,dusk,rain,sunX,sunY,view:S.deco.view||'city'});
   sun.color.set(c(4));sun.intensity=n(5)*(rain?.12:1.45);hemi.color.set(rain?C(c(6),'#c8d0d8',.6):c(6));hemi.groundColor.set(c(7));hemi.intensity=n(8)*(rain?.55:night>.5?.45:.34);
   lampK=Math.max(n(9),rain?.55:0);beamK=rain?0:n(10);
   const el=night>.5?.6:clamp(.42+.5*sunY,.42,.95),az=night>.5?.2:(h<12?.45:-.45)*(1-sunY*.5);
   beamDir.set(az,-el,1).normalize();sun.position.copy(sun.target.position).addScaledVector(beamDir,-9);buildBeams(beamDir);
   beamMat.uniforms.k.value=beamK;beamMat.uniforms.col.value.set(dusk>.4?'#ffb070':'#ffe2b0');
-  lampL.intensity=lampK*2.6;shadeM.emissiveIntensity=lampK*1.6;sillSpot.intensity=lampK*(rain&&night<.5?.6:1.5);fill.intensity=rain?.22:night>.5?.04:.07;
+  lampL.intensity=lampK*2.6;if(lampRat.userData.m)lampRat.userData.m.emissiveIntensity=lampK*.8;shadeM.emissiveIntensity=lampK*1.6;sillSpot.intensity=lampK*(rain&&night<.5?.6:1.5);fill.intensity=rain?.22:night>.5?.04:.07;
   if(garland.userData.bm){const gk=lampK*.9+.1;garland.userData.bm.emissiveIntensity=gk*2;garland.userData.pm.opacity=gk}
   flameM.color.setRGB(1+2*lampK,.7+1.3*lampK,.4+.6*lampK);
   curtainM.emissiveIntensity=isNight?.02:rain?.06:.16;curtainM.emissive.set(dusk>.4?'#ffd2a8':'#fff6e6');
@@ -731,6 +775,134 @@ function applyTime(){const [h,rain]=sceneHour();RAIN=rain;let a=KF[0],b=KF[1];fo
   if(outPass){outPass.uniforms.tint.value.set(...(rain?[.96,.99,1.04]:dusk>.4?[1.13,.98,.85]:night>.5?[1,.98,.98]:MOOD==='morning'?[1.06,1.0,.92]:[1,1,1]));outPass.uniforms.sat.value=rain?.82:1.04}
   if(bloom)bloom.strength=isNight?.65:rain?.3:.12;
   const ek=isNight?.035:rain?.11:.09;if(Math.abs(envK-ek)>.001)setEnv(ek)}
+
+/* ---------- finishes: wall, curtain, lamp and rug styles ---------- */
+// walls get world-space UVs so patterns line up across every wall piece (1 unit = 1 m)
+const tile=(draw)=>{const t=canvasTex(512,512,draw,[1,1]);return t};
+const stripeTex=tile((g,w,h)=>{g.fillStyle='#f6f3ee';g.fillRect(0,0,w,h);for(let k=0;k<8;k++){g.fillStyle='rgba(190,178,160,.16)';g.fillRect(k*64,0,30,h);g.fillStyle='rgba(160,150,130,.22)';g.fillRect(k*64+30,0,2,h)}const r=rng(3);for(let i=0;i<3000;i++){g.fillStyle=`rgba(255,255,255,${r()*.12})`;g.fillRect(r()*w,r()*h,2,2)}});
+const panelTex=tile((g,w,h)=>{g.fillStyle='#f3efe8';g.fillRect(0,0,w,h);for(let k=0;k<6;k++){const x=k*w/6;const q=g.createLinearGradient(x,0,x+w/6,0);q.addColorStop(0,'rgba(120,105,85,.22)');q.addColorStop(.06,'rgba(255,255,255,.2)');q.addColorStop(.12,'rgba(0,0,0,0)');q.addColorStop(1,'rgba(120,105,85,.06)');g.fillStyle=q;g.fillRect(x,0,w/6,h)}});
+plasterTex.repeat.set(1,1);
+scene.updateMatrixWorld(true);
+scene.traverse(o=>{if(!o.isMesh||o.material!==wallM)return;const g=o.geometry,p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,v=new T.Vector3(),nn=new T.Vector3(),nm=new T.Matrix3().getNormalMatrix(o.matrixWorld);
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);nn.fromBufferAttribute(n,i).applyMatrix3(nm);const ax=Math.abs(nn.x),ay=Math.abs(nn.y);
+    if(ax>.5)uv.setXY(i,v.z,v.y);else if(ay>.5)uv.setXY(i,v.x,v.z);else uv.setXY(i,v.x,v.y)}uv.needsUpdate=true});
+// curtains: pleated, sheer, roman shade
+const curtainG=new T.Group();scene.add(curtainG);curtains.forEach(c=>{scene.remove(c);curtainG.add(c)});
+const sheerM=new T.MeshStandardMaterial({color:'#f6f2ea',roughness:1,side:T.DoubleSide,transparent:true,opacity:.42,depthWrite:false,map:fabricTex,emissive:'#fff6e6',emissiveIntensity:.1});
+const sheers=[mesh(curtainGeo(1.05,.075,0),sheerM,-1.52,1.32,WZ+.19,curtainG,false),mesh(curtainGeo(1.05,.075,0),sheerM,1.52,1.32,WZ+.19,curtainG,false)];
+const roman=(()=>{const w=WIN.x1-WIN.x0+.08,g=new T.PlaneGeometry(w,.46,4,46),p=g.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),f=((y+.23)/.46*4)%1;p.setZ(i,Math.sin(f*Math.PI)*.035)}g.computeVertexNormals();
+  const grp=new T.Group();grp.position.set(0,WIN.y1-.2,GZ+.11);curtainG.add(grp);mesh(g,curtainM,0,0,0,grp);mesh(new T.CylinderGeometry(.008,.008,w,8),woodM,0,-.235,.01,grp).rotation.z=Math.PI/2;return grp})();
+// lamps: drum floor lamp, arc lamp over the chair, rattan pendant
+const lampDrum=[...lamp.children];const lampArc=new T.Group(),lampRat=new T.Group();scene.add(lampArc,lampRat);
+{const brass=M('#a88a5e',.35,{metalness:.7}),stone=M('#e9e4da',.5);mesh(new T.CylinderGeometry(.13,.14,.05,32),stone,2.25,.025,-.35,lampArc);
+  const c=new T.CatmullRomCurve3([[2.25,.05,-.35],[2.25,1.2,-.35],[2.15,1.85,-.3],[1.85,2.05,-.2],[1.5,1.95,-.1],[1.38,1.78,-.06]].map(v=>new T.Vector3(...v)));mesh(new T.TubeGeometry(c,40,.009,8),brass,0,0,0,lampArc);
+  const dome=mesh(new T.SphereGeometry(.17,40,16,0,Math.PI*2,0,Math.PI/2.2),new T.MeshStandardMaterial({color:'#f1ece2',roughness:.4,metalness:.1,side:T.DoubleSide}),1.38,1.7,-.06,lampArc);
+  const glow=mesh(new T.CircleGeometry(.15,32),shadeM,1.38,1.665,-.06,lampArc,false);glow.rotation.x=Math.PI/2;
+  const rat=M('#ffffff',.9,{map:weaveTex,side:T.DoubleSide,emissive:'#ffc98a',emissiveIntensity:0});rat.userData.keepEnv=1;lampRat.userData.m=rat;
+  mesh(new T.CylinderGeometry(.004,.004,.7,6),M('#3a3530',.6),.45,2.4,-.6,lampRat);mesh(new T.CylinderGeometry(.05,.05,.02,20),M('#efeae2',.7),.45,2.74,-.6,lampRat);
+  const sh=mesh(new T.SphereGeometry(.24,40,20,0,Math.PI*2,0,Math.PI*.62),rat,.45,1.92,-.6,lampRat,false);sh.scale.y=.75;
+  const bulb=mesh(new T.SphereGeometry(.04,16,12),shadeM,.45,1.9,-.6,lampRat,false)}
+const LAMPAT={drum:[1.95,1.42,-.7],arc:[1.38,1.6,-.06],rattan:[.45,1.84,-.6]};
+// rugs: round wool, striped rectangle, braided jute
+const stripeRug=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#f1ece3';g.fillRect(0,0,w,h);const r=rng(8);for(let i=0;i<9000;i++){const v=200+r()*55|0;g.fillStyle=`rgba(${v},${v-3},${v-8},.3)`;g.fillRect(r()*w,r()*h,2,2)}
+  for(const [y,hh] of[[60,14],[90,5],[h-74,14],[h-95,5]]){g.fillStyle='rgba(120,110,95,.45)';g.fillRect(0,y,w,hh)}for(let x=0;x<w;x+=6){g.fillStyle='rgba(150,135,110,.5)';g.fillRect(x,0,2,18);g.fillRect(x,h-18,2,18)}});
+const juteRug=canvasTex(512,512,(g,w,h)=>{g.fillStyle='#d7c29c';g.fillRect(0,0,w,h);for(let rr=8;rr<256;rr+=9){for(let a=0;a<Math.PI*2;a+=.06){g.fillStyle=(Math.floor(a*20+rr)%2)?'rgba(150,115,70,.35)':'rgba(255,240,210,.25)';g.beginPath();g.ellipse(256+Math.cos(a)*rr,256+Math.sin(a)*rr,5,3,a,0,7);g.fill()}}});
+const rugGeo={round:rug.geometry,stripe:new T.BoxGeometry(2,.012,2,1,1,1),jute:rug.geometry},rugMap={round:rugTex,stripe:stripeRug,jute:juteRug};
+/* ---------- the view outside: city, forest or sea ---------- */
+function drawLand(g,w,h,r,E){const night=E.night>.5,glow=(x,y,rad,col)=>{const q=g.createRadialGradient(x,y,0,x,y,rad);q.addColorStop(0,col);q.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));g.fillStyle=q;g.fillRect(0,0,w,h)};
+  if(E.view==='forest'){const layers=[[h*.58,40,.62],[h*.64,30,.38],[h*.71,24,.12]];
+    layers.forEach(([y0,amp,fade],li)=>{const base=night?C('#151c2a','#26304a',fade):E.dusk>.3?C('#5a4250','#c98a70',fade):C(E.rain?'#4f5e4c':'#4e6b42',E.bot,fade);g.fillStyle=base;g.beginPath();g.moveTo(0,h);
+      for(let x=0;x<=w;x+=8)g.lineTo(x,y0-Math.sin(x*.004+li*2)*amp-Math.sin(x*.013+li)*amp*.4);g.lineTo(w,h);g.fill();
+      if(li===2)for(let i=0;i<70;i++){const x=r()*w,yy=y0-Math.sin(x*.004+4)*amp-Math.sin(x*.013+2)*amp*.4,th=40+r()*70;g.beginPath();g.moveTo(x-12-r()*8,yy+6);g.lineTo(x,yy-th);g.lineTo(x+12+r()*8,yy+6);g.fill()}});
+    if(night)for(let i=0;i<6;i++){const x=w*(.15+r()*.7),y=h*(.6+r()*.08);glow(x,y,16,'rgba(255,200,130,.7)')}}
+  else if(E.view==='sea'){const hy=h*.6;const sg=g.createLinearGradient(0,hy,0,h);const sc=night?['#1c2740','#0e1524']:E.dusk>.3?['#c98a78','#4a4f72']:E.rain?['#9aa4ac','#6f7a84']:['#9cc3d8','#3f7896'];sg.addColorStop(0,sc[0]);sg.addColorStop(1,sc[1]);g.fillStyle=sg;g.fillRect(0,hy,w,h-hy);
+    g.fillStyle=night?'#141b2b':E.dusk>.3?'#5a4a5e':C('#7f9a8a',E.bot,.45);g.beginPath();g.moveTo(w*.62,hy);g.quadraticCurveTo(w*.7,hy-34,w*.8,hy-12);g.quadraticCurveTo(w*.86,hy-22,w*.92,hy);g.fill();g.fillRect(w*.83,hy-46,6,30);
+    if(night)glow(w*.833,hy-48,26,'rgba(255,230,170,.9)');
+    const sx=night?w*.78:w*(.5+E.sunX*.4);if(!E.rain)for(let i=0;i<120;i++){const y=hy+4+Math.pow(r(),1.6)*(h-hy),ww=(8+r()*40)*(1-(y-hy)/(h-hy)*.3);g.fillStyle=night?`rgba(240,235,210,${.1+r()*.35})`:E.dusk>.3?`rgba(255,200,140,${.2+r()*.4})`:`rgba(255,255,245,${.15+r()*.4})`;g.fillRect(sx+(r()-.5)*(30+(y-hy)*.5)-ww/2,y,ww,1.5)}
+    for(let i=0;i<40;i++){g.fillStyle='rgba(255,255,255,.08)';g.fillRect(r()*w,hy+r()*(h-hy),20+r()*60,1)}}
+  else{for(const [base,top,sc,fade] of[[h*.76,h*.5,.6,.55],[h*.84,h*.53,.9,.28]]){let x=-30;
+      while(x<w){const bw=(70+r()*110)*sc,bh=(base-top)*(.45+r()*.55),y0=base-bh;
+        const col=night?C('#1a2131',E.bot,fade*.5):C(E.bld,E.bot,fade);g.fillStyle=col;g.fillRect(x,y0,bw,bh+h);
+        if(E.night>.4){const fl=10*sc,cols=Math.floor(bw/(14*sc));for(let yy=y0+8*sc;yy<h;yy+=fl+5*sc)for(let c=0;c<cols;c++)if(r()<.28){g.fillStyle=r()<.6?'rgba(255,205,140,.85)':'rgba(255,240,215,.7)';g.fillRect(x+5*sc+c*14*sc,yy,7*sc,fl*.6)}}
+        x+=bw+(6+r()*40)*sc}}
+    if(E.night<.7){const tc=E.rain?C('#56634f',E.bot,.35):E.dusk>.3?C('#4b3f3a','#6f4d38',E.dusk):'#6f8a55';
+      for(let i=0;i<34;i++){const x=r()*w,y=h*(.68+r()*.2),rr=45+r()*80;const q=g.createRadialGradient(x,y,0,x,y,rr);q.addColorStop(0,tc);q.addColorStop(.7,tc);q.addColorStop(1,tc+'00');g.fillStyle=q;g.beginPath();g.arc(x,y,rr,0,7);g.fill()}
+      if(!E.rain&&E.dusk<.3)for(let i=0;i<60;i++){g.fillStyle=`rgba(255,250,220,${.08+r()*.15})`;g.beginPath();g.arc(r()*w,h*(.6+r()*.25),3+r()*8,0,7);g.fill()}}}}
+
+/* ---------- seasons ---------- */
+const seasonNow=()=>{const s=S.deco.season;if(s&&s!=='auto')return s;const m=new Date().getMonth()+1;return m<=2||m===12?'winter':m<=5?'spring':m<=8?'summer':'autumn'};
+const SEASON_N={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울',none:''};
+const seasonG=new T.Group();scene.add(seasonG);
+const dotTex=canvasTex(64,64,(g,w,h)=>{const q=g.createRadialGradient(32,32,0,32,32,30);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.5,'rgba(255,255,255,.7)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64)},null,false);
+const NP=320,partG=new T.BufferGeometry(),partP=new Float32Array(NP*3),partC=new Float32Array(NP*3),partS=[...Array(NP)].map(()=>[Math.random(),Math.random(),Math.random(),Math.random()*7]);
+partG.setAttribute('position',new T.BufferAttribute(partP,3));partG.setAttribute('color',new T.BufferAttribute(partC,3));
+const partM=new T.PointsMaterial({size:.03,map:dotTex,vertexColors:true,transparent:true,depthWrite:false,opacity:0});const parts=new T.Points(partG,partM);parts.frustumCulled=false;scene.add(parts);
+let partKind='';
+function setParticles(k){partKind=k;const cols={snow:[[1,1,1]],petal:[[1,.82,.86],[1,.92,.94],[.98,.75,.8]],leaf:[[.85,.45,.18],[.75,.3,.15],[.9,.65,.25],[.6,.4,.2]],fly:[[2.2,2,.7]]}[k]||[[1,1,1]];
+  for(let i=0;i<NP;i++){const c=cols[i%cols.length];partC.set(c,i*3)}partG.attributes.color.needsUpdate=true;
+  partM.size={snow:.028,petal:.024,leaf:.034,fly:.03}[k]||.03;partM.blending=k==='fly'?T.AdditiveBlending:T.NormalBlending;partM.needsUpdate=true}
+function particles(dt,t){const k=partKind;const on=k&&!RAIN&&(k!=='fly'||isNight);partM.opacity+=((on?1:0)-partM.opacity)*Math.min(1,dt*1.5);parts.visible=partM.opacity>.01;if(!parts.visible)return;
+  const sp={snow:.22,petal:.16,leaf:.3,fly:0}[k];for(let i=0;i<NP;i++){const s=partS[i],x0=-2.4+s[0]*4.8,z=-2.45-s[1]*1.5;let y,x;
+    if(k==='fly'){x=x0+Math.sin(t*.3+s[3])*.25;y=.7+s[2]*1.8+Math.sin(t*.4+s[3]*2)*.15}else{y=3-((s[2]*3+t*sp*(.7+s[1]*.6))%2.7);x=x0+Math.sin(t*(k==='leaf'?1.3:.6)+s[3])*(k==='snow'?.06:.14)+(k==='petal'?(t*.05+s[3])%1*.3:0)}
+    partP[i*3]=x;partP[i*3+1]=y;partP[i*3+2]=z}
+  if(k==='fly')partM.opacity=.6+.4*Math.sin(t*2.3);partG.attributes.position.needsUpdate=true}
+// frost in the corners of the glass and snow on the ledge
+const frostTex=canvasTex(512,320,(g,w,h)=>{const r=rng(12);for(const [cx,cy] of[[0,h],[w,h],[0,0],[w,0]])for(let i=0;i<900;i++){const a=r()*Math.PI*2,d=Math.pow(r(),2.2)*190;g.fillStyle=`rgba(255,255,255,${.05+r()*.18})`;g.beginPath();g.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d*.8,1+r()*3,0,7);g.fill()}
+  const q=g.createLinearGradient(0,h,0,h*.75);q.addColorStop(0,'rgba(255,255,255,.35)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,h*.75,w,h*.25)},null,true);
+const frost=new T.Mesh(new T.PlaneGeometry(WIN.x1-WIN.x0-.1,WIN.y1-WIN.y0-.1),new T.MeshBasicMaterial({map:frostTex,transparent:true,depthWrite:false,opacity:.7}));frost.position.set(0,(WIN.y0+WIN.y1)/2,GZ+.007);scene.add(frost);
+const snowLedge=mesh(rbox(WIN.x1-WIN.x0-.04,.03,.12,.012),M('#f7f8fb',.8),0,SILL_Y-.005,GZ-.12,scene,false);
+// props for each season, set on the floor below the window and around the room
+const glassM=()=>new T.MeshPhysicalMaterial({color:'#e8f2ee',roughness:.05,transparent:true,opacity:.35,clearcoat:1,side:T.DoubleSide,depthWrite:false});
+const lathe=(pts,m,seg=40)=>new T.Mesh(new T.LatheGeometry(pts.map(([x,y])=>new T.Vector2(x,y)),seg),m);
+function branchVase(par,x,z,leafFn,n=5,h=.75){const g=new T.Group();g.position.set(x,0,z);par.add(g);const v=lathe([[0,0],[.07,0],[.09,.06],[.08,.22],[.035,.34],[.03,.4],[.036,.41]],glassM());v.castShadow=true;g.add(v);
+  const water=lathe([[0,0],[.068,0],[.087,.06],[.078,.2],[0,.2]],new T.MeshPhysicalMaterial({color:'#d8ece8',transparent:true,opacity:.35,roughness:.1}));g.add(water);
+  const wood=M('#6a5040',.8);for(let k=0;k<n;k++){const a=k/n*Math.PI*2+hr(k,9),lean=.15+hr(k,3)*.3,top=[Math.cos(a)*lean*.6,.4+h*(.7+hr(k,4)*.3),Math.sin(a)*lean*.4];
+    const pts=[[0,.05,0],[top[0]*.2,.42,top[2]*.2],[top[0]*.7,(.42+top[1])/2,top[2]*.7],top];const c=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p)));mesh(new T.TubeGeometry(c,16,.004,5),wood,0,0,0,g);
+    for(let j=0;j<26;j++){const q=c.getPoint(.45+.55*j/26);leafFn(g,q,k*40+j)}}return g}
+const PROPS={
+  spring:par=>{const pinks=[M('#f6cdd6',.7),M('#fbe6ea',.7),M('#efb3c2',.7)];branchVase(par,.18,-1.62,(g,q,j)=>{for(let m=0;m<3;m++){const b=mesh(G0.ball,pinks[(j+m)%3],q.x+(hr(j,m)-.5)*.05,q.y+(hr(j,m,2)-.5)*.04,q.z+(hr(j,m,3)-.5)*.05,g);b.scale.setScalar(.011+hr(j,m,4)*.006)}});
+    const pot=new T.Group();pot.position.set(-.35,0,-1.68);par.add(pot);mesh(new T.CylinderGeometry(.06,.05,.12,24),M('#f1e4dc',.5),0,.06,0,pot);
+    const tc=[M('#f4a7a7',.6),M('#f7d37a',.6),M('#fbf3e6',.6)];for(let k=0;k<7;k++){const a=k*.9,x=Math.cos(a)*.025,z=Math.sin(a)*.025,hh=.2+hr(k,1)*.08;mesh(new T.CylinderGeometry(.002,.002,hh,5),M('#6f9a4a',.7),x,.12+hh/2,z,pot);const t2=mesh(G0.ball,tc[k%3],x,.12+hh+.012,z,pot);t2.scale.set(.014,.022,.014);
+      const lf=L(pot,x,.13,z,a,1.2,0,leafGeo(.09,.012,SH.needle,{sl:5,sw:2,droop:.4}),mat('#7aa05a',{r:.6}))}
+    return{cushion:'#e9c1bb',throw:'#f3e6df',part:'petal'}},
+  summer:par=>{branchVase(par,.18,-1.62,(g,q,j)=>{if(j%2)return;const l=mesh(G0.ball,M('#8fa894',.7),q.x+(hr(j)-.5)*.03,q.y,q.z+(hr(j,2)-.5)*.03,g);l.scale.set(.014,.004,.014);l.rotation.set(hr(j,3),hr(j,4)*3,0)},6,.65);
+    const ch=new T.Group();ch.position.set(-1.0,2.18,GZ+.25);par.add(ch);ch.userData.sway=1;mesh(new T.CylinderGeometry(.0008,.0008,.42,4),M('#d9d0c0',.8),0,.21,0,ch);
+    const bell=mesh(new T.SphereGeometry(.035,28,14,0,Math.PI*2,0,Math.PI/2),new T.MeshPhysicalMaterial({color:'#dff0f4',roughness:.05,transparent:true,opacity:.55,clearcoat:1,side:T.DoubleSide}),0,0,0,ch);
+    for(let k=0;k<3;k++){const d=mesh(new T.CircleGeometry(.006,10),M(k%2?'#4a7fb0':'#d8543c',.6,{side:T.DoubleSide}),Math.cos(k*2.1)*.03,.012,Math.sin(k*2.1)*.03,ch,false);d.lookAt(ch.position.clone().add(new T.Vector3(Math.cos(k*2.1),.3,Math.sin(k*2.1)).multiplyScalar(2)))}
+    mesh(new T.CylinderGeometry(.0008,.0008,.06,4),M('#d9d0c0',.8),0,-.03,0,ch);const paper=mesh(new T.PlaneGeometry(.03,.11),M('#f6efdc',.9,{side:T.DoubleSide}),0,-.11,0,ch);ch.userData.paper=paper;
+    const jug=new T.Group();jug.position.set(-.38,0,-1.7);par.add(jug);jug.add(lathe([[0,0],[.055,0],[.06,.1],[.045,.18],[.04,.2]],glassM()));const lem=M('#f0d35a',.5);for(let k=0;k<4;k++){const s=mesh(new T.CylinderGeometry(.022,.022,.004,16),lem,(k-1.5)*.012,.05+k*.03,0,jug);s.rotation.x=1.2+k*.3}
+    return{cushion:'#a9c3c6',throw:'#eee8da',part:'fly'}},
+  autumn:par=>{const pump=(x,z,s,c)=>{const g=new T.SphereGeometry(1,32,16),p=g.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const a=Math.atan2(v.z,v.x),rb=1+.08*Math.cos(a*8);p.setXYZ(i,v.x*rb,v.y*.68,v.z*rb)}g.computeVertexNormals();
+      const m=mesh(g,M(c,.6),x,s*.66,z,par);m.scale.setScalar(s);m.rotation.y=x*3;const st=mesh(new T.CylinderGeometry(.006,.009,.04,8),M('#6a5236',.8),x,s*1.32+.01,z,par);st.rotation.z=.3};
+    pump(.06,-1.6,.075,'#d9843a');pump(.2,-1.5,.055,'#efe3c8');pump(-.06,-1.48,.045,'#c9a24a');
+    const v=new T.Group();v.position.set(.36,0,-1.68);par.add(v);v.add(lathe([[0,0],[.06,0],[.08,.1],[.06,.22],[.04,.26],[.045,.27]],M('#c9b9a4',.85)));
+    const plume=M('#efe2c6',1),stem=M('#b9a27a',.8);for(let k=0;k<9;k++){const a=k*.7,lean=.08+hr(k,2)*.22,hh=.55+hr(k,3)*.25,tx=Math.cos(a)*lean,tz=Math.sin(a)*lean*.5;
+      const c=new T.CatmullRomCurve3([[0,.25,0],[tx*.5,.25+hh*.6,tz*.5],[tx,.25+hh,tz]].map(p=>new T.Vector3(...p)));mesh(new T.TubeGeometry(c,10,.002,4),stem,0,0,0,v);
+      for(let j=0;j<10;j++){const q=c.getPoint(.78+j*.022),b=mesh(G0.ball,plume,q.x+(hr(k,j)-.5)*.012,q.y,q.z,v);b.scale.set(.013,.018,.013)}}
+    return{cushion:'#c98a3e',throw:'#c9a05a',part:'leaf'}},
+  winter:par=>{const lan=new T.Group();lan.position.set(.12,0,-1.6);par.add(lan);const iron=M('#2c2a28',.5,{metalness:.6});
+    mesh(new T.BoxGeometry(.16,.02,.16),iron,0,.01,0,lan);mesh(new T.BoxGeometry(.17,.02,.17),iron,0,.3,0,lan);mesh(new T.ConeGeometry(.12,.08,4),iron,0,.35,0,lan).rotation.y=Math.PI/4;mesh(new T.TorusGeometry(.03,.005,6,16),iron,0,.41,0,lan);
+    for(const [x,z] of[[-.075,-.075],[.075,-.075],[-.075,.075],[.075,.075]])mesh(new T.BoxGeometry(.012,.29,.012),iron,x,.155,z,lan);
+    const gl=mesh(new T.BoxGeometry(.15,.27,.15),glassM(),0,.155,0,lan,false);mesh(new T.CylinderGeometry(.03,.03,.09,20),M('#f6f0e4',.6),0,.065,0,lan);
+    const fl=mesh(new T.SphereGeometry(.009,8,6),new T.MeshBasicMaterial({color:new T.Color(3,2,1)}),0,.125,0,lan,false);fl.scale.set(1,2,1);lan.userData.flame=fl;const pl=new T.PointLight(0xffb060,.6,1.6,2);pl.position.set(0,.14,0);lan.add(pl);lan.userData.light=pl;
+    const cone=M('#6a4a32',.85);for(let k=0;k<4;k++){const c=mesh(new T.ConeGeometry(.026,.06,10),cone,-.17+k*.06*(k%2?1:-1)*.4,.028,-1.5+(k%2)*.07,par);c.rotation.z=Math.PI/2;c.rotation.y=k}
+    const gift=new T.Group();gift.position.set(.36,0,-1.62);gift.rotation.y=.4;par.add(gift);mesh(new T.BoxGeometry(.16,.12,.14),M('#c9a87a',.9),0,.06,0,gift);mesh(new T.BoxGeometry(.165,.125,.02),M('#f2ede2',.7),0,.06,0,gift);mesh(new T.BoxGeometry(.02,.125,.145),M('#f2ede2',.7),0,.06,0,gift);
+    const bow=mesh(new T.TorusGeometry(.018,.006,6,14),M('#f2ede2',.7),0,.13,0,gift);bow.scale.x=1.6;
+    const wr=new T.Group();wr.position.set(0,2.18,GZ+.06);par.add(wr);for(let i=0;i<50;i++){const a=i/50*Math.PI*2,l=mesh(G0.ball,M(i%7?'#3f5f3c':'#b23a32',.7),Math.cos(a)*.09,Math.sin(a)*.09,(i%3)*.004,wr);if(i%7)l.scale.set(.008,.022,.008);else l.scale.setScalar(.01);l.rotation.z=a}
+    mesh(new T.CylinderGeometry(.001,.001,.24,4),M('#c9b9a4',.6),0,.21,0,wr);
+    return{cushion:'#a8443c',throw:'#ece3d3',part:'snow',frost:1}}
+};
+let seasonKey='',seasonFX={};
+function applySeason(){const s=seasonNow();if(seasonKey===s)return;seasonKey=s;seasonG.traverse(o=>{if(o.geometry&&!SHARED.includes(o.geometry))o.geometry.dispose()});seasonG.clear();
+  seasonFX=s!=='none'&&PROPS[s]?PROPS[s](seasonG):{};seasonG.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  chair.userData.cushM.color.set(seasonFX.cushion||'#c9a477');chair.userData.throwM.color.set(seasonFX.throw||'#d8cdbd');setParticles(seasonFX.part||'');frost.visible=!!seasonFX.frost;snowLedge.visible=!!seasonFX.frost}
+function seasonLoop(t){seasonG.traverse(o=>{if(o.userData.sway){o.rotation.z=Math.sin(t*1.1)*.05;if(o.userData.paper)o.userData.paper.rotation.y=Math.sin(t*1.7)*.6}if(o.userData.flame){o.userData.flame.scale.set(1,2+Math.sin(t*12)*.3,1);o.userData.light.intensity=(.45+lampK*.4)*(1+Math.sin(t*9)*.08)}})}
+function applyStyles(){const d=S.deco;
+  wallM.map=d.wallP==='stripe'?stripeTex:d.wallP==='panel'?panelTex:plasterTex;wallM.needsUpdate=true;
+  const cs=d.curtainS||'pleat',has=!!decoCol('curtain');curtains.forEach(c=>c.visible=has&&cs==='pleat');sheers.forEach(c=>c.visible=has&&cs==='sheer');roman.visible=has&&cs==='roman';if(has)sheerM.color.set(C(decoCol('curtain'),'#ffffff',.3));
+  const ls=d.lampS||'drum';lampDrum.forEach(o=>o.visible=ls==='drum');lampArc.visible=ls==='arc';lampRat.visible=ls==='rattan';lampL.position.set(...LAMPAT[ls]);lampRat.userData.m.emissive.set(decoCol('light'));
+  const rs=d.rugS||'round';rug.geometry=rugGeo[rs];rugM.map=rugMap[rs];rugM.needsUpdate=true;rug.scale.set(rs==='stripe'?1.05:1.25,1,rs==='stripe'?.72:.9);rug.position.y=rs==='stripe'?.006:.006;
+  outKey='';applySeason()}
 
 /* ---------- plants ---------- */
 const matCache={};
@@ -1147,7 +1319,7 @@ $('shB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.pot&&S.view>=0){setPot(S.view,b.dataset.pot);openRepot(S.view);return}
   if(b.dataset.seg){dexSeg=b.dataset.seg;openDex();return}
   if(b.dataset.make){make(b.dataset.make);return}
-  if(b.dataset.dk){const [k,v]=b.dataset.dk.split(':');S.deco[k]=v;applyDeco();save();sfx('tap');openDeco(true);return}
+  if(b.dataset.dk){const [k,v]=b.dataset.dk.split(':');S.deco[k]=v;applyDeco();if(k==='view')applyTime();save();sfx('tap');openDeco(true);return}
   if(b.dataset.item){const k=b.dataset.item;S.items[k]=!S.items[k];applyItems();save();openDeco(true);return}
   if(b.dataset.scene){S.scene=b.dataset.scene;applyTime();header();save();openDeco(true);return}
   if(b.dataset.photo!=null){const ph=ALBUM[+b.dataset.photo];if(ph){const v=$('viewer');v.innerHTML=`<img alt="" src="${ph.img}"><p>${esc(ph.cap)}</p><div style="display:flex;gap:10px"><button class="big ghost" type="button" data-v="close" style="width:auto;padding:10px 20px;color:#fff;background:rgba(255,255,255,.15)">닫기</button><button class="big ghost" type="button" data-v="del" style="width:auto;padding:10px 20px;color:#f2b9a8;background:rgba(255,255,255,.08)">지우기</button></div>`;v.hidden=false;v.dataset.i=b.dataset.photo}return}
@@ -1174,15 +1346,15 @@ function openRec(){const photos=ALBUM.map((p,k)=>`<button type="button" data-pho
     <h3>앨범</h3>${photos?`<div class="album">${photos}</div>`:'<div class="empty">새싹이 나거나 꽃이 피면 그날의 모습이 저절로 담겨요.<br>화분을 누르고 사진 버튼으로 직접 찍을 수도 있어요.</div>'}
     <h3>찾아온 손님</h3><div class="guests">${[['sparrow','참새',IC.bird,'아침 창밖'],['butterfly','나비',IC.fly,'꽃이 필 때'],['cat','고양이',IC.cat,'햇살 좋은 오후']].map(([k,n,ic,w])=>`<div class="${S.guest[k]?'':'no'}">${ic}<b>${n}</b>${S.guest[k]?`${S.guest[k]}번 다녀갔어요`:w}</div>`).join('')}</div>
     <h3>일지</h3>${S.log.length?`<ul class="log">${S.log.slice(0,40).map(l=>{const d=new Date(l.t);return`<li><time>${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time><span>${esc(l.x)}</span></li>`}).join('')}</ul>`:'<div class="empty">돌본 일들이 여기에 차곡차곡 쌓여요.</div>'}`)}
-function openDeco(keep){const y=keep?$('shB').scrollTop:0;const row=k=>`<h3>${DECO[k].n}</h3><div class="opts">${DECO[k].o.map(([v,n,c])=>`<button class="op" type="button" data-dk="${k}:${v}" aria-pressed="${S.deco[k]===v}"><span class="sw" style="background:${c||'repeating-linear-gradient(45deg,transparent 0 6px,rgba(120,120,100,.15) 6px 8px)'}"></span>${n}</button>`).join('')}</div>`;
+function openDeco(keep){const y=keep?$('shB').scrollTop:0;const row=k=>`<h3>${DECO[k].n}${k==='season'?` <span style="font-weight:500">· 지금은 ${SEASON_N[seasonNow()]||'비워 둠'}</span>`:''}</h3><div class="opts">${DECO[k].o.map(([v,n,c])=>{const isSvg=c&&c[0]==='<';return`<button class="op" type="button" data-dk="${k}:${v}" aria-pressed="${S.deco[k]===v}"><span class="sw" style="background:${isSvg?'rgba(255,255,255,.5)':c||'repeating-linear-gradient(45deg,transparent 0 6px,rgba(120,120,100,.15) 6px 8px)'}">${isSvg?c:''}</span>${n.replace(' · ','<br>')}</button>`}).join('')}</div>`;
   const owned=RECIPES.filter(r=>S.made[r.k]);
-  openSheet('deco','꾸미기',`<h3>창밖 풍경</h3><div class="opts">${SCENES.map(([v,n])=>`<button class="op" type="button" data-scene="${v}" aria-pressed="${S.scene===v}"><span class="sw" style="background:${{auto:'linear-gradient(135deg,#bfd6e8,#f8d4ac 50%,#33405e)',morning:'linear-gradient(#bfd6e8,#f7eedb)',rain:'linear-gradient(#8e98a4,#c5cbd0)',sunset:'linear-gradient(#e7a27e,#f8d4ac)',night:'linear-gradient(#1d2538,#33405e)'}[v]}"></span>${n}</button>`).join('')}</div>
-    ${['wall','wood','curtain','rug','chair','light','garland'].map(row).join('')}
+  openSheet('deco','꾸미기',`<h3>시간대</h3><div class="opts">${SCENES.map(([v,n])=>`<button class="op" type="button" data-scene="${v}" aria-pressed="${S.scene===v}"><span class="sw" style="background:${{auto:'linear-gradient(135deg,#bfd6e8,#f8d4ac 50%,#33405e)',morning:'linear-gradient(#bfd6e8,#f7eedb)',rain:'linear-gradient(#8e98a4,#c5cbd0)',sunset:'linear-gradient(#e7a27e,#f8d4ac)',night:'linear-gradient(#1d2538,#33405e)'}[v]}"></span>${n}</button>`).join('')}</div>
+    ${['view','season','wallP','wall','wood','curtainS','curtain','rugS','rug','chair','lampS','light','garland'].map(row).join('')}
     <h3>만든 소품</h3>${owned.length?`<div class="opts">${owned.map(r=>`<button class="op" type="button" data-item="${r.k}" aria-pressed="${!!S.items[r.k]}"><span class="sw" style="background:${r.bg}">${r.art}</span>${r.n.replace('루꼴라 토마토 ','').replace(' 드라이플라워','')}<span class="lk">${S.items[r.k]?'놓여 있어요':'치워 뒀어요'}</span></button>`).join('')}</div>`:'<div class="empty">수확한 것으로 페스토, 허브티, 드라이플라워를 만들면 방에 놓을 수 있어요.</div>'}`,true);
   $('shB').scrollTop=y;if(S.view>=0)focus(-1)}
 function openSettings(){const y=$('shB').scrollTop;const tg=(k,n,d)=>`<button class="tg" type="button" role="switch" data-set="${k}" aria-checked="${!!S[k]}"><span><b>${n}</b><small>${d}</small></span><i></i></button>`;
   openSheet('set','설정',`<h3>자라는 속도</h3><div class="seg">${SPEEDS.map(x=>`<button type="button" data-set="speed" data-v="${x.v}" aria-pressed="${S.speed===x.v}">${x.n}</button>`).join('')}</div><p class="sub">${(SPEEDS.find(x=>x.v===S.speed)||SPEEDS[1]).d}</p>
-    <h3>소리</h3>${tg('sound','효과음','물 주기, 수확, 가위 소리')}${tg('amb','자연의 소리','빗소리와 아침 새소리')}${tg('music','오르골','아주 작게 흐르는 음악')}
+    <h3>소리</h3>${tg('sound','효과음','물 주기, 수확, 가위 소리')}${tg('amb','자연의 소리','빗소리와 아침 새소리')}${tg('music','배경 음악',`시간대마다 다른 곡이 흘러요 · 지금은 ‘${nowTrack()}’`)}
     <h3>기록</h3><button class="tg" type="button" data-set="reset"><span><b>처음부터 다시</b><small>정원과 앨범을 모두 비워요</small></span></button>`);$('shB').scrollTop=y}
 $('bSet').addEventListener('click',()=>{audio();sfx('tap');sheetOpen==='set'?closeSheet():openSettings()});
 $('bSnd').addEventListener('click',()=>{audio();const on=!(S.sound||S.amb||S.music);S.sound=on;S.amb=on;if(!on)S.music=false;header();save();if(on)sfx('tap')});
@@ -1274,7 +1446,7 @@ function loop(now){const dt=Math.min(.05,(now-lastT)/1000),t=now/1000;lastT=now;
   flame.scale.set(1,2+Math.sin(t*13)*.25+Math.sin(t*7.3)*.2,1);
   if(sparkUntil>t){sparkM.opacity=Math.min(1,(sparkUntil-t)/6)*(.5+.5*Math.sin(t*3));sparks.visible=true}else sparks.visible=false;
   deco.children.forEach(g=>{if(g.userData.steam)g.rotation.y=Math.sin(t*.4)*.05});
-  visitors(dt,t);ambience(MOOD,dt);
+  visitors(dt,t);ambience(MOOD,dt);particles(dt,t);seasonLoop(t);
   if(S.view>=0||!sheetOpen||sheetShort)chips();
   if(outPass)outPass.uniforms.time.value=t%100;
   if(composer){outPass.uniforms.toneMappingExposure.value=R.toneMappingExposure;composer.render()}else R.render(scene,cam);
