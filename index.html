@@ -28,6 +28,7 @@ html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f),"Pretendard Variable","Noto Sans KR",system-ui,sans-serif;font-size:calc(16px*var(--fs));line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
 button,input,textarea{font:inherit;color:inherit}
 .app{max-width:600px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px calc(100px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
 .view[hidden]{display:none}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:1.5px solid var(--mark);padding-bottom:12px;margin-bottom:8px}
 h1{font-weight:700;font-size:clamp(28px,7vw,34px);line-height:1.15;margin:0;letter-spacing:-.03em}
@@ -276,7 +277,7 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
     <p class="note" id="kwNote"></p>
     <div class="sub" style="margin-top:32px"><h2 id="memTitle">한 달 전 오늘</h2></div>
     <div id="memory"></div>
-    <div class="sub" style="margin-top:32px"><h2>잊고 있던 어느 하루</h2><button class="btn2" id="again" type="button">다른 하루</button></div>
+    <div class="sub" id="randHead" style="margin-top:32px"><h2>잊고 있던 어느 하루</h2><button class="btn2" id="again" type="button">다른 하루</button></div>
     <div id="random"></div>
     </div>
   </section>
@@ -562,9 +563,11 @@ function renderMemory(){memDate=null;const past=Object.values(entries).filter(e=
   else if(entries[mAgo]){e=entries[mAgo];t='한 달 전 오늘'}
   else{e=past[0];t='처음 쓴 기록'}
   memDate=e.date;$('memTitle').textContent=t;$('memory').innerHTML=entryHTML(e).replace('class="entry"','class="entry" style="margin-top:0;border-top:0;padding-top:0"')+'</article>'}
-function renderRandom(){let real=Object.values(entries).filter(e=>e.date!==today());if(real.length>1)real=real.filter(e=>e.date!==memDate);const pool=real.length?real:SAMPLE;const sample=!real.length;
+/* a day at least a week old, never the one shown above; the section stays hidden until such a day exists */
+function renderRandom(){const c=parse(today());c.setDate(c.getDate()-7);const cut=ymd(c);
+  const pool=Object.values(entries).filter(e=>e.date<=cut&&e.date!==memDate);const none=!pool.length;$('randHead').hidden=none;$('random').hidden=none;if(none){$('random').innerHTML='';return}
   let pick=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&pick===lastRand)pick=pool.find(e=>e!==lastRand);lastRand=pick;
-  $('random').innerHTML=entryHTML(pick,sample)+'</article>'+(sample?'<p class="note">기록이 쌓이기 전이라 예시를 보여 줍니다.</p>':'');$('again').hidden=pool.length<2}
+  $('random').innerHTML=entryHTML(pick)+'</article>';$('again').hidden=pool.length<2}
 $('again').addEventListener('click',renderRandom);
 function runSearch(){const q=$('q').value.trim();$('qClear').hidden=!$('q').value;$('joyMain').hidden=!!q;$('results').hidden=!q;if(!q)return;
   const ql=q.toLowerCase();const hits=Object.values(entries).filter(e=>e.items.some(x=>x.toLowerCase().includes(ql))).sort((a,b)=>a.date<b.date?1:-1);
