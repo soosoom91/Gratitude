@@ -177,6 +177,20 @@ button.chip:hover{border-color:var(--mark)}
 .intro{position:fixed;inset:0;z-index:7;display:flex;align-items:flex-end;justify-content:center;background:rgba(20,18,16,.32);animation:dim .3s ease-out}
 .intro[hidden]{display:none}
 .intro.out{animation:undim .25s ease-in forwards}
+.mcard{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;margin:4px 0 26px;cursor:pointer;color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+.mcard .lab{display:block;font-size:.8em;color:var(--soft);letter-spacing:.04em}.mcard .mt{display:block;font-size:1.22em;margin:2px 0 8px}
+.mcard .wd{display:block;color:var(--mark);font-size:.95em;margin-bottom:12px}.mcard .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mcard .strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}.mcard .more{display:block;text-align:right;margin-top:10px;font-size:.86em;color:var(--soft)}
+.lnk{border:0;background:none;color:var(--soft);font:inherit;font-size:.9em;padding:10px 4px;cursor:pointer;min-height:44px}
+.mtop{display:flex;justify-content:space-between;align-items:center;margin:-6px -4px 14px}.mtop span{display:flex;gap:10px}
+.mym{text-align:center;color:var(--soft);font-size:.82em;letter-spacing:.08em;margin:0}
+.mbig{font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:1.6em;text-align:center;margin:8px 0 0;letter-spacing:-.01em;line-height:1.35}
+.mrule{width:28px;border-top:1.5px solid var(--mark);margin:18px auto 28px}
+.msec{font-size:.82em;color:var(--soft);margin:0 0 10px}.mwords{font-size:1.2em;color:var(--mark);margin:0 0 30px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:30px}.mgrid button{border:0;padding:0;background:none;cursor:pointer;display:block}
+.mgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.mquote{border-left:2px solid var(--mark);margin:0 0 6px;padding:2px 0 2px 14px;line-height:1.7}.mqd{font-size:.8em;color:var(--soft);padding-left:16px;margin:0}
+.mend{text-align:center;color:var(--mark);margin:40px 0 10px}.mend p{font-size:.8em;color:var(--soft);margin:8px 0 0}
 .sheet{width:100%;max-width:600px;background:var(--bg);border-radius:24px 24px 0 0;padding:14px 28px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px -20px rgba(0,0,0,.3);animation:rise .4s cubic-bezier(.2,.8,.2,1)}
 .intro.out .sheet{animation:sink .25s ease-in forwards}
 .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 26px}
@@ -255,6 +269,7 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
     <div class="search"><svg class="ln mg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" id="q" placeholder="지난 기록 검색" aria-label="지난 기록 검색" autocomplete="off"><button type="button" class="clr" id="qClear" aria-label="검색어 지우기" hidden>×</button></div>
     <div id="results" hidden></div>
     <div id="joyMain">
+    <button type="button" class="mcard" id="monthCard" hidden></button>
     <div class="sub"><h2>자주 쓴 단어</h2></div>
     <div class="tabs" id="kwTabs"><button data-r="week" aria-pressed="true">이번 주</button><button data-r="month" aria-pressed="false">이번 달</button><button data-r="all" aria-pressed="false">전체</button></div>
     <div class="chips" id="kw"></div>
@@ -264,6 +279,16 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
     <div class="sub" style="margin-top:32px"><h2>잊고 있던 어느 하루</h2><button class="btn2" id="again" type="button">다른 하루</button></div>
     <div id="random"></div>
     </div>
+  </section>
+  <section class="view" id="v-month" hidden>
+    <div class="mtop"><button type="button" class="lnk" data-go="joys">‹ 돌아보기</button><span><button type="button" class="lnk" id="mPrev"></button><button type="button" class="lnk" id="mNext"></button></span></div>
+    <p class="mym" id="mYm"></p>
+    <h1 class="mbig" id="mBig"></h1>
+    <div class="mrule"></div>
+    <div id="mWordsBox"><p class="msec">자주 머문 것</p><p class="mwords" id="mWords"></p></div>
+    <div id="mPhotosBox"><p class="msec">남겨 둔 장면</p><div class="mgrid" id="mGrid"></div></div>
+    <div id="mLineBox"><p class="msec">이 달의 한 줄</p><blockquote class="mquote" id="mLine"></blockquote><p class="mqd" id="mLineD"></p></div>
+    <div class="mend" aria-hidden="true"><svg viewBox="0 0 120 60" width="36" height="18"><circle cx="60" cy="16" r="6" fill="currentColor"/><line x1="30" y1="44" x2="90" y2="44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><p>사소한 일상을 다정하게.</p></div>
   </section>
 
   <section class="view" id="v-settings" hidden>
@@ -425,14 +450,19 @@ const SAMPLE=(()=>{const o=n=>{const d=new Date();d.setDate(d.getDate()-n);retur
  {date:o(9),items:['주말 아침 산책','오랜만에 연락 온 친구','직접 끓인 김치찌개가 맛있었다.','오늘도 잘 버텼다.']}]})();
 
 /* ---------- today's question: env / choice / relation in turn, no repeat within 30 days ---------- */
-const QS=[
- '오늘 당연하게 누린 것 중에 새삼 고마운 게 있었나요?','오늘 내 몸이 잘 버텨 준 순간이 있었나요?','오늘 머문 곳 중에 마음이 편했던 곳은 어디였어요?','오늘 먹은 것 중에 기억에 남는 게 있나요?','오늘 날씨나 계절이 좋다고 느낀 순간이 있었나요?',
- '일이 있어서 고마웠던 순간이 있었나요?','오늘 별일 없이 지나가서 다행이었던 일이 있나요?','예전엔 바라기만 했는데 지금은 가진 게 있나요?','오늘 눈에 들어온 풍경이나 들려온 소리 중에 좋았던 게 있나요?','내가 사는 동네에서 고마운 점이 하나 있다면요?',
- '오늘 나를 위해 한 일이 있었나요?','오늘 미루지 않고 해낸 일이 있나요?','오늘 잠깐이라도 숨 돌린 시간은 언제였어요?','오늘 내 몸을 챙긴 일이 하나 있다면요?','오늘 무리하지 않고 멈춰서 지킨 게 있나요?',
- '오늘 새로 알게 된 게 있나요? 아주 작은 것도 좋아요.','오늘 그냥 즐거워서 한 일이 있었나요?','어제보다 조금 나아진 게 있다면요?','오늘 잘 참아 낸 일이 있었나요?','오늘 하루 애쓴 나에게 고마운 점이 있다면요?',
- '오늘 고마웠던 사람이 있나요? 어떤 점이 고마웠어요?','오늘 누군가에게 받은 작은 친절이 있었나요?','오늘 내가 누군가에게 다정했던 순간이 있었나요?','오늘 나를 웃게 해 준 사람은 누구였어요?','가족에게 고마운 점을 하나 떠올려 볼까요?',
- '오늘 연락이 닿아서 반가웠던 사람이 있나요?','곁에 있어서 든든한 사람은 누구인가요?','오늘 함께 일한 사람에게 고마운 점이 있었나요?','요즘 조금 더 가까워진 사람이 있나요?','오래 못 봤지만 떠올리면 고마운 사람이 있나요?'];
-function qFor(date,off){const [y,m,d]=date.split('-').map(Number);const k=(((Math.floor(Date.UTC(y,m-1,d)/864e5)+off)%30)+30)%30;return QS[(k%3)*10+Math.floor(k/3)]}
+/* daily questions in themed groups: environment, choices, relationships, senses, discovery, rest, hard days, memory.
+   QS interleaves the groups so consecutive days move between themes, with no repeat for QS.length days */
+const QG=[
+ ['오늘 당연하게 누린 것 중에 새삼 고마운 게 있었나요?','오늘 내 몸이 잘 버텨 준 순간이 있었나요?','오늘 머문 곳 중에 마음이 편했던 곳은 어디였어요?','오늘 먹은 것 중에 기억에 남는 게 있나요?','오늘 날씨나 계절이 좋다고 느낀 순간이 있었나요?','일이 있어서 고마웠던 순간이 있었나요?','오늘 별일 없이 지나가서 다행이었던 일이 있나요?','예전엔 바라기만 했는데 지금은 가진 게 있나요?','오늘 눈에 들어온 풍경이나 들려온 소리 중에 좋았던 게 있나요?','내가 사는 동네에서 고마운 점이 하나 있다면요?'],
+ ['오늘 나를 위해 한 일이 있었나요?','오늘 미루지 않고 해낸 일이 있나요?','오늘 잠깐이라도 숨 돌린 시간은 언제였어요?','오늘 내 몸을 챙긴 일이 하나 있다면요?','오늘 무리하지 않고 멈춰서 지킨 게 있나요?','오늘 새로 알게 된 게 있나요? 아주 작은 것도 좋아요.','오늘 그냥 즐거워서 한 일이 있었나요?','어제보다 조금 나아진 게 있다면요?','오늘 잘 참아 낸 일이 있었나요?','오늘 하루 애쓴 나에게 고마운 점이 있다면요?'],
+ ['오늘 고마웠던 사람이 있나요? 어떤 점이 고마웠어요?','오늘 누군가에게 받은 작은 친절이 있었나요?','오늘 내가 누군가에게 다정했던 순간이 있었나요?','오늘 나를 웃게 해 준 사람은 누구였어요?','가족에게 고마운 점을 하나 떠올려 볼까요?','오늘 연락이 닿아서 반가웠던 사람이 있나요?','곁에 있어서 든든한 사람은 누구인가요?','오늘 함께 일한 사람에게 고마운 점이 있었나요?','요즘 조금 더 가까워진 사람이 있나요?','오래 못 봤지만 떠올리면 고마운 사람이 있나요?'],
+ ['오늘 기억에 남는 향이 있나요?','오늘 손에 닿는 느낌이 좋았던 게 있나요? 포근한 이불처럼요.','오늘 하늘을 올려다본 순간이 있었나요?','오늘 귀에 남은 노래나 목소리가 있나요?','오늘 눈길을 끈 예쁜 색이 있었나요?','오늘 따뜻했던 것 하나를 떠올려 볼까요? 햇볕도, 차 한 잔도 좋아요.','오늘 창밖을 보다가 좋았던 순간이 있었나요?','오늘 잠깐 멈춰서 바라본 게 있었나요?'],
+ ['오늘 처음 해 본 일이 있었나요?','오늘 누군가에게 배운 게 있나요?','오늘 읽거나 들은 말 중에 마음에 남은 한마디가 있나요?','늘 보던 것이 오늘따라 새롭게 보인 순간이 있었나요?','요즘 조금씩 익숙해지고 있는 게 있나요?','오늘 해 보니 생각보다 할 만했던 일이 있었나요?','오늘 궁금해서 찾아본 게 있나요?','오늘 누군가를 조금 더 이해하게 된 순간이 있었나요?'],
+ ['오늘 가장 느긋했던 순간은 언제였어요?','오늘 잠깐 걷거나 바람을 쐰 시간이 있었나요?','오늘 마신 것 중에 가장 맛있었던 건 뭐였어요?','오늘 피식 웃음이 났던 사소한 장면이 있었나요?','오늘 혼자 보낸 시간 중에 좋았던 순간이 있나요?','오늘 집에 돌아와서 가장 좋았던 건 뭐였어요?','오늘 휴대폰을 내려놓고 보낸 시간이 있었나요?','오늘 나를 쉬게 해 준 작은 것 하나는 뭐였어요?'],
+ ['힘든 하루였다면, 그 와중에 위로가 된 게 있었나요?','오늘 생각보다 괜찮았던 일이 있었나요?','걱정하던 일이 무사히 지나갔나요?','지친 나를 버티게 해 준 게 하나 있다면요?','오늘 누군가의 한마디에 힘이 났던 순간이 있나요?','오늘 누군가 내 편이 되어 준 순간이 있었나요?','오늘 하루를 잘 마친 나에게 해 주고 싶은 말이 있나요?','오늘 마음이 조금 풀렸던 순간은 언제였어요?'],
+ ['오늘 오래 기억하고 싶은 장면이 있나요?','오늘 문득 떠오른 좋은 추억이 있었나요?','일 년 전의 나와 비교하면, 지금 더 좋아진 게 있나요?','요즘 새로 생긴 좋은 습관이 있나요?','오늘 사진으로 남기고 싶었던 순간이 있었나요?','지금 가진 것 중에 오래 아끼고 싶은 게 있나요?','오늘 시간 가는 줄 몰랐던 즐거운 순간이 있었나요?','이번 계절에 고마운 것 하나를 꼽는다면요?']];
+const QS=[];for(let i=0;QS.length<QG.flat().length;i++)QG.forEach(gr=>{if(i<gr.length)QS.push(gr[i])});
+function qFor(date,off){const [y,m,d]=date.split('-').map(Number);const n=QS.length,k=(((Math.floor(Date.UTC(y,m-1,d)/864e5)+off)%n)+n)%n;return QS[k]}
 function qOff(date){try{const o=JSON.parse(ls.get(QK)||'{}');return o.date===date?o.off|0:0}catch(e){return 0}}
 function renderQ(){const show=prefs.q==='on'&&!ro;$('qBox').hidden=!show;if(show)$('qText').textContent=qFor(cur,qOff(cur))}
 $('qNext').addEventListener('click',()=>{const off=qOff(cur)+1;ls.set(QK,JSON.stringify({date:cur,off}));const t=$('qText'),b=$('qNext');
@@ -620,7 +650,7 @@ $('bkLoad').addEventListener('click',async()=>{$('bkMsg').textContent=await impo
 document.querySelectorAll('details.sec').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('details.sec[open]').forEach(o=>{if(o!==d)o.open=false})}));
 
 /* ---------- first-run sheet ---------- */
-function brandFont(){if($('bnFont'))return;const l=document.createElement('link');l.id='bnFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&text='+encodeURIComponent('사소다정')+'&display=swap';document.head.appendChild(l)}
+function brandFont(){if($('bnFont'))return;/* one small subset covers the onboarding name and month titles */const l=document.createElement('link');l.id='bnFont';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&text='+encodeURIComponent('사소다정0123456789월, 다했던순간들.')+'&display=swap';document.head.appendChild(l)}
 function showIntro(){brandFont();$('introMsg').textContent='';$('intro').classList.remove('out');$('intro').hidden=false}
 function hideIntro(){ls.set(INTRO,'1');const el=$('intro');el.classList.add('out');setTimeout(()=>{el.hidden=true;el.classList.remove('out');if(!$('v-today').hidden&&!ro)$('t0')?.focus()},240)}
 $('introGo').addEventListener('click',()=>{if($('v-today').hidden){openDay(today());go('today')}hideIntro()});
@@ -631,13 +661,37 @@ $('introAgain').addEventListener('click',showIntro);
 const maybeIntro=()=>{if(!ls.get(INTRO)&&$('lock').hidden)showIntro()};
 
 /* ---------- routing ---------- */
-const VIEWS=['today','calendar','joys','settings'];
-function go(v){if(!$('v-today').hidden&&v!=='today')saveDraft();if(!VIEWS.includes(v))v='today';VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  if(v==='calendar')renderCal();if(v==='joys'){$('q').value='';runSearch();renderKw();renderMemory();renderRandom()}if(v==='settings'){loadPreviews();renderPrefs();renderLockInfo();renderBkInfo();document.querySelectorAll('details.sec[open]').forEach(d=>d.open=false)}
+const VIEWS=['today','calendar','joys','settings','month'];
+function go(v){if(!$('v-today').hidden&&v!=='today')saveDraft();if(!VIEWS.includes(v))v='today';VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.nav button').forEach(b=>b.dataset.go===(v==='month'?'joys':v)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(v==='calendar')renderCal();if(v==='joys'){$('q').value='';runSearch();renderKw();renderMemory();renderRandom();renderMonthCard()}if(v==='month')renderMonth();if(v==='settings'){loadPreviews();renderPrefs();renderLockInfo();renderBkInfo();document.querySelectorAll('details.sec[open]').forEach(d=>d.open=false)}
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b){if(b.dataset.go==='today'&&!$('v-today').hidden)return;if(b.dataset.go==='today')openDay(today());go(b.dataset.go)}});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
+
+/* ---------- month look-back ---------- */
+let mKey='';
+const ymKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+const lastMonthKey=()=>{const n=now4();return ymKey(new Date(n.getFullYear(),n.getMonth()-1,1))};
+const monthEntries=k=>Object.values(entries).filter(e=>e.date.startsWith(k+'-')).sort((a,b)=>a.date<b.date?-1:1);
+const monthKeys=()=>[...new Set(Object.keys(entries).map(d=>d.slice(0,7)))].filter(k=>k<ymKey(now4())).sort();
+function monthWords(es){const c=new Map();es.forEach(e=>e.items.forEach(x=>words(x).forEach(w=>c.set(w,(c.get(w)||0)+1))));return [...c].sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
+function renderMonthCard(){const k=lastMonthKey(),es=monthEntries(k),card=$('monthCard');if(!es.length){card.hidden=true;return}
+  const m=+k.slice(5),w=monthWords(es),ph=es.filter(e=>e.photo).slice(-4);
+  card.innerHTML=`<span class="lab">지난 달</span><span class="mt">${m}월의 사소다정</span>${w.length?`<span class="wd">${w.map(esc).join(' · ')}</span>`:''}${ph.length?`<span class="strip">${ph.map(e=>`<img src="${esc(e.photo)}" alt="">`).join('')}</span>`:''}<span class="more">펼쳐 보기 ›</span>`;card.hidden=false}
+$('monthCard').addEventListener('click',()=>{mKey=lastMonthKey();go('month')});
+function pickLine(es){const all=[];es.forEach(e=>e.items.forEach(x=>all.push([x,e.date])));if(!all.length)return null;
+  const good=all.filter(([x])=>x.length>=8&&x.length<=90);const pool=good.length?good:all;return pool[Math.floor(Math.random()*pool.length)]}
+function renderMonth(){brandFont();const keys=monthKeys();if(!mKey||!keys.includes(mKey))mKey=keys.includes(lastMonthKey())?lastMonthKey():keys[keys.length-1]||lastMonthKey();
+  const [y,m]=mKey.split('-').map(Number),es=monthEntries(mKey),i=keys.indexOf(mKey);
+  $('mYm').textContent=`${y} · ${m}`;$('mBig').textContent=`${m}월, 다정했던 순간들.`;
+  const pv=keys[i-1],nx=keys[i+1];$('mPrev').hidden=!pv;$('mNext').hidden=!nx;
+  if(pv){$('mPrev').textContent=`‹ ${+pv.slice(5)}월`;$('mPrev').dataset.k=pv}if(nx){$('mNext').textContent=`${+nx.slice(5)}월 ›`;$('mNext').dataset.k=nx}
+  const w=monthWords(es);$('mWordsBox').hidden=!w.length;$('mWords').textContent=w.join(' · ');
+  const ph=es.filter(e=>e.photo);$('mPhotosBox').hidden=!ph.length;$('mGrid').innerHTML=ph.map(e=>`<button type="button" data-day="${e.date}" aria-label="${esc(label(e.date))}"><img src="${esc(e.photo)}" alt=""></button>`).join('');
+  const ln=pickLine(es);$('mLineBox').hidden=!ln;if(ln){$('mLine').textContent=ln[0];const d=parse(ln[1]);$('mLineD').textContent=`${d.getMonth()+1}월 ${d.getDate()}일`}}
+[$('mPrev'),$('mNext')].forEach(b=>b.addEventListener('click',()=>{mKey=b.dataset.k;renderMonth();window.scrollTo(0,0)}));
+$('mGrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-day]');if(!b)return;const d=parse(b.dataset.day);view=new Date(d.getFullYear(),d.getMonth(),1);selDay=b.dataset.day;go('calendar')});
 /* ---------- lock ---------- */
 $('unlock').addEventListener('submit',e=>e.preventDefault());
 $('pin').addEventListener('input',async()=>{const v=$('pin').value;if(v.length<4)return;if(await hash(v)===ls.get(PINK)){$('lock').hidden=true;$('pin').value='';maybeIntro()}else{$('lockMsg').textContent='비밀번호가 다릅니다.';$('pin').value=''}});
@@ -654,7 +708,7 @@ const ready=loadLocal().then(r=>{entries=r}).catch(()=>{}).then(()=>{openDay(tod
   for(const k in entries){if(!remote[k]||(entries[k].updatedAt||0)>(remote[k].updatedAt||0)){remote[k]=entries[k];try{await c.doc(k).set(entries[k])}catch(e){}}}
   const typing=getLines().some(Boolean);
   entries=remote;saveLocal().catch(()=>{});renderSums();$('storeInfo').textContent='Claude 계정에 비공개로 저장됩니다. 본인만 볼 수 있고, 다른 기기에서도 이어서 쓸 수 있습니다.';
-  if(!typing)openDay(cur);const v=location.hash.slice(1);if(v==='calendar')renderCal();if(v==='joys'){renderKw();renderMemory();renderRandom()}}catch(e){}})();
+  if(!typing)openDay(cur);const v=location.hash.slice(1);if(v==='calendar')renderCal();if(v==='joys'){renderKw();renderMemory();renderRandom();renderMonthCard()}}catch(e){}})();
 /* PWA: offline, install, keep storage */
 if(!window.claude?.use){
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
