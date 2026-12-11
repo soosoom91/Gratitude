@@ -451,7 +451,8 @@ function openDay(date){if($('lines').childElementCount)saveDraft();cur=date;cons
   renderLines(e?.items||[]);photo=e?.photo||'';renderPhoto();
   $('addLine').hidden=ro;$('saveBtn').hidden=ro;$('saveBtn').textContent='저장';$('savedAt').textContent=e&&!ro?savedLabel(e):'';updIdle();
   $('msg').textContent=ro?'지난 기록은 수정할 수 없습니다.':(!isT?'지난 날의 기록은 저장한 뒤 수정할 수 없습니다.':'');
-  const d=readDraft();
+  let d=readDraft();
+  if(d&&!d.lines.some(x=>x.trim())&&!d.photo){ls.del(DRAFT);d=null}
   if(d&&!ro&&d.date===date){renderLines(d.lines);photo=d.photo||'';renderPhoto();updIdle();$('savedAt').textContent=e?'수정 중 · 저장 전':'저장 전 · 이어서 쓰는 중'}
   else if(d&&d.date!==date&&editable(d.date)&&d.lines.some(x=>x.trim())){const dd=parse(d.date);$('msg').innerHTML=`${dd.getMonth()+1}월 ${dd.getDate()}일에 쓰다 만 글이 있습니다. <button type="button" class="resume" data-resume="${esc(d.date)}">이어 쓰기</button>`}
   renderQ();renderNudge()}
@@ -583,6 +584,7 @@ $('bkSave').addEventListener('click',async()=>{const txt=backupText(),name=`감�
   $('bkMsg').textContent='이 화면에서는 파일 저장이 되지 않습니다. 아래 "글자로 옮기기"를 이용하면 됩니다.'});
 async function importBackup(txt){let list;try{const o=JSON.parse(txt);list=(Array.isArray(o)?o:o.entries||[]).filter(valid)}catch(e){return '백업 파일을 읽을 수 없습니다.'}
   if(!list.length)return '불러올 기록이 없습니다.';
+  if($('lines').childElementCount)saveDraft();$('lines').innerHTML='';
   let n=0;for(const raw of list){if(entries[raw.date])continue;const x=norm(raw);x.updatedAt=Date.now();entries[x.date]=x;n++;if(col){try{await col.doc(x.date).set(x)}catch(err){}}}
   saveLocal();openDay(cur);return n?`${n}일치 기록을 불러왔습니다.`+(n<list.length?` 이미 있는 ${list.length-n}일은 그대로 두었습니다.`:''):'새로 불러올 기록이 없습니다. 이미 있는 날짜는 바뀌지 않습니다.'}
 const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsText(f)});
