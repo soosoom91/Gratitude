@@ -261,7 +261,7 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
     <p class="note" id="kwNote"></p>
     <div class="sub" style="margin-top:32px"><h2 id="memTitle">한 달 전 오늘</h2></div>
     <div id="memory"></div>
-    <div class="sub" style="margin-top:32px"><h2>지난 기록 하나</h2><button class="btn2" id="again" type="button">다른 기록</button></div>
+    <div class="sub" style="margin-top:32px"><h2>잊고 있던 어느 하루</h2><button class="btn2" id="again" type="button">다른 하루</button></div>
     <div id="random"></div>
     </div>
   </section>
@@ -404,8 +404,21 @@ function norm(e){const items=(e.items||[]).map(x=>typeof x==='string'?x:[x?.what
   if(e.self&&typeof e.self==='string'&&e.self.trim())items.push(e.self.trim());
   return {date:e.date,items,photo:typeof e.photo==='string'&&e.photo.startsWith('data:image/')?e.photo:'',savedAt:e.savedAt||Date.now(),updatedAt:e.updatedAt||0}}
 const valid=e=>e&&typeof e.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(e.date)&&Array.isArray(e.items);
-function saveLocal(){ls.set(LS,JSON.stringify(entries))}
-function loadLocal(){try{const o=JSON.parse(ls.get(LS)||'{}');const r={};for(const k in o)if(valid(o[k]))r[k]=norm(o[k]);return r}catch(e){return {}}}
+/* entries live in IndexedDB (room for years of photos); localStorage only if IndexedDB is unavailable */
+function loadLS(){try{const o=JSON.parse(ls.get(LS)||'{}');const r={};for(const k in o)if(valid(o[k]))r[k]=norm(o[k]);return r}catch(e){return {}}}
+let idb=null;
+function idbOpen(){return new Promise(ok=>{try{const r=indexedDB.open('sasodajeong',1);r.onupgradeneeded=()=>r.result.createObjectStore('days',{keyPath:'date'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);r.onblocked=()=>ok(null)}catch(e){ok(null)}})}
+const idbTx=(mode,fn)=>new Promise((ok,no)=>{const t=idb.transaction('days',mode);const st=t.objectStore('days');const out=fn(st);t.oncomplete=()=>ok(out&&out.result);t.onerror=t.onabort=()=>no(t.error)});
+async function loadLocal(){idb=await idbOpen();if(!idb)return loadLS();
+  try{const all=await idbTx('readonly',st=>st.getAll());const r={};for(const x of all||[])if(valid(x))r[x.date]=norm(x);
+    const old=ls.get(LS);
+    if(old){const o=loadLS();let add=0;for(const k in o)if(!r[k]||(o[k].updatedAt||0)>(r[k].updatedAt||0)){r[k]=o[k];add++}
+      if(add)await idbTx('readwrite',st=>{for(const k in o)if(r[k]===o[k])st.put(r[k])});
+      const back=await idbTx('readonly',st=>st.count());if(back>=Object.keys(o).length)ls.del(LS)}
+    return r}catch(e){idb=null;return loadLS()}}
+async function saveLocal(dates){const keys=dates||Object.keys(entries);
+  if(!idb){localStorage.setItem(LS,JSON.stringify(entries));return}
+  await idbTx('readwrite',st=>{for(const k of keys)if(entries[k])st.put(entries[k])})}
 
 const SAMPLE=(()=>{const o=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};return [
  {date:o(3),items:['퇴근길 노을이 예뻤다. 잠깐이라도 멈춰서 볼 여유가 있었다.','동료가 커피를 사줬다.','어머니와 통화했다.']},
@@ -485,7 +498,7 @@ $('form').addEventListener('submit',async ev=>{ev.preventDefault();
   const items=getLines().map(s=>s.trim()).filter(Boolean);
   if(!items.length){$('msg').textContent='한 줄 이상 적어야 저장됩니다.';$('t0').focus();return}
   const prev=entries[cur];const e={date:cur,items,photo,savedAt:prev?.savedAt||Date.now(),updatedAt:Date.now()};
-  entries[cur]=e;saveLocal();{const d=readDraft();if(d&&d.date===cur)ls.del(DRAFT)}openDay(cur);$('msg').textContent=cur===today()?'':'저장했습니다. 이 기록은 이제 수정할 수 없습니다.';
+  entries[cur]=e;try{await saveLocal([cur])}catch(err){if(prev)entries[cur]=prev;else delete entries[cur];$('msg').textContent='휴대폰 저장 공간이 부족해 저장하지 못했습니다. 쓴 글은 그대로 남아 있습니다.';return}{const d=readDraft();if(d&&d.date===cur)ls.del(DRAFT)}openDay(cur);$('msg').textContent=cur===today()?'':'저장했습니다. 이 기록은 이제 수정할 수 없습니다.';
   if(col){try{await col.doc(cur).set(e)}catch(err){$('msg').textContent='이 기기에는 저장했지만 계정 저장에 실패했습니다. 잠시 후 다시 저장하면 됩니다.'}}});
 
 /* ---------- calendar ---------- */
@@ -529,12 +542,22 @@ function runSearch(){const q=$('q').value.trim();$('qClear').hidden=!$('q').valu
 let sT=null;$('q').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(runSearch,120)});
 $('qClear').addEventListener('click',()=>{$('q').value='';runSearch();$('q').focus()});
 $('kw').addEventListener('click',ev=>{const b=ev.target.closest('[data-kw]');if(!b)return;$('q').value=b.dataset.kw;runSearch();window.scrollTo({top:0,behavior:'smooth'})});
-const STOP=new Set(['오늘','정말','너무','그냥','진짜','조금','많이','같이','다시','하루','덕분','감사','감사한','감사했다','고마워서','고마운','고맙다','있어서','해서','해줘서','줘서','것','수','때','더','잘','좀','나','내','나를','내가','우리','그리고','있다','했다','있는','하는','된','되어','같다','이','그','저','있었다','했다.','오랜만에']);
-const STRIP=/(에서|으로|에게|한테|까지|부터|이랑|하고|이라|처럼|보다|은|는|이|가|을|를|에|의|와|과|도|로|랑|만)$/;
+/* frequent words: keep nouns, drop predicates, adjectives, particles and filler words (heuristic, no dictionary) */
+const STOP=new Set(('오늘 어제 내일 요즘 지금 이번 다음 처음 마지막 시간 하루 정말 너무 그냥 진짜 조금 많이 같이 다시 덕분 덕분에 감사 고마움 행복 기분 마음 생각 느낌 특히 역시 계속 항상 아주 매우 가장 제일 모두 다들 함께 또 또한 그래서 그리고 하지만 그런데 그러나 근데 그래도 이제 아직 벌써 이미 곧 잠깐 잠시 오랜만 오랜만에 것 수 때 더 잘 좀 나 내 나를 내가 나도 저 제가 우리 우리가 너 그 이 저것 이것 그것 여기 거기 무엇 뭔가 어떤 모든 여러 다른 보통 정도 만큼 위해 통해 대해 때문 때문에 사람 일 날 자체 아무 아무일 아무것 이날 그날 매일 늘 가끔 별로 완전 엄청 되게 무척 참 꽤 살짝 결국 드디어 오랜 바로 이렇게 그렇게 어떻게 모처럼 무사히').split(' '));
+const DO=new Set('여의도 제주도 강화도 독도 울릉도 거제도 영종도 안면도 진도 완도 청산도 정도 온도 태도 속도 용도 각도 제도 지도 인도 포도 수도 반도 보도 시도 한도 난도 강도 기도 복도 고도'.split(' '));
+const ss=ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172&&c%28===20};
+const PART=/(이라서|이라고|이라|에서는|에서도|에게서|으로는|으로도|이라서|이라고|이었다|였다|이다|에서|으로|에게|한테|까지|부터|이랑|이나|처럼|보다|마다|조차|밖에|은|는|이|가|을|를|에|의|와|과|도|로|랑|만)$/;
+const PRED=/(습니다|니다|어요|아요|해요|세요|예요|에요|했다|했고|했던|했는데|해서|하고|하게|하는|하며|하면|하니|하다|한다|할|함|했|하여|웠다|웠던|웠고|워서|운|로운|스런|스러운|었다|았다|였다|었고|았고|었던|았던|었는데|았는데|는데|지만|면서|니까|어서|아서|으며|다는|다고|려고|겠다|겠|ㄴ다|던|된|되어|돼서|된다|졌다|졌는데|진|지는|주는|줘서|준|주었다|있는|있던|있어|있다|있었다|없는|없이|같은|같다|같아)$/;
+const ADJ=/^(좋|맛있|맛나|예쁘|이쁘|귀엽|즐겁|즐거|기쁘|기뻤|반갑|반가|편안|편하|따뜻|따듯|새로|소중|감사|고맙|고마|행복|든든|뿌듯|설레|재밌|재미있|신나|아름|멋지|멋있|완벽|훌륭|대단|느껴|느낀|느꼈)/;
+function words(text){const out=[];text.replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).forEach(w=>{if(!w||/^\d+$/.test(w))return;
+  if(ADJ.test(w)||PRED.test(w)&&w.length>=3||/않|하지|나서|해서|어서|아서/.test(w)&&w.length>=3)return;
+  if(w.length>=2&&/[다고서던지]$/.test(w)&&ss(w[w.length-2]))return;
+  let s=w;if(s.length>=3&&!DO.has(s)){for(let i=0;i<2&&s.length>=3&&!DO.has(s);i++)s=s.replace(PART,'');if(s.length>=3)s=s.replace(/들$/,'')}else if(s.length===2&&/[을를은는이가에도와과]$/.test(s)){/* 책을 → 책: too short, skip */return}
+  if(s.length<2||STOP.has(s)||STOP.has(w)||PRED.test(s)&&s.length>=3)return;out.push(s)});return out}
 function keywords(range){const now=now4();const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());let from='0000';
   if(range==='week'){const d=new Date(t0);d.setDate(d.getDate()-((d.getDay()+6)%7));from=ymd(d)}else if(range==='month')from=ymd(new Date(now.getFullYear(),now.getMonth(),1));
   const es=Object.values(entries).filter(e=>e.date>=from);const c=new Map();
-  es.forEach(e=>e.items.forEach(x=>x.replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).forEach(w=>{if(!w)return;const s=w.length>2?w.replace(STRIP,''):w;if(s.length<2||STOP.has(s)||STOP.has(w))return;c.set(s,(c.get(s)||0)+1)})));
+  es.forEach(e=>e.items.forEach(x=>words(x).forEach(w=>c.set(w,(c.get(w)||0)+1))));
   return {n:es.length,list:[...c].sort((a,b)=>b[1]-a[1]).slice(0,16)}}
 function renderKw(){const {n,list}=keywords(kwRange);
   $('kw').innerHTML=list.length?list.map(([w,k])=>`<button type="button" class="chip" data-kw="${esc(w)}">${esc(w)}${k>1?`<small>${k}</small>`:''}</button>`).join(''):'<p class="empty" style="padding:8px 0;text-align:left">아직 모인 단어가 없습니다.</p>';
@@ -587,7 +610,7 @@ async function importBackup(txt){let list;try{const o=JSON.parse(txt);list=(Arra
   if(!list.length)return '불러올 기록이 없습니다.';
   if($('lines').childElementCount)saveDraft();$('lines').innerHTML='';
   let n=0;for(const raw of list){if(entries[raw.date])continue;const x=norm(raw);x.updatedAt=Date.now();entries[x.date]=x;n++;if(col){try{await col.doc(x.date).set(x)}catch(err){}}}
-  saveLocal();openDay(cur);return n?`${n}일치 기록을 불러왔습니다.`+(n<list.length?` 이미 있는 ${list.length-n}일은 그대로 두었습니다.`:''):'새로 불러올 기록이 없습니다. 이미 있는 날짜는 바뀌지 않습니다.'}
+  try{await saveLocal()}catch(e){return '저장 공간이 부족해 불러오지 못했습니다.'}openDay(cur);return n?`${n}일치 기록을 불러왔습니다.`+(n<list.length?` 이미 있는 ${list.length-n}일은 그대로 두었습니다.`:''):'새로 불러올 기록이 없습니다. 이미 있는 날짜는 바뀌지 않습니다.'}
 const readFile=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=no;r.readAsText(f)});
 $('bkFile').addEventListener('change',async ev=>{const f=ev.target.files?.[0];ev.target.value='';if(!f)return;try{$('bkMsg').textContent=await importBackup(await readFile(f))}catch(e){$('bkMsg').textContent='파일을 열 수 없습니다.'}});
 $('bkCopy').addEventListener('click',async()=>{const txt=backupText();$('bkText').value=txt;
@@ -621,16 +644,16 @@ $('pin').addEventListener('input',async()=>{const v=$('pin').value;if(v.length<4
 if(ls.get(PINK)){$('lock').hidden=false;setTimeout(()=>$('pin').focus(),50)}
 
 /* ---------- boot ---------- */
-entries=loadLocal();openDay(today());go(location.hash.slice(1)||'today');maybeIntro();
+const ready=loadLocal().then(r=>{entries=r}).catch(()=>{}).then(()=>{openDay(today());go(location.hash.slice(1)||'today');maybeIntro()});
 
-(async()=>{try{if(!window.claude?.use)return;const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!u)return;
+(async()=>{try{await ready;if(!window.claude?.use)return;const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!u)return;
   const id=await u.id();if(!id)return;const base='data/users/'+id+'/lists/';const c=db.collection(base+'days');const snap=await c.get();if(snap.metadata?.fromCache)return;
   col=c;prefDoc=db.doc(base+'prefs/p');
   try{const ps=await prefDoc.get();if(ps.exists){takePrefs(ps.data());ls.set(PREF,JSON.stringify(prefs));applyPrefs();if(!$('v-settings').hidden)renderPrefs()}}catch(e){}
   const remote={};snap.docs.forEach(x=>{const v=x.data();if(valid(v))remote[v.date]=norm(v)});
   for(const k in entries){if(!remote[k]||(entries[k].updatedAt||0)>(remote[k].updatedAt||0)){remote[k]=entries[k];try{await c.doc(k).set(entries[k])}catch(e){}}}
   const typing=getLines().some(Boolean);
-  entries=remote;saveLocal();renderSums();$('storeInfo').textContent='Claude 계정에 비공개로 저장됩니다. 본인만 볼 수 있고, 다른 기기에서도 이어서 쓸 수 있습니다.';
+  entries=remote;saveLocal().catch(()=>{});renderSums();$('storeInfo').textContent='Claude 계정에 비공개로 저장됩니다. 본인만 볼 수 있고, 다른 기기에서도 이어서 쓸 수 있습니다.';
   if(!typing)openDay(cur);const v=location.hash.slice(1);if(v==='calendar')renderCal();if(v==='joys'){renderKw();renderMemory();renderRandom()}}catch(e){}})();
 /* PWA: offline, install, keep storage */
 if(!window.claude?.use){
