@@ -20,7 +20,7 @@
    COLOUR near-white ground, charcoal ink, one chosen accent used only for the title rule, numbers and buttons
    TYPE Pretendard by default; other Korean faces selectable
    LAYOUT one centred 600px column; fixed bottom tab bar */
-:root{color-scheme:light dark;--f:"Gowun Dodum";--fs:1;--m:#5f6d53;--bgL:#f3f4ef;--cardL:#fbfbf8;--inkL:#262a22;--softL:#858a7d;--lineL:#dfe2d6;--btnL:#e3e7da;--btnInkL:#4a5641;
+:root{color-scheme:light dark;--f:"Gowun Dodum";--fs:1;--m:#5f6d53;--bgL:#f3f4ef;--cardL:#fbfbf8;--inkL:#262a22;--softL:#6a6f64;--lineL:#dfe2d6;--btnL:#e3e7da;--btnInkL:#4a5641;
 --bg:light-dark(var(--bgL),color-mix(in srgb,var(--m) 6%,#141414));--card:light-dark(var(--cardL),color-mix(in srgb,var(--m) 8%,#1c1c1c));--ink:light-dark(var(--inkL),#ecebe8);--soft:light-dark(var(--softL),#9b9a96);--line:light-dark(var(--lineL),color-mix(in srgb,var(--m) 18%,#2c2c2c));--mark:light-dark(var(--m),color-mix(in srgb,var(--m) 65%,#fff));--btn:light-dark(var(--btnL),color-mix(in srgb,var(--m) 24%,#1c1c1c));--btnInk:light-dark(var(--btnInkL),color-mix(in srgb,var(--m) 45%,#fff));--a:var(--mark)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -271,7 +271,7 @@ details.alt summary{cursor:pointer;font-size:13px;color:var(--soft);min-height:3
     <div id="results" hidden></div>
     <div id="joyMain">
     <button type="button" class="mcard" id="monthCard" hidden></button>
-    <div class="sub"><h2>자주 쓴 단어</h2></div>
+    <div class="sub"><h2>마음에 머문 것</h2></div>
     <div class="tabs" id="kwTabs"><button data-r="week" aria-pressed="true">이번 주</button><button data-r="month" aria-pressed="false">이번 달</button><button data-r="all" aria-pressed="false">전체</button></div>
     <div class="chips" id="kw"></div>
     <p class="note" id="kwNote"></p>
@@ -392,16 +392,16 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 
 /* each palette is tuned as a whole: paper (bg), card, ink, muted text, hairlines, mark (title rule, numbers, dots), soft button */
 const THEMES=[
- {k:'ink',n:'먹색',bg:'#f6f5f2',card:'#ffffff',ink:'#222326',soft:'#8b8d91',line:'#e3e2de',m:'#2f3135',btn:'#e8e7e3',bi:'#2f3135'},
- {k:'navy',n:'남색',bg:'#f2f4f7',card:'#fbfcfd',ink:'#1e2633',soft:'#7f8796',line:'#dce1e9',m:'#34496b',btn:'#e0e6ef',bi:'#2c4064'},
- {k:'khaki',n:'카키',bg:'#f3f4ef',card:'#fbfbf8',ink:'#262a22',soft:'#858a7d',line:'#dfe2d6',m:'#5f6d53',btn:'#e3e7da',bi:'#4a5641'},
- {k:'brown',n:'갈색',bg:'#f6f1ea',card:'#fdfaf5',ink:'#2e2621',soft:'#8f8275',line:'#e6dbcd',m:'#7a5e48',btn:'#ede2d4',bi:'#5c4535'},
- {k:'sky',n:'하늘',bg:'#f1f5f9',card:'#fbfdfe',ink:'#1f2a33',soft:'#7d8b97',line:'#d9e4ee',m:'#6f9cc2',btn:'#dfeaf4',bi:'#34668f'},
- {k:'mint',n:'민트',bg:'#eff5f2',card:'#fafdfb',ink:'#1f2b27',soft:'#7b8c85',line:'#d4e5dd',m:'#5f9f8b',btn:'#d9ebe3',bi:'#2d6c5b'},
- {k:'yellow',n:'노랑',bg:'#f9f5e7',card:'#fffdf5',ink:'#2f2a1c',soft:'#918a74',line:'#ebe2c3',m:'#c4a03c',btn:'#f3e8c3',bi:'#7a5f14'},
- {k:'apricot',n:'살구',bg:'#faf2ec',card:'#fffaf7',ink:'#33261f',soft:'#968478',line:'#efdccf',m:'#cf8c69',btn:'#f6e0d2',bi:'#95522f'},
- {k:'pink',n:'분홍',bg:'#faf2f3',card:'#fffafb',ink:'#33242a',soft:'#978389',line:'#efdade',m:'#c88798',btn:'#f5e0e5',bi:'#94495d'},
- {k:'lavender',n:'라벤더',bg:'#f4f2f9',card:'#fcfbfe',ink:'#29253a',soft:'#8a86a0',line:'#e2deef',m:'#8c81c0',btn:'#e7e3f5',bi:'#594d93'}];
+ {k:'ink',n:'먹색',bg:'#f6f5f2',card:'#ffffff',ink:'#222326',soft:'#6e6f73',line:'#e3e2de',m:'#2f3135',btn:'#e8e7e3',bi:'#2f3135'},
+ {k:'navy',n:'남색',bg:'#f2f4f7',card:'#fbfcfd',ink:'#1e2633',soft:'#666e7c',line:'#dce1e9',m:'#34496b',btn:'#e0e6ef',bi:'#2c4064'},
+ {k:'khaki',n:'카키',bg:'#f3f4ef',card:'#fbfbf8',ink:'#262a22',soft:'#6a6f64',line:'#dfe2d6',m:'#5f6d53',btn:'#e3e7da',bi:'#4a5641'},
+ {k:'brown',n:'갈색',bg:'#f6f1ea',card:'#fdfaf5',ink:'#2e2621',soft:'#766a5f',line:'#e6dbcd',m:'#7a5e48',btn:'#ede2d4',bi:'#5c4535'},
+ {k:'sky',n:'하늘',bg:'#f1f5f9',card:'#fbfdfe',ink:'#1f2a33',soft:'#63707b',line:'#d9e4ee',m:'#6f9cc2',btn:'#dfeaf4',bi:'#34668f'},
+ {k:'mint',n:'민트',bg:'#eff5f2',card:'#fafdfb',ink:'#1f2b27',soft:'#61716b',line:'#d4e5dd',m:'#5f9f8b',btn:'#d9ebe3',bi:'#2d6c5b'},
+ {k:'yellow',n:'노랑',bg:'#f9f5e7',card:'#fffdf5',ink:'#2f2a1c',soft:'#746d5a',line:'#ebe2c3',m:'#c4a03c',btn:'#f3e8c3',bi:'#7a5f14'},
+ {k:'apricot',n:'살구',bg:'#faf2ec',card:'#fffaf7',ink:'#33261f',soft:'#7a6a5f',line:'#efdccf',m:'#cf8c69',btn:'#f6e0d2',bi:'#95522f'},
+ {k:'pink',n:'분홍',bg:'#faf2f3',card:'#fffafb',ink:'#33242a',soft:'#7b686e',line:'#efdade',m:'#c88798',btn:'#f5e0e5',bi:'#94495d'},
+ {k:'lavender',n:'라벤더',bg:'#f4f2f9',card:'#fcfbfe',ink:'#29253a',soft:'#6f6b83',line:'#e2deef',m:'#8c81c0',btn:'#e7e3f5',bi:'#594d93'}];
 const FONTS=[
  {k:'pretendard',n:'기본',d:'깔끔한 고딕',f:'Pretendard Variable',u:'https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css',s:1},
  {k:'sans',n:'정자체',d:'반듯한 본고딕',f:'Noto Sans KR',q:'Noto+Sans+KR:wght@400;700',s:1},
