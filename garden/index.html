@@ -292,6 +292,31 @@ body.night .ev{background:rgba(255,200,170,.1)}
 ul.letters{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 ul.letters li{padding:12px 14px;border-radius:10px;background:#fbf6ea;color:#4a3f33;box-shadow:0 1px 0 rgba(160,140,110,.2)}
 ul.letters p{margin:0;font:600 14.5px/1.6 var(--serif);word-break:keep-all}ul.letters time{display:block;margin-top:4px;font-size:11px;color:#a49480}
+
+#bubble.reply{border-radius:18px 18px 6px 18px;background:rgba(236,243,226,.97);color:#3f5a35;font:600 14px/1.5 var(--sans,inherit);padding:9px 14px 10px}
+#bubble .rl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#7f9466;margin-bottom:1px}
+.bond{display:flex;align-items:center;gap:8px;margin:-2px 0 10px;font-size:12.5px;color:var(--soft)}.bond b{font-weight:700;color:#5f7048}
+.bh{display:inline-flex;gap:3px}.bh i{width:14px;height:6px;border-radius:3px;background:rgba(120,130,100,.2)}.bh i.on{background:#8fa872}
+.together{display:flex;gap:8px;margin-top:12px}.together button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:14px;background:rgba(138,154,110,.12);color:#4f6040;font-weight:700;font-size:13px}
+.together svg{width:18px;height:18px}
+.games{display:grid;gap:8px}.games button{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;border-radius:16px;background:rgba(255,255,255,.55);box-shadow:0 1px 0 var(--line)}
+.games .gi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(138,154,110,.15);color:#5f7048;flex:none}.games .gi svg{width:21px;height:21px}
+.games b{display:block;font-size:14px}.games small{display:block;font-size:11.5px;color:var(--soft);margin-top:1px}.games span:nth-child(2){flex:1}
+.games em{font-style:normal;font-size:12px;font-weight:800;color:#a26f12;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}.games em svg{width:15px;height:15px;color:#d99a2b}
+.games .ok em{color:var(--soft);font-weight:600}
+body.gaming #panel,body.gaming #chips,body.gaming #nav,body.gaming #back,body.gaming .top button,body.gaming #bubble{opacity:0!important;pointer-events:none!important}
+#game{position:fixed;inset:0;z-index:14;opacity:0;transition:opacity .5s}#game.on{opacity:1}
+#game .gt{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 92px);margin:0;text-align:center;color:#fff;font:700 17px/1.4 var(--serif);text-shadow:0 2px 12px rgba(0,0,0,.35);pointer-events:none}
+#game .gx{position:absolute;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 18px);transform:translateX(-50%);padding:10px 22px;border-radius:20px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:700;font-size:13.5px}
+#game.breathe{background:radial-gradient(ellipse at 50% 45%,rgba(20,26,34,0) 30%,rgba(20,26,34,.5) 100%)}
+#game .ring{position:absolute;left:50%;top:44%;width:220px;height:220px;margin:-110px 0 0 -110px;display:grid;place-items:center;pointer-events:none}
+#game .ring i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:radial-gradient(circle,rgba(255,255,255,0) 55%,rgba(255,255,255,.18));transform:scale(.55);transition:transform 1s ease}
+#game .ring.in i{transform:scale(1);transition:transform 4s cubic-bezier(.4,0,.4,1)}#game .ring.hold i{transform:scale(1)}#game .ring.out i{transform:scale(.55);transition:transform 6s cubic-bezier(.4,0,.4,1)}
+#game .ring span{position:absolute;bottom:-46px;color:#fff;font:700 18px/1 var(--serif);text-shadow:0 2px 10px rgba(0,0,0,.4);white-space:nowrap}
+#game .dots{position:absolute;left:0;right:0;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 76px);display:flex;justify-content:center;gap:8px}#game .dots b{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);transition:background .4s}#game .dots b.on{background:#fff}
+#game canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#game.wipe{background:linear-gradient(rgba(20,26,34,.25),rgba(20,26,34,0) 30%,rgba(20,26,34,0) 70%,rgba(20,26,34,.3))}
+#game .wbar{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 128px);width:160px;height:6px;margin-left:-80px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden;pointer-events:none}#game .wbar i{display:block;width:0;height:100%;background:#fff;transition:width .3s}
 </style>
 </head>
 <body>
@@ -492,7 +517,7 @@ const stopAt=p=>p.sp==='echeveria'?2:p.sp==='rosemary'||p.sp==='lavender'?8:15;
 function sim(days){days=Math.min(Math.max(0,days),90);let left=days;
   while(left>1e-7){const d=Math.min(left,.04);left-=d;S.pd+=d*S.speed;
     S.slots.forEach((sl,i)=>{const p=sl.p;if(!p)return;p.moist=Math.max(0,p.moist-dryRate(i)*d);if(p.done)return;
-      if(p.moist>=stopAt(p))p.age+=d*S.speed*(fertOn(p)?1.25:1)*(p.mist>Date.now()-864e5?1.05:1)*(p.talk>Date.now()-864e5?1.03:1);
+      if(p.moist>=stopAt(p))p.age+=d*S.speed*(fertOn(p)?1.25:1)*(p.mist>Date.now()-864e5?1.05:1)*(p.talk>Date.now()-864e5?1.03:1)*(p.clean>Date.now()-864e5?1.02:1);
       if((p.sp==='arugula'||p.sp==='lettuce')&&p.hv>=SP[p.sp].cuts&&p.age>p.lastH+SP[p.sp].regrow*1.5)p.done=true;
       if(p.sp==='chamomile'&&p.age>SP.chamomile.end)p.done=true})}
   S.drying.forEach(d=>{if(!d.ok&&S.pd>=d.end){d.ok=true;S.items[d.k]=true;S.made[d.k]=(S.made[d.k]||0)+1;logE(`${RECIPES.find(r=>r.k===d.k).n}가 다 말랐어요`)}})}
@@ -1769,7 +1794,7 @@ const ray=new T.Raycaster();
 function tap(e){ray.setFromCamera(new T.Vector2(e.clientX/W*2-1,-(e.clientY/Hh)*2+1),cam);
   if(cat.visible){const hc=ray.intersectObject(cat,true);if(hc.length){cat.userData.wag=clock.t+2.5;sfx('purr');say('고양이가 꼬리를 살랑거려요.');return}}
   const hits=ray.intersectObjects(potsG.map(P=>P.hit),false).filter(h=>spotOpen(h.object.userData.spot));if(!hits.length){lightTap(ray);return}const i=hits[0].object.userData.spot;
-  if(S.view===i){const P=potsG[i];if(S.slots[i].p){P.wig=1;sfx('tap');buzz(8);const now=performance.now();if(now-(tap.last||0)<380){toggleClose()}tap.last=now}return}
+  if(S.view===i){const P=potsG[i];if(S.slots[i].p){P.wig=1;petPlant(i);buzz(8);const now=performance.now();if(now-(tap.last||0)<380){toggleClose()}tap.last=now}return}
   if(S.view<0&&lightTap(ray,true))return;
   if(sheetOpen)closeSheet();focus(i)}
 
@@ -2001,8 +2026,8 @@ const ECHO=['잎이 살짝 흔들렸어요.','방금 그 말, 나에게도 똑�
 let bubble=null;
 function speak(x){const i=S.view,p=S.slots[i].p;if(!p)return;closeSheet();const P=potsG[i];P.wig=1.4;p.talk=Date.now();S.words=S.words||[];S.words.unshift({t:Date.now(),sp:p.sp,x});S.words=S.words.slice(0,200);
   logE(`${SP[p.sp].n}에게: “${x}”`);sfx('chime');buzz(10);sparkSpot=i;sparkUntil=clock.t+4;if(!bubble){bubble=document.createElement('div');bubble.id='bubble';document.body.appendChild(bubble)}
-  bubble.textContent=x;bubble.dataset.i=i;bubble.classList.remove('on');void bubble.offsetWidth;bubble.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>bubble.classList.remove('on'),4200);
-  const first=!S.talked;S.talked=(S.talked||0)+1;const e=pick(ECHO);setTimeout(()=>say(first?'식물에게 건넨 말은, 사실 나에게 하는 말이기도 해요.':e==='조용히 듣고 있어요.'?`${josa(SP[p.sp].n,'이','가')} 조용히 듣고 있어요.`:e,6000),4500);
+  bubble.textContent=x;bubble.classList.remove('reply');bubble.dataset.i=i;bubble.classList.remove('on');void bubble.offsetWidth;bubble.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>bubble.classList.remove('on'),1900);
+  const first=!S.talked;S.talked=(S.talked||0)+1;respond(i,first);
   task('talk');markCare();save()}
 const bpos=new T.Vector3();
 function bubbleLoop(){if(!bubble||!bubble.classList.contains('on'))return;const i=+bubble.dataset.i,P=potsG[i];if(S.view!==i){bubble.classList.remove('on');return}
@@ -2025,7 +2050,7 @@ let lastMoodL='';const _applyTime=applyTime;applyTime=function(){if(lastMoodL&&M
 /* small things for today */
 const TASKS={water:'화분에 물 주기',talk:'식물에게 말 걸기',snap:'사진 한 장 찍기',mist:'잎에 분무해 주기',light:'불 켜거나 끄기',look:'가까이 들여다보기',deco:'방 꾸미기 하나 바꾸기',harvest:'무언가 거두기'};
 function todayTasks(){const k=dkey();if(S.tasks&&S.tasks.d===k)return S.tasks;const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*32+d.getDate();
-  let pool=['water','snap','mist','light','look','deco'];if(S.slots.some(s=>ready(s.p)))pool.push('harvest','harvest');const list=['talk'];
+  let pool=['water','snap','mist','light','look','deco',...(S.slots.some(s=>s.p)?['breathe','wipe']:[])];if(S.slots.some(s=>ready(s.p)))pool.push('harvest','harvest');const list=['talk'];
   for(let j=0;list.length<3&&j<40;j++){const c=pool[Math.floor(hr(seed,j,5)*pool.length)];if(!list.includes(c))list.push(c)}
   S.tasks={d:k,list,done:{},bonus:false};return S.tasks}
 function addSun(n,why){S.sun=(S.sun||0)+n;todo();const el=document.createElement('span');el.className='sunpop';el.textContent=`+${n}`;const t=$('todo');if(t){t.appendChild(el);setTimeout(()=>el.remove(),1600)}}
@@ -2035,7 +2060,7 @@ function todo(){let b=$('todo');if(!b){b=document.createElement('button');b.type
   const T0=todayTasks(),n=Object.keys(T0.done).length;b.innerHTML=`${SUN_IC}<b>${S.sun||0}</b><i></i><span>${n>=T0.list.length?'오늘 할 일 끝':`오늘의 작은 일 ${n}/${T0.list.length}`}</span>`;b.classList.toggle('done',n>=T0.list.length)}
 function openTodo(){const T0=todayTasks();openSheet('todo','오늘의 작은 일',`${eventLine()}<p class="sub">하나만 해도 괜찮아요. 하면 햇살이 모이고, 햇살로 새 화분을 들일 수 있어요.</p>
   <ul class="todo">${T0.list.map(k=>`<li class="${T0.done[k]?'ok':''}"><i>${T0.done[k]?'✓':''}</i><span>${TASKS[k]}</span><b>${SUN_IC}5</b></li>`).join('')}<li class="${T0.bonus?'ok':''}"><i>${T0.bonus?'✓':''}</i><span>세 가지 모두</span><b>${SUN_IC}5</b></li></ul>
-  ${shopRow()}${decoShopRow()}`,true)}
+  ${gamesRow()}${shopRow()}${decoShopRow()}`,true)}
 function shopRow(){return`<h3>화분 가게 <span style="font-weight:500">· 햇살 ${S.sun||0}</span></h3><div class="opts">${SHOP.map(o=>{const has=S.shop&&S.shop[o.k];return`<button class="op ${has?'':'locked2'}" type="button" data-shop="${o.k}"><span class="sw" style="background:${potSwatch(o.k)}"></span>${o.n}<span class="lk">${has?'들였어요':`햇살 ${o.price}`}</span></button>`}).join('')}</div>`}
 $('shB').addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const o=SHOP.find(x=>x.k===b.dataset.shop);S.shop=S.shop||{};
   if(S.shop[o.k]){say('화분을 누르고 분갈이에서 고를 수 있어요.');return}
@@ -2107,6 +2132,108 @@ setInterval(noteCheck,5*60e3);document.addEventListener('visibilitychange',()=>{
 $('shB').addEventListener('click',e=>{const b=e.target.closest('[data-set="notify"]');if(!b)return;if(!S.notify)return;
   try{if(!('Notification'in window)){S.notify=false;save();openSettings();say('이 브라우저에서는 알림을 쓸 수 없어요. 앱으로 설치하면 쓸 수 있어요.');return}
     Notification.requestPermission().then(p=>{if(p!=='granted'){S.notify=false;save();if(sheetOpen==='set')openSettings();say('알림이 꺼져 있어요. 브라우저 설정에서 허용하면 알려 드릴게요.')}else say('물이 필요하거나 거둘 때가 되면 살짝 알려 드릴게요. 밤에는 조용히 있을게요.',5200)}).catch(()=>{S.notify=false;save()})}catch(err){S.notify=false;save()}});
+
+/* ---------- the plant answers back, and small games to rest in (breathe together, wipe the leaves, catch sunlight) ---------- */
+// sounds: leaves rustling, a soft reply, wiping, a speck of sunlight
+{const sf=sfx;sfx=function(kind){if(!['rustle','reply','wipe','sun','breathIn','breathOut'].includes(kind))return sf(kind);if(!S.sound||!audio())return;const a=AC;if(a.state==='suspended')a.resume();const t=a.currentTime,out=a.createGain();out.connect(master);
+  if(kind==='rustle'||kind==='wipe'){const src=a.createBufferSource();src.buffer=noiseBuf(kind==='wipe'?.3:.9);const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=kind==='wipe'?5200:2800+Math.random()*900;f.Q.value=kind==='wipe'?1.4:.7;src.connect(f);f.connect(out);
+    if(kind==='wipe'){out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.025,t+.05);out.gain.linearRampToValueAtTime(0,t+.22)}
+    else{out.gain.setValueAtTime(0,t);[0,.14,.3,.5].forEach((d,k)=>{out.gain.linearRampToValueAtTime(.05-k*.008,t+d+.05);out.gain.linearRampToValueAtTime(.008,t+d+.13)});out.gain.linearRampToValueAtTime(0,t+.85)}src.start(t);src.stop(t+1);return}
+  if(kind==='breathIn'||kind==='breathOut'){const inn=kind==='breathIn',len=inn?4:6;[220,330,440].forEach((fq,k)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(fq*(inn?1:1.0),t);o.frequency.linearRampToValueAtTime(fq*(inn?1.06:.97),t+len);o.connect(g);g.connect(out);g.connect(verb);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018/(k+1),t+len*.45);g.gain.linearRampToValueAtTime(0,t+len);o.start(t);o.stop(t+len+.1)});return}
+  const N=kind==='sun'?[[1319,0],[1760,.08]]:REPLY_N[Math.floor(Math.random()*REPLY_N.length)];
+  N.forEach(([fq,dl])=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=fq;const o2=a.createOscillator();o2.type='sine';o2.frequency.value=fq*2.01;const g2=a.createGain();g2.gain.value=.25;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(out);g.connect(verb);
+    g.gain.setValueAtTime(0,t+dl);g.gain.linearRampToValueAtTime(kind==='sun'?.04:.05,t+dl+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dl+1.1);o.start(t+dl);o2.start(t+dl);o.stop(t+dl+1.2);o2.stop(t+dl+1.2)})}}
+const REPLY_N=[[[587,0],[880,.16]],[[659,0],[784,.13],[988,.26]],[[523,0],[784,.18]],[[698,0],[880,.12]]];
+// how each plant answers, without words
+const REACT={all:['잎을 살랑 흔들어요','해 쪽으로 살짝 고개를 들어요','잎끝이 반짝 빛나요','가만히 귀 기울이는 것 같아요','잎이 조금 더 펴졌어요'],
+  basil:['향이 살짝 진해졌어요','동그란 잎을 펴 보여요'],mint:['상쾌한 향이 퍼져요'],rosemary:['솔잎 같은 향이 은은해요'],arugula:['톡 쏘는 향이 살짝 나요'],lettuce:['잎이 보들보들 흔들려요'],
+  tomato:['줄기가 끄덕끄덕해요','풋풋한 토마토 향이 나요'],strawberry:['잎 세 장이 동시에 흔들려요'],chamomile:['작은 꽃이 고개를 까딱해요','사과 같은 향이 나요'],lavender:['보랏빛 향기가 퍼져요'],
+  pothos:['덩굴 끝이 살짝 움직여요'],echeveria:['통통한 잎이 반질반질해요','조용히 그 자리에 있어요'],monstera:['큰 잎이 천천히 흔들려요'],ficus:['넓은 잎이 반짝여요'],
+  pansy:['꽃잎이 웃는 얼굴 같아요'],nasturtium:['동그란 잎이 끄덕여요'],mum:['작은 꽃송이들이 흔들려요'],poinsettia:['붉은 잎이 따뜻해 보여요']};
+const BOND=[0,3,10,25,50],BOND_N=['처음 만난 사이','낯익은 사이','다정한 사이','오랜 친구','서로의 쉼표'];
+const BOND_UP=['','목소리가 낯익은가 봐요. 말을 걸면 잎이 먼저 반겨요.','당신이 오면 잎이 먼저 기울어요.','오래 함께한 사이예요. 이제 말하지 않아도 알 것 같아요.','당신이 이 식물의 쉼표이듯, 이 식물도 당신의 쉼표예요.'];
+const bondLv=p=>{const b=p.bond||0;let l=0;BOND.forEach((v,k)=>{if(b>=v)l=k});return l};
+function reactLine(p){const bl=bondLv(p);const pool=[...REACT.all,...(REACT[p.sp]||[]),...(REACT[p.sp]||[])];
+  if(thirsty(p))return'조금 목이 말라 보여요. 그래도 다 들었어요';if(ready(p)&&Math.random()<.4)return'열매가 햇빛에 반짝여요';
+  if(bl>=2&&Math.random()<.35)return pick(['당신 쪽으로 잎이 기울어요','말을 걸기도 전에 잎이 먼저 흔들렸어요','오늘도 와 줘서 반가운가 봐요']);return pick(pool)}
+// little leaves floating up
+const leafTex=canvasTex(64,64,(g,w,h)=>{g.translate(32,32);g.rotate(-.6);g.fillStyle='#ffffff';g.beginPath();g.moveTo(0,-26);g.quadraticCurveTo(18,-6,0,26);g.quadraticCurveTo(-18,-6,0,-26);g.fill();g.strokeStyle='rgba(0,0,0,.18)';g.lineWidth=2;g.beginPath();g.moveTo(0,-20);g.lineTo(0,22);g.stroke()});
+const leafFx=[];for(let k=0;k<14;k++){const s=new T.Sprite(new T.SpriteMaterial({map:leafTex,color:['#9cc47a','#7fae5a','#b9d68f','#f3e3a0'][k%4],transparent:true,opacity:0,depthWrite:false}));s.visible=false;s.scale.setScalar(.022);scene.add(s);leafFx.push({s,t:9})}
+const wp=new T.Vector3();
+function leafBurst(i,n=6){const P=potsG[i];P.g.getWorldPosition(wp);let c=0;for(const L of leafFx){if(c>=n)break;if(L.t<2.6)continue;c++;L.t=0;L.o=wp.clone().add(new T.Vector3((Math.random()-.5)*.12,P.base+Math.max(.06,P.H)*(.5+Math.random()*.5),(Math.random()-.5)*.08+.03));L.v=new T.Vector3((Math.random()-.5)*.05,.06+Math.random()*.05,.02+Math.random()*.03);L.sp=(Math.random()-.5)*4;L.s.visible=true}}
+function leafLoop(dt){for(const L of leafFx){if(L.t>=2.6){L.s.visible=false;continue}L.t+=dt;const q=L.t/2.6;L.s.position.copy(L.o).addScaledVector(L.v,L.t);L.s.position.x+=Math.sin(L.t*3+L.sp)*.012;L.s.material.rotation=L.sp*L.t;L.s.material.opacity=Math.min(1,L.t*5)*(1-q)}}
+// the plant leans in to listen, then answers with a sway
+function respond(i,first){const P=potsG[i],p=S.slots[i].p;if(!p)return;const before=bondLv(p);S.bondDay=S.bondDay||{};const dk=dkey()+':'+i;S.bondDay[dk]=(S.bondDay[dk]||0)+1;if(S.bondDay[dk]<=3)p.bond=(p.bond||0)+1;
+  for(const k in S.bondDay)if(!k.startsWith(dkey()))delete S.bondDay[k];const after=bondLv(p),amp=1+after*.18;P.resp={t0:clock.t,amp};
+  setTimeout(()=>{sfx('rustle');leafBurst(i,4+after*2);buzz([6,40,6])},1300);
+  setTimeout(()=>{sfx('reply');if(S.view!==i)return;if(after>before){showReply(i,BOND_UP[after],5200);addSun(5);logE(`${SP[p.sp].n}와(과) ${BOND_N[after]}가 되었어요`);setTimeout(()=>say(`${josa(SP[p.sp].n,'와','과')} ${BOND_N[after]}가 되었어요 · 햇살 5`,4200),900)}else showReply(i,reactLine(p),3800);
+    if(first)setTimeout(()=>say('식물에게 건넨 말은, 사실 나에게 하는 말이기도 해요.',6000),2200);else if(Math.random()<.3)setTimeout(()=>say(pick(['방금 그 말, 나에게도 똑같이 해 줘요.','그 말은 오늘의 나에게도 맞는 말이에요.','좋은 말은 하는 쪽도 자라게 해요.']),5200),2600)},2100);save()}
+function showReply(i,txt,ms){if(!bubble)return;bubble.innerHTML=`<span class="rl">${SP[S.slots[i].p.sp].n}</span>${esc(txt)}`;bubble.dataset.i=i;bubble.classList.add('reply');bubble.classList.remove('on');void bubble.offsetWidth;bubble.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>{bubble.classList.remove('on')},ms)}
+function respLoop(){potsG.forEach(P=>{const r=P.resp;if(!r)return;const e=clock.t-r.t0;if(P.plant.userData.y0==null)P.plant.userData.y0=P.plant.position.y;if(e>5){P.plant.position.y=P.plant.userData.y0;P.plant.userData.y0=null;P.resp=null;return}
+  const lean=e<1.3?Math.sin(e/1.3*Math.PI/2)*.07:.07*Math.max(0,1-(e-1.3)/1.2),sw=e>1.3?Math.sin((e-1.3)*8)*Math.exp(-(e-1.3)*1.2)*.07*r.amp:0;
+  P.plant.rotation.x+=lean;P.plant.rotation.z+=sw;P.plant.position.y=P.plant.userData.y0+(e>1.3?Math.max(0,Math.sin((e-1.3)*5))*Math.exp(-(e-1.3)*1.5)*.006*r.amp:0)})}
+// petting the plant in close view
+let petN=0,petT=0;function petPlant(i){const P=potsG[i],p=S.slots[i].p;sfx('rustle');leafBurst(i,2);petN++;if(petN>=4&&clock.t-petT>15){petN=0;petT=clock.t;P.resp={t0:clock.t-1.3,amp:.8};
+  if(!bubble){bubble=document.createElement('div');bubble.id='bubble';document.body.appendChild(bubble)}showReply(i,pick(['간지러운지 잎을 파르르 떨어요','잎이 손끝을 따라 흔들려요','좋은지 가만히 있어요']),3200);sfx('reply')}}
+// talk sheet: how close you two are, and small things to do together
+{const ot=openTalk;openTalk=function(i){ot(i);const p=S.slots[i].p;if(!p)return;const bl=bondLv(p),el=document.createElement('div');el.className='bond';
+  el.innerHTML=`<span class="bh">${BOND.slice(1).map((v,k)=>`<i class="${bl>k?'on':''}"></i>`).join('')}</span><b>${josa(SP[p.sp].n,'와','과')} ${BOND_N[bl]}</b>`;$('shB').prepend(el);
+  const g=document.createElement('div');g.className='together';g.innerHTML=`<button type="button" data-game="breathe">${BREATH_IC}같이 숨 고르기</button><button type="button" data-game="wipe">${WIPE_IC}잎 닦아 주기</button>`;$('shB').appendChild(g)}}
+const BREATH_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7.5" opacity=".55"/></svg>';
+const WIPE_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c5 0 12-5 13-14C9 6 5 12 5 19Z"/><path d="M5 19c3-4 6-7 10-10"/><path d="M17 15l1 2 2 1-2 1-1 2-1-2-2-1 2-1Z" fill="currentColor" stroke="none"/></svg>';
+// small games: rewards once a day each
+TASKS.breathe='식물과 숨 고르기';TASKS.wipe='잎 닦아 주기';
+const GAMES={breathe:{n:'같이 숨 고르기',d:'1분 동안 식물과 함께 천천히 숨을 쉬어요',ic:BREATH_IC},wipe:{n:'잎 닦아 주기',d:'손가락으로 잎에 앉은 먼지를 닦아 줘요',ic:WIPE_IC},mote:{n:'햇살 조각 줍기',d:'낮에 방 안을 떠다니는 빛을 눌러요 · 하루 5개',ic:SUN_IC}};
+const gameDone=k=>S.games&&S.games[k]===dkey();
+function gameReward(k,msg){S.games=S.games||{};const first=!gameDone(k);S.games[k]=dkey();if(first){addSun(5);gainXp(3)}task(k);save();setTimeout(()=>say(msg+(first?' · 햇살 5':''),5200),300)}
+function gamesRow(){const m=(S.motes&&S.motes.d===dkey())?S.motes.n:0;return`<h3>쉬어 가기 <span style="font-weight:500">· 하루 한 번 햇살을 받아요</span></h3><div class="games">${['breathe','wipe','mote'].map(k=>{const g=GAMES[k],done=k==='mote'?m>=5:gameDone(k);
+  return`<button type="button" ${k==='mote'?'data-game-info="1"':`data-game="${k}"`} class="${done?'ok':''}"><span class="gi">${g.ic}</span><span><b>${g.n}</b><small>${g.d}</small></span><em>${k==='mote'?`${m}/5`:done?'오늘 받았어요':`${SUN_IC}5`}</em></button>`}).join('')}</div>`}
+$('shB').addEventListener('click',e=>{const b=e.target.closest('[data-game],[data-game-info]');if(!b)return;audio();sfx('tap');if(b.dataset.gameInfo){say(isNight||RAIN?'햇살 조각은 맑은 낮에 창가 쪽을 떠다녀요.':'창가 쪽을 보고 있으면 반짝이는 빛이 떠다녀요. 눌러서 주워요.');return}startGame(b.dataset.game)});
+function gamePlant(){if(S.view>=0&&S.slots[S.view].p)return S.view;const i=S.slots.findIndex((s,k)=>s.p&&spotOpen(k));return i}
+function startGame(k){const i=gamePlant();if(i<0){say('먼저 씨앗을 하나 심어 주세요.');return}closeSheet();if(S.view!==i)focus(i);fz=k==='wipe'?.62:.8;frame();zoomBtn();document.body.classList.add('gaming');let w0=performance.now();const go=()=>{if((cs.tg.distanceTo(ct.tg)>.002||Math.abs(cs.r-ct.r)>.004)&&performance.now()-w0<3500){setTimeout(go,120);return}k==='breathe'?breathe(i):wipe(i)};setTimeout(go,400)}
+function endGame(el){document.body.classList.remove('gaming');el.classList.remove('on');setTimeout(()=>el.remove(),500);potsG.forEach(P=>{P.breath=0})}
+// breathe together: in 4, hold 2, out 6, five times
+function breathe(i){const P=potsG[i],p=S.slots[i].p,el=document.createElement('div');el.id='game';el.className='breathe';
+  el.innerHTML=`<p class="gt">${josa(SP[p.sp].n,'와','과')} 같이 숨을 골라요</p><div class="ring"><i></i><span>편하게 앉아요</span></div><div class="dots">${'<b></b>'.repeat(5)}</div><button type="button" class="gx">그만하기</button>`;document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  {P.g.getWorldPosition(wp);wp.y+=P.base+Math.max(.08,P.H)*.55;wp.project(cam);const rg=el.querySelector('.ring');rg.style.top=Math.max(170,Math.min(innerHeight*.6,(-wp.y*.5+.5)*innerHeight))+'px';rg.style.left=((wp.x*.5+.5)*innerWidth)+'px'}
+  const ring=el.querySelector('.ring'),lab=el.querySelector('.ring span'),dots=el.querySelectorAll('.dots b');let n=0,stop=false,tm=[];const at=(ms,f)=>tm.push(setTimeout(()=>{if(!stop)f()},ms));
+  const cycle=()=>{ring.className='ring in';lab.textContent='들이쉬어요';sfx('breathIn');P.bt={t0:clock.t,ph:'in'};
+    at(4000,()=>{ring.className='ring hold';lab.textContent='잠깐 멈춰요';P.bt={t0:clock.t,ph:'hold'}});
+    at(6000,()=>{ring.className='ring out';lab.textContent='천천히 내쉬어요';sfx('breathOut');P.bt={t0:clock.t,ph:'out'}});
+    at(12000,()=>{dots[n].className='on';n++;if(n<5)cycle();else finish()})};
+  const finish=()=>{lab.textContent='잘했어요';ring.className='ring';P.bt=null;leafBurst(i,8);sfx('reply');at(1400,()=>{endGame(el);gameReward('breathe',`다섯 번 숨을 쉬었어요. ${SP[p.sp].n}도 같이 쉬었어요.`)})};
+  at(1800,cycle);el.querySelector('.gx').addEventListener('click',()=>{stop=true;tm.forEach(clearTimeout);P.bt=null;endGame(el);say('괜찮아요. 한 번만 쉬어도 쉰 거예요.')})}
+function breathLoop(){potsG.forEach(P=>{const b=P.bt;let k=0;if(b){const e=clock.t-b.t0;k=b.ph==='in'?Math.sin(Math.min(1,e/4)*Math.PI/2):b.ph==='hold'?1:Math.cos(Math.min(1,e/6)*Math.PI/2)}P.breath=(P.breath||0)+(k-(P.breath||0))*.15;
+  const s=1+P.breath*.045;if(P.breath>.001||P.plant.userData.bs){P.plant.scale.setScalar(s);P.plant.userData.bs=P.breath>.001}})}
+// wipe the leaves: a film of dust over the plant, cleared with a finger
+function wipe(i){const P=potsG[i],p=S.slots[i].p,el=document.createElement('div');el.id='game';el.className='wipe';
+  el.innerHTML=`<canvas></canvas><p class="gt">손가락으로 잎을 살살 닦아 주세요</p><div class="wbar"><i></i></div><button type="button" class="gx">그만하기</button>`;document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  const cv2=el.querySelector('canvas'),dpr=Math.min(2,devicePixelRatio||1);cv2.width=innerWidth*dpr;cv2.height=innerHeight*dpr;const g=cv2.getContext('2d');g.scale(dpr,dpr);
+  P.g.getWorldPosition(wp);const top=wp.clone(),mid=wp.clone();top.y+=P.base+Math.max(.08,P.H);mid.y+=P.base+Math.max(.08,P.H)*.5;top.project(cam);mid.project(cam);
+  const cx=(mid.x*.5+.5)*innerWidth,cy=(-mid.y*.5+.5)*innerHeight,ty=(-top.y*.5+.5)*innerHeight,ry=Math.max(70,(cy-ty)*1.25),rx=Math.max(90,ry*.95);
+  const r=rng(7);g.save();g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.clip();const gr=g.createRadialGradient(cx,cy,0,cx,cy,Math.max(rx,ry));gr.addColorStop(0,'rgba(196,182,160,.78)');gr.addColorStop(.75,'rgba(196,182,160,.62)');gr.addColorStop(1,'rgba(196,182,160,0)');g.fillStyle=gr;g.fillRect(cx-rx,cy-ry,rx*2,ry*2);
+  for(let k=0;k<900;k++){g.fillStyle=`rgba(${120+r()*60|0},${110+r()*50|0},${90+r()*40|0},${.15+r()*.35})`;const a=r()*7,d=Math.sqrt(r()),x=cx+Math.cos(a)*d*rx,y=cy+Math.sin(a)*d*ry;g.fillRect(x,y,1+r()*2.4,1+r()*2.4)}g.restore();
+  const samp=()=>{const d=g.getImageData((cx-rx)*dpr,(cy-ry)*dpr,rx*2*dpr,ry*2*dpr).data;let c=0;for(let k=3;k<d.length;k+=4*37)if(d[k]>50)c++;return c};const total=samp()||1;
+  g.globalCompositeOperation='destination-out';let last=null,wT=0,done=false,chk=0;const bar=el.querySelector('.wbar i');
+  const rub=(x,y)=>{if(done)return;g.lineCap='round';g.lineWidth=46;g.strokeStyle='rgba(0,0,0,.55)';g.beginPath();g.moveTo(last?last[0]:x,last?last[1]:y);g.lineTo(x,y);g.stroke();last=[x,y];
+    if(performance.now()-wT>140){wT=performance.now();sfx('wipe');P.wig=Math.min(1,P.wig+.15)}if(performance.now()-chk>250){chk=performance.now();const left=samp()/total,pr=Math.min(1,(1-left)/.82);bar.style.width=(pr*100).toFixed(0)+'%';if(pr>=1)finish()}};
+  cv2.addEventListener('pointerdown',e=>{last=null;rub(e.clientX,e.clientY);cv2.setPointerCapture(e.pointerId)});cv2.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')rub(e.clientX,e.clientY)});cv2.addEventListener('pointerup',()=>{last=null});
+  const finish=()=>{done=true;cv2.style.transition='opacity .8s';cv2.style.opacity=0;p.clean=Date.now();sparkSpot=i;sparkUntil=clock.t+6;const Q=potsG[i];Q.g.getWorldPosition(wp);for(let k=0;k<30;k++){const a=k*2.4,rr=.02+.08*hr(k,3);sparkP.set([wp.x+Math.cos(a)*rr,wp.y+Q.base+.01+Math.max(.06,Q.H)*hr(k,5),wp.z+Math.sin(a)*rr],k*3)}sparkG.attributes.position.needsUpdate=true;
+    sfx('chime');leafBurst(i,6);P.resp={t0:clock.t-1.3,amp:1};el.querySelector('.gt').textContent='반짝반짝해졌어요';setTimeout(()=>{endGame(el);gameReward('wipe',`${SP[p.sp].n} 잎이 깨끗해졌어요. 빛을 더 잘 받을 거예요.`)},1600)};
+  el.querySelector('.gx').addEventListener('click',()=>{endGame(el)})}
+// specks of sunlight drifting by the window on clear days
+const moteTex=canvasTex(128,128,(g,w,h)=>{const q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,214,110,.95)');q.addColorStop(.18,'rgba(255,196,80,.75)');q.addColorStop(.5,'rgba(255,190,90,.22)');q.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=q;g.fillRect(0,0,w,h);
+  g.fillStyle='rgba(255,236,170,.95)';for(const [a,l] of[[0,58],[Math.PI/2,58],[Math.PI/4,30],[3*Math.PI/4,30]]){g.save();g.translate(64,64);g.rotate(a);g.beginPath();g.moveTo(-l,0);g.quadraticCurveTo(0,-3.5,l,0);g.quadraticCurveTo(0,3.5,-l,0);g.fill();g.restore()}g.fillStyle='#fffbe8';g.beginPath();g.arc(64,64,7,0,7);g.fill()});
+const mote=new T.Sprite(new T.SpriteMaterial({map:moteTex,color:new T.Color(1.15,1.05,.95),transparent:true,depthWrite:false,opacity:0}));mote.material.toneMapped=false;mote.scale.setScalar(.13);mote.visible=false;scene.add(mote);
+const moteHit=new T.Mesh(new T.SphereGeometry(.16,8,6),new T.MeshBasicMaterial({visible:false}));mote.add(moteHit);let moteT=0,moteLife=0,moteNext=Q.has("mote")?.2:40;const moteO=new T.Vector3();
+function moteLoop(dt,t){S.motes=S.motes&&S.motes.d===dkey()?S.motes:{d:dkey(),n:0};const ok=!isNight&&!RAIN&&MOOD!=='sunset'&&S.view<0&&S.motes.n<5&&S.welcomed&&!document.hidden;
+  if(!mote.visible){moteT+=dt;if(ok&&moteT>moteNext){moteT=0;moteNext=60+Math.random()*90;moteLife=0;moteO.set(-1+Math.random()*2,1.05+Math.random()*.7,-1.55+Math.random()*.7);mote.visible=true}return}
+  moteLife+=dt;mote.position.set(moteO.x+Math.sin(t*.5)*.08,moteO.y+Math.sin(t*.8)*.04,moteO.z+Math.cos(t*.4)*.05);const f=Math.min(1,moteLife/1.5)*Math.min(1,(28-moteLife)/2);mote.material.opacity=Math.max(0,f)*(.75+.25*Math.sin(t*4));mote.scale.setScalar(.17+.02*Math.sin(t*3));mote.material.rotation=t*.4;if(moteLife>28||!ok)mote.visible=false}
+function catchMote(){mote.visible=false;S.motes.n++;sfx('sun');buzz(8);addSun(1);if(!S.moteTip){S.moteTip=1;say('햇살 조각을 주웠어요. 맑은 낮이면 하루에 다섯 개까지 떠다녀요.',5200)}else if(S.motes.n>=5)say('오늘의 햇살 조각을 다 모았어요.',3200);save()}
+{const tp=tap;tap=function(e){if(mote.visible&&!sheetOpen){ray.setFromCamera(new T.Vector2(e.clientX/W*2-1,-(e.clientY/Hh)*2+1),cam);if(ray.intersectObject(moteHit,false).length){catchMote();return}}tp(e)}}
+// every frame: after the base sway, add the reactions
+{const bl=bubbleLoop;let lt=performance.now();bubbleLoop=function(){const n=performance.now(),dt=Math.min(.05,(n-lt)/1000);lt=n;respLoop();breathLoop();leafLoop(dt);moteLoop(dt,clock.t);bl()}}
 
 /* ---------- loop ---------- */
 const clock={t:0};let lastT=performance.now(),acc=0,timeAcc=0,saveAcc=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
