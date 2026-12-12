@@ -240,11 +240,41 @@ body.night .st{border-color:rgba(200,215,185,.3);color:#b9c7a6}body.night .st.on
 #daily .dl{margin:10px 4px 14px;font:700 19px/1.55 var(--serif);color:var(--ink);word-break:keep-all}
 #daily .big{margin-top:14px}
 body.night #daily .dc{background:#2b3240;color:#eef0ea}body.night #daily .dl{color:#f2efe6}body.night .gift{background:rgba(255,255,255,.07)}
+.hb{display:flex;gap:6px;flex:none}
+.cam.talk{width:auto;padding:0 13px 0 10px;border-radius:19px;display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;background:var(--olive);color:#f6f2ea}
+body.night .cam.talk{background:#b9c7a6;color:#1f2633}
+#bubble{position:fixed;left:0;top:0;z-index:6;max-width:min(260px,70vw);padding:10px 15px;border-radius:18px 18px 18px 6px;background:rgba(250,247,240,.96);color:#2f3a2c;font:700 15px/1.5 var(--serif);box-shadow:0 8px 28px rgba(0,0,0,.18);pointer-events:none;opacity:0;transition:opacity .5s;word-break:keep-all;text-align:center}
+#bubble.on{opacity:1;animation:bub .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes bub{from{margin-top:10px}to{margin-top:0}}
+#todo{pointer-events:auto;margin-top:9px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:16px;background:rgba(246,242,234,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);font-size:12.5px;font-weight:600;text-shadow:none;box-shadow:0 3px 14px rgba(0,0,0,.12);position:relative}
+#todo svg{width:17px;height:17px;color:#d99a2b}#todo b{font-weight:800;color:#a26f12}#todo i{width:1px;height:12px;background:var(--line)}
+#todo.done span{color:var(--soft)}
+.sunpop{position:absolute;left:14px;top:-4px;color:#d99a2b;font-weight:800;font-size:14px;animation:pop 1.6s ease-out forwards;pointer-events:none}
+@keyframes pop{0%{opacity:0;transform:translateY(4px)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.says{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.says button{text-align:left;padding:13px 16px;border-radius:16px;background:rgba(132,150,120,.12);font:700 15.5px/1.45 var(--serif);color:var(--ink)}
+.says button:active{background:rgba(132,150,120,.25)}
+body.night .says button{background:rgba(255,255,255,.07);color:#eef0ea}
+.own{display:flex;gap:8px;margin-top:10px}
+.own input{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.6);font:inherit;font-size:15px;color:var(--ink)}
+.own button{padding:0 16px;border-radius:14px;background:var(--olive);color:#f6f2ea;font-weight:700}
+ul.todo{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.todo li{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:rgba(132,150,120,.09);font-size:14.5px}
+ul.todo li i{width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(77,96,70,.35);display:grid;place-items:center;font-style:normal;font-size:12px;color:#f6f2ea;flex:none}
+ul.todo li.ok i{background:var(--olive);border-color:var(--olive)}ul.todo li.ok span{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(108,112,102,.4)}
+ul.todo li span{flex:1}ul.todo li b{display:flex;align-items:center;gap:2px;font-size:12.5px;color:#a26f12}ul.todo li b svg{width:15px;height:15px;color:#d99a2b}
+.op.locked2 .sw{opacity:.75}.op.locked2 .lk{color:#a26f12;font-weight:700}
+ul.words{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.words li{padding:10px 14px;border-radius:14px;background:rgba(132,150,120,.08)}ul.words q{display:block;font:700 15px/1.5 var(--serif);quotes:"“" "”"}ul.words span{font-size:11.5px;color:var(--soft)}
+.potop .sw{border-radius:50%}
+.topfade{position:fixed;left:0;right:0;top:0;height:clamp(110px,18vh,170px);background:linear-gradient(180deg,rgba(38,34,30,.34),rgba(38,34,30,.12) 55%,rgba(38,34,30,0));pointer-events:none;z-index:3}
+@media(max-width:520px){.ph h2 em{display:none}}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="창가 정원 3D 화면"></canvas>
 <div id="load"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 42V24"/><path d="M24 26c0-8 6-12 14-12 0 8-6 12-14 12Z"/><path d="M24 30c0-6-4-10-11-10 0 6 4 10 11 10Z"/></svg><b>창가의 시간</b><span>창가를 정리하고 있어요</span></div>
+<div class="topfade" aria-hidden="true"></div>
 <div class="top" id="top">
   <div id="brand" class="brand"><h1>창가의 시간</h1><p id="sub"></p></div>
   <button id="back" class="back glass" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>창가로</button>
@@ -399,7 +429,7 @@ const SCENES=[['auto','지금 시간'],['morning','아침'],['rain','비 오는 
 const fresh=()=>({v:3,speed:4,last:Date.now(),pd:0,sound:true,amb:true,music:true,welcomed:false,scene:'auto',care:[],
   slots:SPOTS.map((s,i)=>({on:s.kind==='sill',pot:s.kind==='sill'?['ivory','terra','ivory'][i]:POTFOR[s.kind][0],p:null})),
   inv:{},made:{},drying:[],deco:{wall:'ivory',wood:'oak',curtain:'linen',rug:'cream',chair:'boucle',light:'warm',garland:'on',view:'city',season:'auto',wallP:'plain',curtainS:'pleat',lampS:'drum',rugS:'round'},bgm:1,items:{},
-  dex:{},log:[],guest:{sparrow:0,butterfly:0,cat:0},hv:0,lastSeen:Date.now(),stamp:{n:0,last:'',days:[]},orn:{}});
+  dex:{},log:[],guest:{sparrow:0,butterfly:0,cat:0},hv:0,lastSeen:Date.now(),stamp:{n:0,last:'',days:[]},orn:{},sun:0,shop:{},tasks:null,words:[],lamp:null});
 let S=fresh(),ALBUM=[];
 const newPlant=(sp)=>{const s=SP[sp];return{sp,age:0,moist:70,t0:Date.now(),hv:0,lastH:0,nextH:s.mature||0,picked:0,done:false,fert:0,fertAt:-99,mist:0,prune:0,bush:0,seed:Math.floor(Math.random()*1e5),snaps:[],seen:0}};
 function migrate(o){if(!o)return null;if(o.v===3){const n=Object.assign(fresh(),o,{deco:Object.assign(fresh().deco,o.deco||{})});if(!o.bgm){n.music=true;n.bgm=1}return n}
@@ -439,7 +469,7 @@ const stopAt=p=>p.sp==='echeveria'?2:p.sp==='rosemary'||p.sp==='lavender'?8:15;
 function sim(days){days=Math.min(Math.max(0,days),90);let left=days;
   while(left>1e-7){const d=Math.min(left,.04);left-=d;S.pd+=d*S.speed;
     S.slots.forEach((sl,i)=>{const p=sl.p;if(!p)return;p.moist=Math.max(0,p.moist-dryRate(i)*d);if(p.done)return;
-      if(p.moist>=stopAt(p))p.age+=d*S.speed*(fertOn(p)?1.25:1)*(p.mist>Date.now()-864e5?1.05:1);
+      if(p.moist>=stopAt(p))p.age+=d*S.speed*(fertOn(p)?1.25:1)*(p.mist>Date.now()-864e5?1.05:1)*(p.talk>Date.now()-864e5?1.03:1);
       if((p.sp==='arugula'||p.sp==='lettuce')&&p.hv>=SP[p.sp].cuts&&p.age>p.lastH+SP[p.sp].regrow*1.5)p.done=true;
       if(p.sp==='chamomile'&&p.age>SP.chamomile.end)p.done=true})}
   S.drying.forEach(d=>{if(!d.ok&&S.pd>=d.end){d.ok=true;S.items[d.k]=true;S.made[d.k]=(S.made[d.k]||0)+1;logE(`${RECIPES.find(r=>r.k===d.k).n}가 다 말랐어요`)}})}
@@ -706,7 +736,7 @@ function rbox(w,h,d,r,seg=4){const g=new T.BoxGeometry(w,h,d,seg*2,seg*2,seg*2),
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.set(clamp(v.x,-w/2+r,w/2-r),clamp(v.y,-h/2+r,h/2-r),clamp(v.z,-d/2+r,d/2-r));const n=v.clone().sub(c);if(n.lengthSq()>0){n.setLength(r);v.copy(c).add(n)}p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
 const mesh=(g,m,x,y,z,par=scene,cast=true)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;par.add(o);return o};
 const WIN={x0:-1.35,x1:1.35,y0:SILL_Y,y1:2.42};const GZ=WZ-.17;
-const wallM=M('#ffffff',.95,{map:plasterTex}),woodM=M('#ffffff',.55,{map:woodTex}),trimM=M('#f3efe8',.7),ceilM=M('#f4f1ec',1);
+const wallM=M('#ffffff',.95,{map:plasterTex}),woodM=M('#ffffff',.55,{map:woodTex}),trimM=M('#f3efe8',.7),ceilM=M('#f6f2ea',1,{emissive:'#efe6d6',emissiveIntensity:.2});
 const floorM=M('#ffffff',.6,{map:floorTex});
 const floor=new T.Mesh(new T.PlaneGeometry(9,12),floorM);floor.rotation.x=-Math.PI/2;floor.position.set(0,0,3.5);floor.receiveShadow=true;scene.add(floor);
 const ceil=new T.Mesh(new T.PlaneGeometry(9,12),ceilM);ceil.rotation.x=Math.PI/2;ceil.position.set(0,2.75,3.5);scene.add(ceil);
@@ -854,7 +884,7 @@ const decoCol=(k)=>{const o=DECO[k].o.find(x=>x[0]===S.deco[k])||DECO[k].o[0];re
 function applyDeco(){wallM.color.set(decoCol('wall'));const w=S.deco.wood;woodM.color.set(w==='walnut'?'#8d6a50':w==='ash'?'#fff4e4':'#ffffff');
   const cc=decoCol('curtain');curtains.forEach(c=>c.visible=!!cc);if(cc)curtainM.color.set(cc);
   const rc=decoCol('rug');rug.visible=!!rc;if(rc)rugM.color.set(rc);chairM.color.set(decoCol('chair'));
-  garland.visible=S.deco.garland!=='off';const lc=decoCol('light');lampL.color.set(lc);shadeM.emissive.set(lc);applyStyles();applyItems()}
+  garland.visible=true;const lc=decoCol('light');lampL.color.set(lc);shadeM.emissive.set(lc);applyStyles();applyItems()}
 
 /* time of day and weather */
 // hour, sky top, sky bottom, buildings, sun colour, sun, hemi sky, hemi ground, hemi, lamp, beams, night, dusk
@@ -879,8 +909,9 @@ function applyTime(){const [h,rain]=sceneHour();RAIN=rain;let a=KF[0],b=KF[1];fo
   const el=night>.5?.6:clamp(.42+.5*sunY,.42,.95),az=night>.5?.2:(h<12?.45:-.45)*(1-sunY*.5);
   beamDir.set(az,-el,1).normalize();sun.position.copy(sun.target.position).addScaledVector(beamDir,-9);buildBeams(beamDir);
   beamMat.uniforms.k.value=beamK;beamMat.uniforms.col.value.set(dusk>.4?'#ffb070':'#ffe2b0');
-  lampL.intensity=lampK*2.6;if(lampRat.userData.m)lampRat.userData.m.emissiveIntensity=lampK*.8;shadeM.emissiveIntensity=lampK*1.6;sillSpot.intensity=lampK*(rain&&night<.5?.6:1.5);fill.intensity=rain?.22:night>.5?.04:.07;
-  if(garland.userData.bm){const gk=lampK*.9+.1;garland.userData.bm.emissiveIntensity=gk*2;garland.userData.pm.opacity=gk}
+  const lk=S.lamp===false?0:S.lamp===true?Math.max(lampK,.7):lampK;lampL.intensity=lk*2.6;if(lampRat.userData.m)lampRat.userData.m.emissiveIntensity=lk*.8;shadeM.emissiveIntensity=lk*1.6;sillSpot.intensity=lk*(rain&&night<.5?.6:1.5);
+  ceilM.emissiveIntensity=night>.5?.03+lk*.07:rain?.12:dusk>.4?.18:.26;fill.intensity=rain?.22:night>.5?.04:.07;
+  if(garland.userData.bm){const gk=S.deco.garland==='off'?0:lampK*.9+.1;garland.userData.pm.visible=gk>0;garland.userData.bm.emissiveIntensity=gk*2;garland.userData.pm.opacity=gk}
   flameM.color.setRGB(1+2*lampK,.7+1.3*lampK,.4+.6*lampK);
   curtainM.emissiveIntensity=isNight?.02:rain?.06:.16;curtainM.emissive.set(dusk>.4?'#ffd2a8':'#fff6e6');
   rainGlass.material.opacity=rain?.85:0;streaks.material.opacity=rain?(night>.5?.12:.28):0;
@@ -1506,6 +1537,29 @@ function ornLoop(t,dt){ornG.children.forEach(g=>{const u=g.userData;if(u.moon){c
   if(u.fish){u.fish.rotation.y=t*.6;u.fish.position.y=.048+Math.sin(t*.9)*.008;u.fish.children[0].children[1].rotation.y=Math.sin(t*9)*.5}
   const on=S.music&&AC&&AC.state==='running';if(u.drum&&on)u.drum.rotation.x=t*1.4;if(u.led)u.led.color.setRGB(on?3:.25,on?1.6:.2,on?.4:.1)})}
 
+/* ---------- ceiling: soft light from the window, a plaster cornice ---------- */
+{const tex=canvasTex(8,256,(g,w,h)=>{const q=g.createLinearGradient(0,h,0,0);q.addColorStop(0,'#ffffff');q.addColorStop(.12,'#f2ebe0');q.addColorStop(.38,'#9a948a');q.addColorStop(1,'#77736c');g.fillStyle=q;g.fillRect(0,0,w,h)});
+  ceilM.emissiveMap=tex;ceilM.needsUpdate=true;
+  const cm=M('#f6f2ea',.8);const prof=[[0,0],[.0,.02],[.03,.035],[.05,.07],[.075,.09],[.085,.12],[.1,.13],[.1,.14]];
+  const sh=new T.Shape();sh.moveTo(0,0);prof.forEach(([x,y])=>sh.lineTo(x,y));sh.lineTo(0,.14);sh.lineTo(0,0);
+  const run=(len,x,z,ry)=>{const g=new T.ExtrudeGeometry(sh,{depth:len,bevelEnabled:false,curveSegments:1});g.translate(0,0,-len/2);const o=new T.Mesh(g,cm);o.position.set(x,2.75-.14,z);o.rotation.y=ry;o.receiveShadow=true;scene.add(o)};
+  run(6.2,0,WZ,-Math.PI/2);run(12,-3.0,3.9,0);run(12,3.0,3.9,Math.PI)}
+
+/* ---------- pots you can bring home with sunlight ---------- */
+{const p=potGeo.attributes.position,uv=potGeo.attributes.uv;for(let i=0;i<p.count;i++)uv.setY(i,clamp(p.getY(i)/.175));uv.needsUpdate=true}
+const potTex=(draw)=>canvasTex(512,256,draw);
+const SHOP=[
+  {k:'speck',n:'스펙클 세라믹',price:20,c:'#efe7d8',draw:(g,w,h)=>{const r=rng(3);g.fillStyle='#efe7d8';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${60+r()*40|0},${50+r()*30|0},${40},${.3+r()*.5})`;g.beginPath();g.arc(r()*w,r()*h,.6+r()*1.8,0,7);g.fill()}}},
+  {k:'stripe',n:'파란 줄무늬',price:30,c:'#f4f0e8',draw:(g,w,h)=>{g.fillStyle='#f4f0e8';g.fillRect(0,0,w,h);g.fillStyle='#3d5f8c';[[.2,.05],[.3,.015],[.58,.06],[.7,.015]].forEach(([y,t])=>g.fillRect(0,h*y,w,h*t))}},
+  {k:'dots',n:'물방울 분홍',price:30,c:'#ecc6c0',draw:(g,w,h)=>{g.fillStyle='#ecc6c0';g.fillRect(0,0,w,h);g.fillStyle='#fbf6ef';for(let y=0;y<9;y++)for(let x=0;x<24;x++){g.beginPath();g.arc((x+(y%2)*.5)*w/24,h*.12+y*h*.1,4.5,0,7);g.fill()}}},
+  {k:'navy',n:'깊은 남색 유약',price:40,c:'#2f3e5c',gloss:1,draw:(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#5b6f93');q.addColorStop(.18,'#2f3e5c');q.addColorStop(1,'#26324c');g.fillStyle=q;g.fillRect(0,0,w,h)}},
+  {k:'moss',n:'흘러내린 유약',price:40,c:'#c8b89a',gloss:1,draw:(g,w,h)=>{g.fillStyle='#c9ab86';g.fillRect(0,0,w,h);const r=rng(9);g.fillStyle='#6f7f52';g.fillRect(0,0,w,h*.32);for(let x=0;x<w;x+=6){const d=h*(.32+r()*.12+Math.max(0,Math.sin(x*.05))*.08*r());g.beginPath();g.ellipse(x+3,d,4,6,0,0,7);g.fill();g.fillRect(x,h*.3,6,d-h*.3)}}},
+  {k:'face',n:'웃는 얼굴',price:60,c:'#f3ede2',draw:(g,w,h)=>{g.fillStyle='#f3ede2';g.fillRect(0,0,w,h);for(const cx of[0,w]){g.strokeStyle='#4a3f36';g.lineWidth=4;g.lineCap='round';
+      for(const s of[-1,1]){g.beginPath();g.arc(cx+s*24,h*.47,8,Math.PI*.15,Math.PI*.85);g.stroke()}g.beginPath();g.arc(cx,h*.55,9,Math.PI*.2,Math.PI*.8);g.stroke();
+      g.fillStyle='rgba(232,140,130,.45)';for(const s of[-1,1]){g.beginPath();g.ellipse(cx+s*40,h*.56,9,5,0,0,7);g.fill()}}}}];
+SHOP.forEach(o=>{POTS[o.k]={n:o.n,c:o.c,r:o.gloss?.3:.55};const t=potTex(o.draw);potMat[o.k]=o.gloss?new T.MeshPhysicalMaterial({map:t,roughness:.28,clearcoat:.8}):M('#ffffff',.5,{map:t});POTFOR.sill.push(o.k);POTFOR.stand.push(o.k)});
+const potSwatch=k=>{const o=SHOP.find(x=>x.k===k);if(!o)return POTS[k].c;const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');for(const ox of[32,-96]){g.save();g.translate(ox,0);g.scale(.25,.25);o.draw(g,512,256);g.restore()}return`url(${c.toDataURL()}) center/cover`};
+
 /* ---------- visitors ---------- */
 const ledge=box(WIN.x1-WIN.x0,.03,.14,M('#9aa0a4',.8),0,SILL_Y-.035,GZ-.12,true);
 const sparrow=new T.Group();sparrow.visible=false;scene.add(sparrow);
@@ -1565,31 +1619,32 @@ mister.visible=false;scene.add(mister);
 
 /* ---------- camera ---------- */
 const cs={az:0,po:1.5,r:6,tg:new T.Vector3(0,1.2,-1.6)},ct={az:0,po:1.5,r:6,tg:new T.Vector3(0,1.2,-1.6)};
-let W=1,Hh=1,offY=0,offX=0,zoom=1,panX=0;
+let W=1,Hh=1,offY=0,offX=0,zoom=1,panX=0,fz=1;
 function frame(){const asp=(W-offX)/(Hh-offY),port=asp<1;cam.fov=port?46:36;const tv=Math.tan(cam.fov/2*Math.PI/180),fH=Hh+offY,tH=tv*(W-offX)/fH,tV=tv*(Hh-offY)/fH;
   if(S.view<0){const hw=port?1.45:2.25;ct.tg.set(panX,port?1.36:1.3,-1.6);ct.r=clamp(Math.max(hw/tH,(sheetShort&&sheetOpen?1.05:1.5)/tV),3.6,12)*zoom;ct.po=1.5;ct.az=clamp(ct.az,-.3,.3);return}
   const P=potsG[S.view],ps=SPOTS[S.view].pos,kind=SPOTS[S.view].kind,H=P.H,w=kind==='floor'?.34:S.slots[S.view].pot==='long'?.27:.16,hang=kind==='hang',low=hang&&(S.slots[S.view].p||{}).sp!=='mint'?Math.min(H,.35):0;
-  const tot=P.base+H+.05+low,rH=(w+H*.25)*1.35/tH,rV=(tot/2)*1.4/tV;ct.r=Math.max(.9,rH,rV)*zoom;ct.po=kind==='floor'?1.42:1.35;ct.tg.set(ps[0],ps[1]+tot/2-low+.02,ps[2]);ct.az=clamp(ct.az,-.7,.7)}
+  const tot=P.base+H+.05+low,rH=(w+H*.25)*1.35/tH,rV=(tot/2)*1.4/tV;const cl=clamp((1-fz)/.62);ct.r=Math.max(.9,rH,rV)*fz;ct.po=(kind==='floor'?1.42:1.35)+cl*.1;ct.tg.set(ps[0],lerp(ps[1]+tot/2-low+.02,ps[1]+P.base+Math.max(.03,H*(hang?.2:.5)),cl),ps[2]);ct.az=clamp(ct.az,-.7,.7)}
 function resize(){W=innerWidth;Hh=innerHeight;R.setSize(W,Hh,false);if(composer){composer.setPixelRatio(R.getPixelRatio());composer.setSize(W,Hh)}
   const wide=W>=900;offX=0;offY=0;if(S.view>=0){if(wide)offX=444;else offY=($('panel').offsetHeight||300)+12}else offY=sheetOpen&&sheetShort?Math.round($('sheet').offsetHeight*.92):60;
   cam.aspect=W/Hh;if(offX||offY)cam.setViewOffset(W+offX,Hh+offY,offX,offY,W,Hh);else cam.clearViewOffset();cam.updateProjectionMatrix();frame()}
 addEventListener('resize',resize);
 const cv=$('c');let drag=null,pinch=null;const ptrs=new Map();
-cv.addEventListener('pointerdown',e=>{audio();ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:zoom};drag=null;return}
+cv.addEventListener('pointerdown',e=>{audio();ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:zoom,fz};drag=null;return}
   drag={x:e.clientX,y:e.clientY,az:ct.az,px:panX,moved:0};cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,[e.clientX,e.clientY]);
-  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];zoom=clamp(pinch.z*pinch.d/Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])),.72,1.25);frame();return}
+  if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const q=pinch.d/Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]));if(S.view>=0){fz=clamp(pinch.fz*q,.38,1.15);if(fz<.7)task('look')}else zoom=clamp(pinch.z*q,.72,1.25);frame();return}
   if(!drag)return;const dx=e.clientX-drag.x;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(e.clientY-drag.y));
   if(S.view<0&&W<H()){panX=clamp(drag.px-dx/W*2.4,-.95,.95);ct.az=clamp(drag.az-dx/W*.25,-.3,.3)}else ct.az=drag.az-dx/W*2.2;frame()});
 const H=()=>Hh;
 const endPtr=e=>{const was=drag;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(was&&ptrs.size===0){drag=null;if(was.moved<8)tap(e)}};
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);drag=null;pinch=null});
-cv.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*(1+Math.sign(e.deltaY)*.08),.72,1.25);frame()},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();const k=1+Math.sign(e.deltaY)*.08;if(S.view>=0){fz=clamp(fz*k,.38,1.15);if(fz<.7)task('look');zoomBtn()}else zoom=clamp(zoom*k,.72,1.25);frame()},{passive:false});
 const ray=new T.Raycaster();
 function tap(e){ray.setFromCamera(new T.Vector2(e.clientX/W*2-1,-(e.clientY/Hh)*2+1),cam);
   if(cat.visible){const hc=ray.intersectObject(cat,true);if(hc.length){cat.userData.wag=clock.t+2.5;sfx('purr');say('고양이가 꼬리를 살랑거려요.');return}}
-  const hits=ray.intersectObjects(potsG.map(P=>P.hit),false);if(!hits.length)return;const i=hits[0].object.userData.spot;
-  if(S.view===i){const P=potsG[i];if(S.slots[i].p){P.wig=1;sfx('tap');buzz(8)}return}
+  const hits=ray.intersectObjects(potsG.map(P=>P.hit),false);if(!hits.length){lightTap(ray);return}const i=hits[0].object.userData.spot;
+  if(S.view===i){const P=potsG[i];if(S.slots[i].p){P.wig=1;sfx('tap');buzz(8);const now=performance.now();if(now-(tap.last||0)<380){toggleClose()}tap.last=now}return}
+  if(S.view<0&&lightTap(ray,true))return;
   if(sheetOpen)closeSheet();focus(i)}
 
 /* ---------- UI ---------- */
@@ -1626,7 +1681,7 @@ function chips(){const box=$('chips');if(chipEls.length!==SPOTS.length){box.inne
 
 /* the panel shown when a pot is chosen */
 let clearArm=0;
-const potOpts=i=>POTFOR[SPOTS[i].kind].filter(k=>k!=='long'||!S.slots[i].p||['basil','arugula','lettuce','mint','strawberry','chamomile'].includes(S.slots[i].p.sp));
+const potOpts=i=>POTFOR[SPOTS[i].kind].filter(k=>(!SHOP.some(o=>o.k===k)||(S.shop&&S.shop[k]))&&(k!=='long'||!S.slots[i].p||['basil','arugula','lettuce','mint','strawberry','chamomile','pansy'].includes(S.slots[i].p.sp)));
 function potSeg(i){return`<div class="seg" role="group" aria-label="화분 고르기">${potOpts(i).map(k=>`<button type="button" data-pot="${k}" aria-pressed="${S.slots[i].pot===k}">${POTS[k].n}</button>`).join('')}</div>`}
 let lastPanel='';
 function panel(force){const el=$('panel');if(S.view<0){el.classList.remove('on');lastPanel='';return}
@@ -1637,7 +1692,7 @@ function panel(force){const el=$('panel');if(S.view<0){el.classList.remove('on')
   else{const s=SP[p.sp],m=s.miles,last=m[m.length-1][1],days=Math.max(1,Math.floor((Date.now()-p.t0)/864e5)+1),meta=P.meta||{},rd=ready(p),pi=pruneInfo(p),th=thirsty(p);
     const prog=`<div class="prog" aria-hidden="true"><div class="tr"></div><div class="fl" style="width:${clamp(p.age/last)*100}%"></div>${m.map(([n,a],j)=>`<div class="m ${p.age>=a?'ok':''}" style="left:${a/last*100}%"></div><div class="lb ${j===m.length-1?'e':j===0&&a/last<.08?'s':''}" style="left:${a/last*100}%">${n}</div>`).join('')}</div>`;
     const act=(a,ic,lab,on,go,cls='')=>`<button class="act ${go?'go':''} ${cls}" type="button" data-a="${a}" ${on?'':'aria-disabled="true"'}>${ic}<span>${lab}</span></button>`;
-    h=`<div class="ph"><div><h2>${s.n}<em>${s.la}</em></h2><p>${status(p,meta)} · ${s.start==='씨앗'?'심은':'옮겨 심은'} 지 ${days}일째</p></div><button class="cam" type="button" data-a="snap" aria-label="사진 찍기">${IC.cam}</button></div>
+    h=`<div class="ph"><div><h2>${s.n}<em>${s.la}</em></h2><p>${status(p,meta)} · ${s.start==='씨앗'?'심은':'옮겨 심은'} 지 ${days}일째</p></div><div class="hb"><button class="cam talk" type="button" data-a="talk" aria-label="말 걸기">${TALK_IC}<span>말 걸기</span></button><button class="cam" type="button" data-a="zoom" aria-label="${fz<.7?'멀리 보기':'가까이 보기'}" id="zb">${fz<.7?ZOUT_IC:ZIN_IC}</button><button class="cam" type="button" data-a="snap" aria-label="사진 찍기">${IC.cam}</button></div></div>
       ${prog}<p class="nx">${nextText(p,meta)}</p>
       <div class="stat"><span>흙</span><div class="bar"><i style="width:${p.moist.toFixed(0)}%"></i></div><b>${moistWord(p.moist,p)}</b></div>
       <p class="tip">${IC.seed}<span>${careTip(p)}</span></p>
@@ -1648,7 +1703,7 @@ function panel(force){const el=$('panel');if(S.view<0){el.classList.remove('on')
 $('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;audio();const i=S.view;
   if(b.dataset.pot){setPot(i,b.dataset.pot);return}
   const a=b.dataset.a;if(b.getAttribute('aria-disabled')==='true'){whyNot(a);return}
-  ({water,mist,prune,fert,harvest,plant:()=>openSeeds(i),snap:()=>{snapReq={i,label:'오늘의 모습'}},repot:()=>openRepot(i),clear:()=>clearPot(i,false),clear2:()=>clearPot(i,true),remove:()=>{S.slots[i].on=false;build(i);save();panel()}})[a]?.()});
+  ({talk:()=>openTalk(i),zoom:toggleClose,water,mist,prune,fert,harvest,plant:()=>openSeeds(i),snap:()=>{snapReq={i,label:'오늘의 모습'}},repot:()=>openRepot(i),clear:()=>clearPot(i,false),clear2:()=>clearPot(i,true),remove:()=>{S.slots[i].on=false;build(i);save();panel()}})[a]?.()});
 function whyNot(a){const p=S.slots[S.view].p;if(!p)return;
   const t={mist:p.sp==='echeveria'?'다육이는 잎이 젖는 걸 좋아하지 않아요.':p.sp==='lavender'||p.sp==='rosemary'?'건조한 공기를 좋아해서 분무는 하지 않아도 돼요.':'',
     prune:'지금은 다듬을 곳이 없어요. 필요할 때 알려 드릴게요.',fert:fertOn(p)?'비료가 아직 흙에 남아 있어요.':p.age<=SP[p.sp].germ+5?'뿌리가 자리 잡은 뒤에 주는 게 좋아요.':'얼마 전에 비료를 주었어요. 조금 더 지켜봐요.',harvest:nextText(p,potsG[S.view].meta)}[a];if(t)say(t)}
@@ -1695,7 +1750,7 @@ function openRec(){const photos=ALBUM.map((p,k)=>`<button type="button" data-pho
   const made=Object.values(S.made).reduce((a,b)=>a+b,0);
   openSheet('rec','성장 기록',`<div class="stampbox"><h3 style="margin-top:4px">창가 도장 <span style="font-weight:500">· 하루에 하나씩, 모은 도장은 사라지지 않아요</span></h3>${stampRow((S.stamp&&S.stamp.n)||0)}${giftLine()}</div><div class="stats"><div><b>${S.care.length}</b><span>돌본 날</span></div><div><b>${S.hv}</b><span>거둔 횟수</span></div><div><b>${made}</b><span>만든 것</span></div></div>
     <h3>앨범</h3>${photos?`<div class="album">${photos}</div>`:'<div class="empty">새싹이 나거나 꽃이 피면 그날의 모습이 저절로 담겨요.<br>화분을 누르고 사진 버튼으로 직접 찍을 수도 있어요.</div>'}
-    <h3>찾아온 손님</h3><div class="guests">${[['sparrow','참새',IC.bird,'아침 창밖'],['butterfly','나비',IC.fly,'꽃이 필 때'],['cat','고양이',IC.cat,'햇살 좋은 오후']].map(([k,n,ic,w])=>`<div class="${S.guest[k]?'':'no'}">${ic}<b>${n}</b>${S.guest[k]?`${S.guest[k]}번 다녀갔어요`:w}</div>`).join('')}</div>
+    ${wordsHTML()}<h3>찾아온 손님</h3><div class="guests">${[['sparrow','참새',IC.bird,'아침 창밖'],['butterfly','나비',IC.fly,'꽃이 필 때'],['cat','고양이',IC.cat,'햇살 좋은 오후']].map(([k,n,ic,w])=>`<div class="${S.guest[k]?'':'no'}">${ic}<b>${n}</b>${S.guest[k]?`${S.guest[k]}번 다녀갔어요`:w}</div>`).join('')}</div>
     <h3>일지</h3>${S.log.length?`<ul class="log">${S.log.slice(0,40).map(l=>{const d=new Date(l.t);return`<li><time>${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time><span>${esc(l.x)}</span></li>`}).join('')}</ul>`:'<div class="empty">돌본 일들이 여기에 차곡차곡 쌓여요.</div>'}`)}
 function openDeco(keep){const y=keep?$('shB').scrollTop:0;const row=k=>`<h3>${DECO[k].n}${k==='season'?` <span style="font-weight:500">· 지금은 ${SEASON_N[seasonNow()]||'비워 둠'}</span>`:''}</h3><div class="opts">${DECO[k].o.map(([v,n,c])=>{const isSvg=c&&c[0]==='<';return`<button class="op" type="button" data-dk="${k}:${v}" aria-pressed="${S.deco[k]===v}"><span class="sw" style="background:${isSvg?'rgba(255,255,255,.5)':c||'repeating-linear-gradient(45deg,transparent 0 6px,rgba(120,120,100,.15) 6px 8px)'}">${isSvg?c:''}</span>${n.replace(' · ','<br>')}</button>`}).join('')}</div>`;
   const owned=RECIPES.filter(r=>S.made[r.k]);
@@ -1713,7 +1768,7 @@ $('back').addEventListener('click',()=>{sfx('tap');focus(-1)});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('viewer').hidden)$('viewer').hidden=true;else if(sheetOpen)closeSheet();else if(S.view>=0)focus(-1)}});
 
 /* ---------- actions ---------- */
-function focus(i){if(i>=0&&sheetOpen&&sheetOpen!=='seed'&&sheetOpen!=='repot')closeSheet();S.view=i;clearArm=0;ct.az=0;
+function focus(i){if(i!==S.view)fz=1;if(i>=0&&sheetOpen&&sheetOpen!=='seed'&&sheetOpen!=='repot')closeSheet();S.view=i;clearArm=0;ct.az=0;
   $('nav').classList.toggle('off',i>=0);$('back').hidden=i<0;$('brand').hidden=i>=0;if(i<0&&(sheetOpen==='seed'||sheetOpen==='repot'))closeSheet();
   panel(true);resize();chips();save();
   if(i>=0){const p=S.slots[i].p;if(p){const m=potsG[i].meta;if(p.seen&&m.leaves>p.seen+0&&!isFoliage(p.sp)||p.seen&&m.leaves>p.seen&&isFoliage(p.sp)){const d=m.leaves-p.seen;say(`어제보다 새잎이 ${d}장 더 났어요.`)}p.seen=m.leaves||p.seen;settleT=0}}}
@@ -1795,6 +1850,83 @@ $('shB').addEventListener('click',e=>{const b=e.target.closest('[data-orn]');if(
 let idleT=0;['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{idleT=0},{passive:true}));
 setInterval(()=>{idleT+=30;if(idleT>=270&&!sheetOpen&&S.view<0&&!document.hidden&&$('welcome')==null&&!$('daily')){idleT=0;const pool=[...(HEAL[RAIN?'rain':MOOD]||[]),...HEAL.all];say(pick(pool),7000)}},30000);
 
+/* ---------- talking to a plant, looking closer, light switches, small daily things, the pot shop ---------- */
+const TALK_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4.5 12.2c0-4 3.4-7 7.5-7s7.5 3 7.5 7-3.4 7-7.5 7c-1 0-2-.2-2.9-.5L5 19.6l1-3.4c-.9-1.1-1.5-2.5-1.5-4Z"/><path d="M9 12.4c.9 1.2 2 1.6 3 1.6s2.1-.4 3-1.6" stroke-linecap="round"/></svg>';
+const ZIN_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5M10.5 8v5M8 10.5h5"/></svg>';
+const ZOUT_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5M8 10.5h5"/></svg>';
+const SUN_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity=".25"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>';
+
+/* look closer */
+function zoomBtn(){const b=$('zb');if(b){b.innerHTML=fz<.7?ZOUT_IC:ZIN_IC;b.setAttribute('aria-label',fz<.7?'멀리 보기':'가까이 보기')}}
+function toggleClose(){if(S.view<0)return;fz=fz<.7?1:.56;if(fz<.7){task('look');const p=S.slots[S.view].p;if(p&&!S.closeTip){S.closeTip=1;say('두 손가락으로 벌리거나 화분을 두 번 누르면 더 가까이 볼 수 있어요.')}}sfx('tap');frame();zoomBtn()}
+
+/* kind words for a plant, which are also for you */
+const TALK=['오늘도 여기까지 잘 왔어.','천천히 자라도 괜찮아.','너는 너대로 충분해.','어제보다 조금 자랐네.','쉬어 가도 돼.','잘하고 있어.','네 속도대로 가면 돼.','작은 잎 하나도 대단한 거야.',
+  '오늘 못 한 건 내일 해도 돼.','빛 쪽으로 가는 거, 잘하고 있어.','여기 있어 줘서 고마워.','꽃이 피지 않은 날도 너는 너야.','흔들려도 뿌리는 그대로야.','남이랑 비교하지 않아도 돼.',
+  '지금 모습도 좋아.','힘들면 잠깐 멈춰도 돼.','애쓰고 있는 거 알아.','괜찮아, 다시 하면 돼.','오늘 하루 버틴 것만으로도 충분해.','조금 시들어도 다시 살아나.','너답게 자라면 돼.','너를 돌보는 것도 중요한 일이야.'];
+let talkSet=[];
+function openTalk(i){const p=S.slots[i].p;if(!p)return;const pool=TALK.filter(x=>!talkSet.includes(x));talkSet=[];while(talkSet.length<4){const x=pick(pool);if(!talkSet.includes(x))talkSet.push(x)}
+  openSheet('talk',`${SP[p.sp].n}에게 말 걸기`,`<p class="sub">식물에게 건네는 말은, 어쩌면 오늘 나에게 필요한 말이에요.</p><div class="says">${talkSet.map(x=>`<button type="button" data-say="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <div class="row2"><button class="lnk" type="button" data-say-more="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M19 12a7 7 0 1 1-2-4.9M19 4v4h-4"/></svg>다른 말 보기</button><span></span></div>
+    <form class="own" autocomplete="off"><input type="text" maxlength="40" placeholder="내 말로 적어 보기" aria-label="건넬 말 직접 적기"><button type="submit">건네기</button></form>`,true)}
+$('shB').addEventListener('click',e=>{const b=e.target.closest('[data-say],[data-say-more]');if(!b||sheetOpen!=='talk')return;if(b.dataset.sayMore){sfx('tap');openTalk(S.view);return}speak(b.dataset.say)});
+$('shB').addEventListener('submit',e=>{if(sheetOpen!=='talk')return;e.preventDefault();const v=e.target.querySelector('input').value.trim();if(v)speak(v)});
+const ECHO=['잎이 살짝 흔들렸어요.','방금 그 말, 나에게도 똑같이 해 줘요.','그 말은 오늘의 나에게도 맞는 말이에요.','좋은 말은 하는 쪽도 자라게 해요.','조용히 듣고 있어요.'];
+let bubble=null;
+function speak(x){const i=S.view,p=S.slots[i].p;if(!p)return;closeSheet();const P=potsG[i];P.wig=1.4;p.talk=Date.now();S.words=S.words||[];S.words.unshift({t:Date.now(),sp:p.sp,x});S.words=S.words.slice(0,200);
+  logE(`${SP[p.sp].n}에게: “${x}”`);sfx('chime');buzz(10);sparkSpot=i;sparkUntil=clock.t+4;if(!bubble){bubble=document.createElement('div');bubble.id='bubble';document.body.appendChild(bubble)}
+  bubble.textContent=x;bubble.dataset.i=i;bubble.classList.remove('on');void bubble.offsetWidth;bubble.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>bubble.classList.remove('on'),4200);
+  const first=!S.talked;S.talked=(S.talked||0)+1;const e=pick(ECHO);setTimeout(()=>say(first?'식물에게 건넨 말은, 사실 나에게 하는 말이기도 해요.':e==='조용히 듣고 있어요.'?`${josa(SP[p.sp].n,'이','가')} 조용히 듣고 있어요.`:e,6000),4500);
+  task('talk');markCare();save()}
+const bpos=new T.Vector3();
+function bubbleLoop(){if(!bubble||!bubble.classList.contains('on'))return;const i=+bubble.dataset.i,P=potsG[i];if(S.view!==i){bubble.classList.remove('on');return}
+  P.g.getWorldPosition(bpos);bpos.y+=P.base+Math.max(.05,P.H)*.9+.03;bpos.project(cam);bubble.style.transform=`translate(-50%,-100%) translate(${(bpos.x*.5+.5)*W}px,${Math.max(offY?150:130,Math.min(Hh*.55,(-bpos.y*.5+.5)*Hh-8))}px)`}
+
+/* light switches: the floor lamp and the bulb garland */
+const visChain=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+let garHit=null;
+function lightTap(r,quiet){if(!garHit){const b=new T.Box3().setFromObject(garland),c=new T.Vector3(),s=new T.Vector3();b.getCenter(c);b.getSize(s);garHit=new T.Mesh(new T.BoxGeometry(s.x,Math.max(.12,s.y+.06),.2),new T.MeshBasicMaterial({visible:false}));garHit.position.copy(c);scene.add(garHit)}
+  const lampHits=ray.intersectObjects([lamp,lampArc,lampRat].filter(Boolean),true).filter(h=>visChain(h.object));const gh=ray.intersectObject(garHit,false);
+  const dl=lampHits.length?lampHits[0].distance:1e9,dg=gh.length?gh[0].distance:1e9;if(dl===1e9&&dg===1e9)return false;
+  if(dl<dg){const on=S.lamp===null||S.lamp===undefined?lampK<.35:!S.lamp;S.lamp=on;say(on?'전등을 켰어요.':'전등을 껐어요.',2400)}
+  else{S.deco.garland=S.deco.garland==='off'?'on':'off';say(S.deco.garland==='on'?'전구 줄을 켰어요.':'전구 줄을 껐어요.',2400)}
+  sfx('tap');buzz(8);applyTime();task('light');save();return true}
+// a gentle hint the first evening
+setInterval(()=>{if(!S.lightTip&&(MOOD==='sunset'||MOOD==='night')&&!sheetOpen&&S.view<0&&!$('daily')&&S.welcomed){S.lightTip=1;save();say('전등이나 전구 줄을 누르면 불을 켜고 끌 수 있어요.',6500)}},20000);
+// the lamp switch resets to automatic when the time of day turns
+let lastMoodL='';const _applyTime=applyTime;applyTime=function(){if(lastMoodL&&MOOD!==lastMoodL&&((lastMoodL==='night')!==(MOOD==='night')))S.lamp=null;_applyTime();lastMoodL=MOOD};
+
+/* small things for today */
+const TASKS={water:'화분에 물 주기',talk:'식물에게 말 걸기',snap:'사진 한 장 찍기',mist:'잎에 분무해 주기',light:'불 켜거나 끄기',look:'가까이 들여다보기',deco:'방 꾸미기 하나 바꾸기',harvest:'무언가 거두기'};
+function todayTasks(){const k=dkey();if(S.tasks&&S.tasks.d===k)return S.tasks;const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*32+d.getDate();
+  let pool=['water','snap','mist','light','look','deco'];if(S.slots.some(s=>ready(s.p)))pool.push('harvest','harvest');const list=['talk'];
+  for(let j=0;list.length<3&&j<40;j++){const c=pool[Math.floor(hr(seed,j,5)*pool.length)];if(!list.includes(c))list.push(c)}
+  S.tasks={d:k,list,done:{},bonus:false};return S.tasks}
+function addSun(n,why){S.sun=(S.sun||0)+n;todo();const el=document.createElement('span');el.className='sunpop';el.textContent=`+${n}`;const t=$('todo');if(t){t.appendChild(el);setTimeout(()=>el.remove(),1600)}}
+function task(k){const T0=todayTasks();if(!T0.list.includes(k)||T0.done[k])return;T0.done[k]=1;addSun(5);setTimeout(()=>{sfx('chime')},200);
+  const n=Object.keys(T0.done).length;if(n===T0.list.length&&!T0.bonus){T0.bonus=true;setTimeout(()=>{addSun(5);say('오늘의 작은 일을 다 했어요. 이걸로 충분해요.',5000)},1400)}else if(k!=='talk')say(`오늘의 작은 일 ‘${TASKS[k]}’ · 햇살 5`,2600);save()}
+function todo(){let b=$('todo');if(!b){b=document.createElement('button');b.type='button';b.id='todo';$('brand').appendChild(b);b.addEventListener('click',()=>{audio();sfx('tap');sheetOpen==='todo'?closeSheet():openTodo()})}
+  const T0=todayTasks(),n=Object.keys(T0.done).length;b.innerHTML=`${SUN_IC}<b>${S.sun||0}</b><i></i><span>${n>=T0.list.length?'오늘 할 일 끝':`오늘의 작은 일 ${n}/${T0.list.length}`}</span>`;b.classList.toggle('done',n>=T0.list.length)}
+function openTodo(){const T0=todayTasks();openSheet('todo','오늘의 작은 일',`<p class="sub">하나만 해도 괜찮아요. 하면 햇살이 모이고, 햇살로 새 화분을 들일 수 있어요.</p>
+  <ul class="todo">${T0.list.map(k=>`<li class="${T0.done[k]?'ok':''}"><i>${T0.done[k]?'✓':''}</i><span>${TASKS[k]}</span><b>${SUN_IC}5</b></li>`).join('')}<li class="${T0.bonus?'ok':''}"><i>${T0.bonus?'✓':''}</i><span>세 가지 모두</span><b>${SUN_IC}5</b></li></ul>
+  ${shopRow()}`,true)}
+function shopRow(){return`<h3>화분 가게 <span style="font-weight:500">· 햇살 ${S.sun||0}</span></h3><div class="opts">${SHOP.map(o=>{const has=S.shop&&S.shop[o.k];return`<button class="op ${has?'':'locked2'}" type="button" data-shop="${o.k}"><span class="sw" style="background:${potSwatch(o.k)}"></span>${o.n}<span class="lk">${has?'들였어요':`햇살 ${o.price}`}</span></button>`}).join('')}</div>`}
+$('shB').addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const o=SHOP.find(x=>x.k===b.dataset.shop);S.shop=S.shop||{};
+  if(S.shop[o.k]){say('화분을 누르고 분갈이에서 고를 수 있어요.');return}
+  if((S.sun||0)<o.price){say(`햇살이 ${o.price-(S.sun||0)}개 더 필요해요. 오늘의 작은 일을 하면 모여요.`);return}
+  S.sun-=o.price;S.shop[o.k]=1;sfx('chime');buzz([10,30,10]);say(`${josa(o.n,'을','를')} 들였어요. 화분을 누르고 분갈이에서 바꿀 수 있어요.`,5200);logE(`${o.n} 화분을 들였어요`);save();todo();sheetOpen==='todo'?openTodo():openDeco(true)});
+$('shB').addEventListener('click',e=>{if(e.target.closest('[data-dk]'))task('deco')});
+// pots: bought ones join the list, shown as swatches
+const _potOptsUnused=i=>POTFOR[SPOTS[i].kind].filter(k=>(!SHOP.some(o=>o.k===k)||(S.shop&&S.shop[k]))&&(k!=='long'||!S.slots[i].p||['basil','arugula','lettuce','mint','strawberry','chamomile','pansy'].includes(S.slots[i].p.sp)));
+potSeg=function(i){return`<div class="opts potop" role="group" aria-label="화분 고르기">${potOpts(i).map(k=>`<button class="op" type="button" data-pot="${k}" aria-pressed="${S.slots[i].pot===k}"><span class="sw" style="background:${k==='basket'?'#c9a477':potSwatch(k)}"></span>${POTS[k].n}</button>`).join('')}</div>`};
+// wire care actions into today's list
+{const w=water,m=mist,h=harvest;water=function(){const p=S.slots[S.view]&&S.slots[S.view].p;w();if(p)task('water')};mist=function(){m();task('mist')};harvest=function(){const r=ready(S.slots[S.view].p);h();if(r){task('harvest');addSun(3)}}}
+{const c=capture;capture=function(){const r=snapReq;c();if(r&&r.manual!==false)task('snap')}}
+// daily stamp brings a little sunlight too
+{const st=stampToday;stampToday=function(){const r=st();if(r){S.sun=(S.sun||0)+5;setTimeout(todo,50)}return r}}
+// words you've said, kept in the records
+function wordsHTML(){const w=(S.words||[]).slice(0,12);return`<h3>건넨 말</h3>${w.length?`<ul class="words">${w.map(o=>`<li><q>${esc(o.x)}</q><span>${SP[o.sp]?SP[o.sp].n:''}에게 · ${new Date(o.t).getMonth()+1}.${new Date(o.t).getDate()}</span></li>`).join('')}</ul>`:'<div class="empty">화분을 누르고 ‘말 걸기’를 해 보세요. 건넨 말이 여기에 모여요.</div>'}`}
+
 /* ---------- loop ---------- */
 const clock={t:0};let lastT=performance.now(),acc=0,timeAcc=0,saveAcc=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const camPos=new T.Vector3();
@@ -1820,7 +1952,7 @@ function loop(now){const dt=Math.min(.05,(now-lastT)/1000),t=now/1000;lastT=now;
   flame.scale.set(1,2+Math.sin(t*13)*.25+Math.sin(t*7.3)*.2,1);
   if(sparkUntil>t){sparkM.opacity=Math.min(1,(sparkUntil-t)/6)*(.5+.5*Math.sin(t*3));sparks.visible=true}else sparks.visible=false;
   deco.children.forEach(g=>{if(g.userData.steam)g.rotation.y=Math.sin(t*.4)*.05});
-  visitors(dt,t);ambience(MOOD,dt);particles(dt,t);seasonLoop(t);ornLoop(t,dt);fxLoop(dt);
+  visitors(dt,t);ambience(MOOD,dt);particles(dt,t);seasonLoop(t);ornLoop(t,dt);fxLoop(dt);bubbleLoop();
   if(S.view>=0||!sheetOpen||sheetShort)chips();
   if(outPass)outPass.uniforms.time.value=t%100;
   if(composer){outPass.uniforms.toneMappingExposure.value=R.toneMappingExposure;composer.render()}else R.render(scene,cam);
@@ -1840,7 +1972,7 @@ const start=()=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}
   const away=(Date.now()-S.last)/864e5;S.view=-1;
   S.slots.forEach(sl=>{if(sl.p){sl.p.snaps=sl.p.snaps||[];if(sl.p.seed==null)sl.p.seed=Math.floor(Math.random()*1e5)}});
   sim(away);S.last=Date.now();
-  applyDeco();applyTime();header();applyOrn();
+  applyDeco();applyTime();header();applyOrn();todo();
   S.slots.forEach((_,i)=>{potsG[i].key=key(i);build(i)});setEnv(envK);
   S.slots.forEach(sl=>{if(sl.p)sl.p.lastStage=stageName(sl.p)});
   resize();cs.r=ct.r*1.12;cs.tg.copy(ct.tg);cs.po=ct.po-.04;
