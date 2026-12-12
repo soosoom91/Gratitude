@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#262F42">
 <title>창가의 시간</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f3eee6"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="창가의 시간: 햇살과 비, 노을과 야경이 바뀌는 아늑한 3D 창가에서 바질, 민트, 로즈마리, 루꼴라, 상추, 방울토마토, 딸기, 캐모마일, 라벤더, 포토스, 에케베리아, 몬스테라, 고무나무를 실제 생장 주기에 맞춰 키우는 힐링 게임. 창턱, 행잉 화분, 스툴, 바닥 화분에 심고 물 주기, 분무, 가지치기, 비료, 분갈이, 수확을 하고, 거둔 것으로 페스토, 샐러드, 허브티, 드라이플라워를 만들어 방을 꾸민다. 참새, 나비, 고양이가 찾아오고 성장 앨범이 쌓인다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5.0.12/korean-400.css">
@@ -269,6 +270,28 @@ ul.words li{padding:10px 14px;border-radius:14px;background:rgba(132,150,120,.08
 .potop .sw{border-radius:50%}
 .topfade{position:fixed;left:0;right:0;top:0;height:clamp(110px,18vh,170px);background:linear-gradient(180deg,rgba(38,34,30,.34),rgba(38,34,30,.12) 55%,rgba(38,34,30,0));pointer-events:none;z-index:3}
 @media(max-width:520px){.ph h2 em{display:none}}
+
+#todo .lvb{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#fff;background:#8a9a6e;border-radius:8px;padding:2px 6px;margin-right:1px}
+.lvbox{margin:14px 0 4px;padding:14px 16px;border-radius:18px;background:rgba(138,154,110,.12)}
+.lvh{display:flex;align-items:baseline;gap:8px}.lvh b{font:800 17px/1 var(--serif);color:#5f7048}.lvh span{font-size:13px;color:var(--soft);font-weight:600}
+.lvbar{height:7px;border-radius:5px;background:rgba(120,120,100,.16);overflow:hidden;margin:10px 0 2px}.lvbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#a9b98a,#7f9466);transition:width 1s}
+#daily.lvc .dl em{font-style:normal;font-size:15px;color:#6f8256;font-family:inherit;font-weight:700}
+#daily.lvc .lvbar{margin:4px 24px 10px}
+.ev{margin:-4px 0 14px;padding:10px 14px;border-radius:14px;background:rgba(214,140,120,.12);font-size:13px;line-height:1.55;color:var(--ink);text-align:left;word-break:keep-all}
+.ev b{display:block;font-size:11.5px;color:#b0604c;letter-spacing:.03em;margin-bottom:2px}
+body.night .ev{background:rgba(255,200,170,.1)}
+#letter{position:fixed;inset:0;z-index:16;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(30,34,40,0);transition:background .6s}
+#letter.on{background:rgba(30,34,40,.36)}
+#letter .lp{width:min(360px,100%);padding:30px 26px 18px;border-radius:6px;color:#4a3f33;background:#fbf6ea repeating-linear-gradient(transparent 0 31px,rgba(170,150,120,.18) 31px 32px);background-position:0 18px;box-shadow:0 24px 60px rgba(0,0,0,.28),0 0 0 1px rgba(160,140,110,.12) inset;transform:translateY(24px) rotate(-1.6deg);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s}
+#letter.on .lp{transform:rotate(-1deg);opacity:1}
+#letter .ld{margin:0 0 10px;font-size:12px;color:#9a8a74;font-weight:600}
+#letter .lt{margin:0;font:600 18px/32px var(--serif);word-break:keep-all;min-height:96px}
+#letter .ls{margin:14px 0 0;text-align:right;font:600 14px/1.4 var(--serif);color:#7a6a54}
+#letter .lc{margin:16px 0 0;font-size:11.5px;color:#a49480;text-align:center}
+#letter .big{margin-top:12px}
+ul.letters{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.letters li{padding:12px 14px;border-radius:10px;background:#fbf6ea;color:#4a3f33;box-shadow:0 1px 0 rgba(160,140,110,.2)}
+ul.letters p{margin:0;font:600 14.5px/1.6 var(--serif);word-break:keep-all}ul.letters time{display:block;margin-top:4px;font-size:11px;color:#a49480}
 </style>
 </head>
 <body>
@@ -684,6 +707,52 @@ function dayLine(){const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*32+d
   const pool=[...(HEAL[m]||[]),...(HEAL[m]||[]),...HEAL[realSeason()],...HEAL.all];return pool[Math.floor(hr(seed,3.7)*pool.length)]}
 const awayLine=d=>d>=2?pick([`${Math.round(d)}일 만이에요. 그사이 잎이 조금 자랐어요.`,'다시 와 줘서 반가워요. 그동안 천천히 자라고 있었어요.','오랜만이에요. 창가는 그대로예요.']):null;
 
+/* ---------- garden level, seasonal events, letters from the sparrow, things to buy with sunlight ---------- */
+// a test date can be given as ?date=12-24
+const NOW=()=>{const q=Q.get('date');if(q){const [m,d]=q.split('-').map(Number);const n=new Date();return new Date(n.getFullYear(),m-1,d,n.getHours(),n.getMinutes())}return new Date()};
+if(Q.get('date')&&!Q.get('season'))Q.set('season',seasonOf(NOW().getMonth()+1));
+// the window grows: new places for pots open as you keep coming back
+SPOTS.push({kind:'hang',pos:[.98,1.8,-1.8],lv:2,label:'세 번째 행잉 자리'},{kind:'stand',pos:[-2.22,.43,-1.66],lv:3,label:'사다리 선반 아래 칸'},{kind:'stand',pos:[-2.22,.89,-1.76],lv:4,label:'사다리 선반 위 칸'},{kind:'hang',pos:[-1.06,1.8,-1.8],lv:5,label:'네 번째 행잉 자리'});
+const LV=[0,0,40,110,200,320,480,680,920,1200];
+const LV_N=['','작은 창가','새싹 창가','초록 창가','푸른 창가','무성한 창가','숲 같은 창가','온실 같은 창가','빛나는 창가','오래된 정원'];
+const LV_GIFT={2:'창 오른쪽에 행잉 화분 자리가 생겼어요',3:'벽 옆에 사다리 선반이 생겼어요',4:'사다리 선반 위 칸이 열렸어요',5:'창 왼쪽에 행잉 화분 자리가 생겼어요',6:'햇살 30을 받았어요',7:'햇살 40을 받았어요',8:'햇살 50을 받았어요',9:'햇살 60을 받았어요'};
+const lvl=()=>{const x=S.xp||0;let l=1;for(let i=2;i<LV.length;i++)if(x>=LV[i])l=i;return l};
+const spotOpen=i=>!SPOTS[i].lv||SPOTS[i].lv<=lvl();
+const spotName=i=>SPOTS[i].label||KIND[SPOTS[i].kind];
+// seasonal events
+const EVENTS=[
+  {k:'newyear',n:'새해',from:[1,1],to:[1,7],orn:'pouch',line:'새해예요. 올해도 천천히, 함께 자라요.'},
+  {k:'blossom',n:'벚꽃 주간',from:[3,28],to:[4,12],orn:'sakura',part:'petal',line:'벚꽃이 피는 주간이에요. 창밖으로 꽃잎이 날려요.'},
+  {k:'firefly',n:'여름밤',from:[7,20],to:[8,15],orn:'flyjar',part:'fly',line:'반딧불이 나오는 여름밤이에요. 불을 끄고 창밖을 봐요.'},
+  {k:'maple',n:'단풍 주간',from:[10,15],to:[11,10],orn:'maple',part:'leaf',line:'단풍이 드는 주간이에요. 바람에 잎이 날려요.'},
+  {k:'xmas',n:'크리스마스 주간',from:[12,18],to:[12,26],orn:'stocking',part:'snow',line:'크리스마스 주간이에요. 전구가 알록달록해졌어요.'},
+  {k:'snow',n:'첫눈',orn:'flake',part:'snow',line:'첫눈이 와요. 올겨울 첫 눈송이예요.'}];
+function eventNow(){const d=NOW(),md=(d.getMonth()+1)*100+d.getDate();
+  for(const e of EVENTS){if(!e.from)continue;const a=e.from[0]*100+e.from[1],b=e.to[0]*100+e.to[1];if(md>=a&&md<=b)return e}
+  if(realSeason()==='winter'){const y=d.getMonth()===0||d.getMonth()===1?d.getFullYear()-1:d.getFullYear(),k=dkey(d);S.snowDay=S.snowDay||{};if(!S.snowDay[y])S.snowDay[y]=k;if(S.snowDay[y]===k)return EVENTS.find(e=>e.k==='snow')}
+  return null}
+const EORN={pouch:{k:'pouch',n:'복주머니',ev:'새해'},sakura:{k:'sakura',n:'벚꽃 찻잔',ev:'벚꽃 주간'},flyjar:{k:'flyjar',n:'반딧불 유리병',ev:'여름밤'},maple:{k:'maple',n:'단풍 촛불',ev:'단풍 주간'},stocking:{k:'stocking',n:'털실 양말',ev:'크리스마스 주간'},flake:{k:'flake',n:'눈 결정 모빌',ev:'첫눈'}};
+Object.values(EORN).forEach(o=>ORN_ALL.push(Object.assign({event:o.ev},o)));
+Object.assign(ORN_ICON,{pouch:'<path d="M18 26c-4 6-4 18 3 22 6 3 12 3 18 0 7-4 7-16 3-22Z" fill="#d6455a"/><path d="M20 26c3-6 17-6 20 0Z" fill="#e7a1ae"/><path d="M19 26h22" stroke="#e8c45a" stroke-width="2.4"/><circle cx="30" cy="38" r="4" fill="#e8c45a"/>',
+  sakura:'<path d="M14 30h32v6c0 8-7 14-16 14s-16-6-16-14Z" fill="#f6f1e6" stroke="#d9d0bd"/><ellipse cx="30" cy="30" rx="16" ry="3.5" fill="#f6dfe2"/>'+petals(5,30,30,3,3.2,2,['#f2a6b6'])+'<circle cx="30" cy="30" r="1.2" fill="#e88a9a"/><path d="M46 33c5 0 6 6 1 8" stroke="#d9d0bd" stroke-width="2.4"/>',
+  flyjar:'<path d="M20 16h20v4c4 3 6 7 6 12v16c0 3-2 5-5 5H19c-3 0-5-2-5-5V32c0-5 2-9 6-12Z" fill="#26324a" stroke="#8aa0b8" stroke-width="1.4"/>'+[[24,34],[33,28],[36,42],[27,45],[30,37]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.2" fill="#f6e27a"/><circle cx="${x}" cy="${y}" r="5" fill="#f6e27a" opacity=".25"/>`).join(''),
+  maple:'<rect x="19" y="24" width="22" height="28" rx="4" fill="#e9a24a" opacity=".85"/><rect x="25" y="30" width="10" height="18" rx="2" fill="#fbf3e2"/><path d="M30 26c0-3 2-5 1-8" stroke="#f6c94a" stroke-width="2.4"/><path d="M30 34l3 4 4-1-2 4 3 2-5 1v4h-6v-4l-5-1 3-2-2-4 4 1Z" fill="#c8402a" opacity=".85"/>',
+  stocking:'<path d="M24 10h14v22c0 4 2 6 6 8 4 2 4 10-3 11-6 1-10-1-14-5-3-3-3-6-3-10Z" fill="#c8463c"/><rect x="22" y="8" width="18" height="8" rx="2" fill="#f4efe6"/><path d="M26 22h10M26 27h10" stroke="#f4efe6" stroke-width="1.6" stroke-dasharray="2 2"/>',
+  flake:'<g stroke="#9cb8d4" stroke-width="2.6" stroke-linecap="round">'+[0,1,2].map(k=>{const a=k*Math.PI/3,c=Math.cos(a),s=Math.sin(a);return`<path d="M${30-c*18} ${30-s*18}L${30+c*18} ${30+s*18}"/>`}).join('')+'</g><circle cx="30" cy="30" r="3" fill="#cfe0f0"/>'});
+// letters the sparrow brings
+const LETTERS=['오늘 창가가 따뜻해 보여서 잠깐 앉았다 가요.','바깥은 바람이 조금 불어요. 안은 괜찮죠?','어제보다 잎이 많아졌더라고요. 당신도 그럴 거예요.','서두르는 사람들 사이로 날아왔어요. 여기는 느려서 좋아요.',
+  '오늘은 아무것도 안 해도 되는 날이에요. 제가 정했어요.','빵 부스러기보다 이 창가 구경이 더 좋아요.','당신이 물 주는 모습, 지나가다 봤어요. 다정하더라고요.','날개가 젖은 날도 있어요. 그래도 금방 말라요.',
+  '오늘 하늘이 예뻐요. 잠깐 올려다봐요.','작은 것을 오래 돌보는 사람은 강한 사람이래요.','쉬어 가는 것도 나는 법의 일부예요.','오늘 수고했어요. 짹.','지금 그 자리, 충분히 좋아 보여요.',
+  '내일 또 지나갈게요. 창가 잘 지켜 줘요.','오늘 못 한 일은 내일 아침 햇살이 도와줄 거예요.','멀리서도 이 창가는 금방 찾아요. 불빛이 다정해서요.','모든 잎이 같은 속도로 나지는 않더라고요.',
+  '혼자인 것 같은 날에도 창밖엔 누가 있어요. 저처럼요.','조금 느려도 괜찮아요. 저도 오늘 늦잠 잤어요.','당신 창가의 초록이 제 하루의 쉼표예요.','잘 지내요? 저는 잘 지내요. 그거면 됐죠.',
+  '오늘 본 것 중에 이 창가가 제일 예뻤어요.','추운 날엔 깃털을 부풀려요. 당신도 따뜻하게 입어요.','흔들리는 가지에 앉아도 괜찮아요. 날개가 있으니까요.','오늘의 당신에게, 짹 세 번.'];
+// things to buy with sunlight: curtain patterns and window views
+DECO.curtain.o.splice(3,0,['gingham','깅엄 체크','repeating-linear-gradient(0deg,rgba(132,150,120,.35) 0 6px,transparent 6px 12px),repeating-linear-gradient(90deg,rgba(132,150,120,.35) 0 6px,#f4efe5 6px 12px)',30,'#ffffff'],
+  ['floral','잔꽃무늬','radial-gradient(circle at 30% 30%,#e9a3b2 2px,transparent 3px) 0 0/12px 12px,radial-gradient(circle at 70% 70%,#8fa57e 1.6px,transparent 2.6px) 0 0/12px 12px,#f6f0e4',40,'#ffffff'],
+  ['ticking','리넨 줄무늬','repeating-linear-gradient(90deg,#f2ece0 0 7px,#6f86a8 7px 8.5px,#f2ece0 8.5px 10px,#6f86a8 10px 11.5px)',30,'#ffffff']);
+DECO.view.o.push(['village','눈 덮인 마을','linear-gradient(#c9d6e2 40%,#f4f6f8 40% 70%,#d9e0e6 70%)',50],['blossom','벚꽃길','linear-gradient(#bcd6ec 38%,#f2c6d0 38% 66%,#b9a690 66%)',50]);
+const decoLocked=(k,o)=>o&&o[3]&&!(S.shop&&S.shop[k+':'+o[0]]);
+
 /* ---------- 3D ---------- */
 const T=window.THREE;
 if(!T){$('load').querySelector('span').textContent='화면을 불러오지 못했어요. 네트워크를 확인하고 다시 열어 주세요.';return}
@@ -880,7 +949,7 @@ function applyItems(){deco.clear();for(const k in ITEMS)if(S.items[k])deco.add(I
   deco.traverse(o=>{if(o.isMesh)o.castShadow=true})}
 
 /* decor application */
-const decoCol=(k)=>{const o=DECO[k].o.find(x=>x[0]===S.deco[k])||DECO[k].o[0];return o[2]};
+const decoCol=(k)=>{const o=DECO[k].o.find(x=>x[0]===S.deco[k])||DECO[k].o[0];return o[4]||o[2]};
 function applyDeco(){wallM.color.set(decoCol('wall'));const w=S.deco.wood;woodM.color.set(w==='walnut'?'#8d6a50':w==='ash'?'#fff4e4':'#ffffff');
   const cc=decoCol('curtain');curtains.forEach(c=>c.visible=!!cc);if(cc)curtainM.color.set(cc);
   const rc=decoCol('rug');rug.visible=!!rc;if(rc)rugM.color.set(rc);chairM.color.set(decoCol('chair'));
@@ -1560,6 +1629,63 @@ const SHOP=[
 SHOP.forEach(o=>{POTS[o.k]={n:o.n,c:o.c,r:o.gloss?.3:.55};const t=potTex(o.draw);potMat[o.k]=o.gloss?new T.MeshPhysicalMaterial({map:t,roughness:.28,clearcoat:.8}):M('#ffffff',.5,{map:t});POTFOR.sill.push(o.k);POTFOR.stand.push(o.k)});
 const potSwatch=k=>{const o=SHOP.find(x=>x.k===k);if(!o)return POTS[k].c;const c=document.createElement('canvas');c.width=64;c.height=64;const g=c.getContext('2d');for(const ox of[32,-96]){g.save();g.translate(ox,0);g.scale(.25,.25);o.draw(g,512,256);g.restore()}return`url(${c.toDataURL()}) center/cover`};
 
+/* ---------- a ladder shelf, event keepsakes, curtain prints, two more views, a letter on the sill ---------- */
+const ladder=new T.Group();scene.add(ladder);
+{const x0=SPOTS[8].pos[0];for(const s of[-1,1]){const c=new T.CatmullRomCurve3([V3(x0+s*.26,0,-1.5),V3(x0+s*.26,1.3,-1.97)]);mesh(new T.TubeGeometry(c,2,.016,8),woodM,0,0,0,ladder)}
+  mesh(rbox(.56,.024,.28,.008),woodM,x0,SPOTS[8].pos[1]-.012,SPOTS[8].pos[2],ladder);mesh(rbox(.56,.024,.22,.008),woodM,x0,SPOTS[9].pos[1]-.012,SPOTS[9].pos[2],ladder);
+  blob(ladder,x0,0,-1.56,.7,.4,.35)}
+function applyLevel(){while(S.slots.length<SPOTS.length){const i=S.slots.length,k=SPOTS[i].kind;S.slots.push({on:false,pot:POTFOR[k][0],p:null})}
+  const L0=lvl();ladder.visible=L0>=3;potsG.forEach((P,i)=>{P.g.visible=spotOpen(i);if(potBlobs[i])potBlobs[i].visible=spotOpen(i)&&!!S.slots[i].on})}
+// curtain prints
+const curtainPrint={gingham:canvasTex(128,128,(g,w,h)=>{g.fillStyle='#f6f2ea';g.fillRect(0,0,w,h);g.fillStyle='rgba(132,150,120,.45)';g.fillRect(0,0,w,h/2);g.fillRect(0,0,w/2,h);g.fillStyle='rgba(100,120,90,.35)';g.fillRect(0,0,w/2,h/2)},[5,9]),
+  floral:canvasTex(256,256,(g,w,h)=>{const r=rng(14);g.fillStyle='#f6f0e4';g.fillRect(0,0,w,h);for(let i=0;i<26;i++){const x=r()*w,y=r()*h,c=['#e9a3b2','#f2c46a','#c9a3d6'][i%3];g.fillStyle='#8fa57e';g.beginPath();g.ellipse(x+6,y+5,5,2,.6,0,7);g.fill();g.fillStyle=c;for(let k=0;k<5;k++){const a=k*1.256;g.beginPath();g.arc(x+Math.cos(a)*3.4,y+Math.sin(a)*3.4,2.8,0,7);g.fill()}g.fillStyle='#f6e7b0';g.beginPath();g.arc(x,y,1.6,0,7);g.fill()}},[3,5]),
+  ticking:canvasTex(128,128,(g,w,h)=>{g.fillStyle='#f2ece0';g.fillRect(0,0,w,h);g.fillStyle='#6f86a8';for(const x of[44,56,72,84])g.fillRect(x,0,x===56||x===72?6:3,h)},[6,1])};
+{const _ad=applyDeco;applyDeco=function(){_ad();const pr=curtainPrint[S.deco.curtain];curtainM.map=pr||fabricTex;curtainM.needsUpdate=true;sheerM.map=pr||fabricTex;sheerM.needsUpdate=true;garlandColors()}}
+function garlandColors(){const pts=garland.children.find(o=>o.isPoints);if(!pts)return;const e=eventNow(),xm=e&&e.k==='xmas',c=pts.geometry.attributes.color;if(!c.userData0)c.userData0=Float32Array.from(c.array);
+  const pal=['#ff2a14','#18c040','#ffb000','#2a6cff','#ff3aa0'];if(!garland.userData.xm)garland.userData.xm=pal.map(h=>{const m=new T.MeshStandardMaterial({color:h,emissive:h,emissiveIntensity:2.2,roughness:.3});m.userData.keepEnv=1;return m});
+  let k=0;garland.children.forEach(o=>{if(o.isMesh){o.material=xm?garland.userData.xm[k%5]:garland.userData.bm;k++}});
+  for(let i=0;i<c.count;i++){if(xm){const q=new T.Color(pal[i%5]);c.setXYZ(i,q.r*.9,q.g*.9,q.b*.9)}else c.setXYZ(i,c.userData0[i*3],c.userData0[i*3+1],c.userData0[i*3+2])}c.needsUpdate=true}
+// two more views
+{const _dl=drawLand;drawLand=function(g,w,h,r,E){const night=E.night>.5,dusk=E.dusk>.3,glow=(x,y,rad,col)=>{const q=g.createRadialGradient(x,y,0,x,y,rad);q.addColorStop(0,col);q.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));g.fillStyle=q;g.fillRect(0,0,w,h)};
+  if(E.view==='village'){const snow=night?'#3a4560':dusk?'#e9cdd0':E.rain?'#cfd6dc':'#f1f4f7',shade=night?'#2a3349':dusk?'#b9a0b4':'#cdd8e2';
+    [[h*.5,30,.55],[h*.57,22,.25],[h*.66,18,0]].forEach(([y0,amp,fade],li)=>{g.fillStyle=C(li?snow:shade,E.bot,fade);g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=8)g.lineTo(x,y0-Math.sin(x*.003+li*1.7)*amp-Math.sin(x*.011+li)*amp*.35);g.lineTo(w,h);g.fill();
+      if(li===1){for(let i=0;i<34;i++){const x=r()*w,yy=y0-Math.sin(x*.003+1.7)*amp-Math.sin(x*.011+1)*amp*.35+4,th=30+r()*40;g.fillStyle=night?'#1a2232':'#4a6450';g.beginPath();g.moveTo(x-11,yy);g.lineTo(x,yy-th);g.lineTo(x+11,yy);g.fill();g.fillStyle=snow;g.beginPath();g.moveTo(x-5,yy-th*.55);g.lineTo(x,yy-th);g.lineTo(x+5,yy-th*.55);g.fill()}
+        for(let i=0;i<9;i++){const x=w*(.08+i*.11+r()*.04),yy=y0-Math.sin(x*.003+1.7)*amp-Math.sin(x*.011+1)*amp*.35+10,bw=34+r()*20,bh=24+r()*10,col=['#b8695a','#8a6a54','#c99a6a','#6f7f96'][i%4];
+          g.fillStyle=night?C(col,'#1a2232',.6):col;g.fillRect(x,yy-bh,bw,bh);g.fillStyle=snow;g.beginPath();g.moveTo(x-6,yy-bh+2);g.lineTo(x+bw/2,yy-bh-18);g.lineTo(x+bw+6,yy-bh+2);g.fill();
+          const lit=night||dusk||E.rain;g.fillStyle=lit?'rgba(255,205,130,.95)':'rgba(70,80,100,.6)';g.fillRect(x+6,yy-bh+8,7,7);g.fillRect(x+bw-13,yy-bh+8,7,7);if(lit)glow(x+bw/2,yy-bh+10,28,'rgba(255,200,120,.35)');
+          g.fillStyle=night?'#2a2a30':'#6a5a50';g.fillRect(x+bw*.7,yy-bh-14,5,10);for(let k=0;k<4;k++)glow(x+bw*.7+3+k*4,yy-bh-20-k*10,7+k*3,night?'rgba(150,160,180,.18)':'rgba(255,255,255,.35)')}}})}
+  else if(E.view==='blossom'){const ground=night?'#2a2630':dusk?'#9a7a6a':'#b9a690',hy=h*.62;g.fillStyle=C(ground,E.bot,.15);g.fillRect(0,hy,w,h-hy);
+    g.fillStyle=night?'#3a3640':'#d9cbb4';g.beginPath();g.moveTo(w*.47,hy);g.lineTo(w*.53,hy);g.lineTo(w*.75,h);g.lineTo(w*.25,h);g.fill();
+    const pink=night?['#6a4a66','#7a5672','#58405a']:dusk?['#f0a8a8','#f6c2b8','#e294a0']:['#f4c6d0','#f9dbe1','#eeb2c0'];
+    for(const side of[-1,1])for(let k=0;k<9;k++){const t=k/8,x=w*(.5+side*(.06+t*.42)),y=hy+t*h*.3,s=.4+t*1.1;g.fillStyle=night?'#1e1a20':'#5a4436';g.fillRect(x-3*s,y-50*s,6*s,50*s+6);
+      for(let j=0;j<14;j++){g.fillStyle=pink[j%3];g.beginPath();g.arc(x+(r()-.5)*90*s,y-60*s-r()*45*s,(16+r()*18)*s,0,7);g.fill()}
+      if(night&&k%3===1){g.fillStyle='#2a2a30';g.fillRect(x+side*30*s,y-70*s,3*s,70*s);glow(x+side*30*s,y-72*s,26*s,'rgba(255,215,150,.8)')}}
+    for(let i=0;i<80;i++){g.fillStyle=pink[i%3];g.globalAlpha=.7;g.beginPath();g.ellipse(r()*w,hy+r()*(h-hy),3,1.6,r()*3,0,7);g.fill()}g.globalAlpha=1}
+  else _dl(g,w,h,r,E)}}
+// keepsakes from seasonal events
+const ambGlass=c=>new T.MeshPhysicalMaterial({color:c,roughness:.1,transparent:true,opacity:.55,clearcoat:1,depthWrite:false});
+Object.assign(ORN3D,{
+  pouch:()=>{const g=new T.Group();g.position.set(-1.32,SILL_Y,-1.84);const m=new T.MeshPhysicalMaterial({color:'#d6455a',roughness:.55,sheen:1,sheenColor:new T.Color('#f6b0bc')});g.add(lathe([[0,0],[.024,.002],[.034,.02],[.032,.04],[.016,.054],[.011,.058]],m));
+    const fr=lathe([[.011,.056],[.02,.064],[.026,.074],[.022,.076]],velvet('#e7a1ae'));g.add(fr);const t=mesh(new T.TorusGeometry(.012,.002,6,20),M('#e8c45a',.3,{metalness:.7}),0,.057,0,g);t.rotation.x=Math.PI/2;mesh(G0.ball,M('#e8c45a',.3,{metalness:.7}),.0,.03,.033,g).scale.setScalar(.006);return g},
+  sakura:()=>{const g=new T.Group();g.position.set(.68,.535,.3);const w=ceramic('#f6f1e6');mesh(new T.CylinderGeometry(.06,.06,.005,28),w,0,.0025,0,g);g.add(lathe([[0,.005],[.026,.005],[.036,.02],[.04,.05],[.038,.051]],w));
+    const tea=mesh(new T.CylinderGeometry(.037,.037,.002,24),M('#e9c7c0',.2),0,.044,0,g);for(let k=0;k<4;k++){const p=mesh(G0.ball,M('#f2a6b6',.6),(hr(k,1)-.5)*.04,.046,(hr(k,2)-.5)*.04,g);p.scale.set(.006,.0012,.004);p.rotation.y=k}return g},
+  flyjar:()=>{const g=new T.Group();g.position.set(1.33,SILL_Y,-1.86);g.add(lathe([[0,0],[.03,0],[.036,.012],[.036,.08],[.026,.1],[.018,.104],[.018,.112]],glassM()));mesh(new T.CylinderGeometry(.017,.015,.016,14),M('#b08a5a',.9),0,.116,0,g);
+    const fm=new T.MeshBasicMaterial({color:new T.Color(2.4,2.1,.6)}),fl=[];for(let k=0;k<6;k++){const f=mesh(new T.SphereGeometry(.0035,8,6),fm,0,.04,0,g,false);fl.push(f)}g.userData.flies=fl;g.userData.flyM=fm;const pl=new T.PointLight(0xf6e27a,0,.8,2);pl.position.y=.05;g.add(pl);g.userData.flyL=pl;return g},
+  maple:()=>{const g=new T.Group();g.position.set(-.5,0,-1.46);g.add(lathe([[0,0],[.035,0],[.036,.075],[.033,.076]],ambGlass('#e9a24a')));mesh(new T.CylinderGeometry(.022,.022,.05,20),M('#fbf3e2',.6),0,.025,0,g);
+    const f=mesh(new T.SphereGeometry(.006,8,6),flameM,0,.058,0,g,false);f.scale.set(1,2,1);const lf=mesh(starGeo(.016,5,.5),M('#c8402a',.6,{side:T.DoubleSide}),0,.04,.037,g,false);lf.rotation.z=.3;const pl=new T.PointLight(0xffa860,.3,1,2);pl.position.y=.06;g.add(pl);g.userData.noBlob=0;return g},
+  stocking:()=>{const g=new T.Group();g.position.set(-1.16,1.84,GZ+.075);g.rotation.z=.06;const sh=new T.Shape();sh.moveTo(-.02,0);sh.lineTo(.02,0);sh.lineTo(.02,-.09);sh.quadraticCurveTo(.02,-.11,.045,-.12);sh.quadraticCurveTo(.065,-.13,.06,-.15);sh.quadraticCurveTo(.05,-.17,.02,-.165);sh.quadraticCurveTo(-.02,-.16,-.02,-.12);sh.lineTo(-.02,0);
+    const ge=new T.ExtrudeGeometry(sh,{depth:.014,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:3});mesh(ge,velvet('#c8463c'),0,0,-.007,g);mesh(rbox(.05,.024,.026,.008),new T.MeshPhysicalMaterial({color:'#f6f2ea',roughness:1,sheen:1}),0,-.006,0,g);
+    mesh(new T.CylinderGeometry(.0008,.0008,.07,4),M('#c9b9a4',.6),0,.035,0,g);g.userData.noBlob=1;return g},
+  flake:()=>{const g=new T.Group();g.position.set(1.08,1.9,WZ+.1);g.scale.setScalar(1.3);const m=new T.MeshStandardMaterial({color:'#a9c4de',emissive:'#7f9fc0',emissiveIntensity:.35,roughness:.25,metalness:.3});m.userData.keepEnv=1;
+    for(let k=0;k<3;k++){const a=mesh(new T.BoxGeometry(.11,.009,.006),m,0,0,0,g);a.rotation.z=k*Math.PI/3;for(const s of[-1,1])for(const t of[.025,.04]){const b=mesh(new T.BoxGeometry(.026,.007,.005),m,0,0,0,g);const ax=Math.cos(k*Math.PI/3)*s*t,ay=Math.sin(k*Math.PI/3)*s*t;b.position.set(ax,ay,0);b.rotation.z=k*Math.PI/3+(s>0?.8:-.8)+Math.PI*(s<0?1:0)}}
+    mesh(new T.CylinderGeometry(.0006,.0006,.38,4),M('#c9b9a4',.6),0,.25,0,g);g.userData.flake=1;g.userData.noBlob=1;return g}});
+{const _ol=ornLoop;ornLoop=function(t,dt){_ol(t,dt);ornG.children.forEach(g=>{const u=g.userData;if(u.flies){const on=isNight||MOOD==='sunset';u.flies.forEach((f,k)=>{f.position.set(Math.sin(t*.7+k*2)*.02,.03+((t*.05+k*.17)%1)*.06,Math.cos(t*.9+k*1.3)*.02)});u.flyM.color.setRGB(on?2.4:.5,on?2.1:.45,on?.6:.15);u.flyL.intensity=on?.25+Math.sin(t*2)*.08:0}
+  if(u.flake)g.rotation.y=t*.3});const xm=garland.userData.xm;if(xm)xm.forEach(m=>m.emissiveIntensity=garland.userData.bm.emissiveIntensity*.6)}}
+// a letter left on the sill
+const letterG=new T.Group();letterG.position.set(.2,SILL_Y,-1.74);letterG.rotation.y=.35;letterG.visible=false;scene.add(letterG);
+{const pm=M('#f6efe0',.9);mesh(new T.BoxGeometry(.08,.004,.054),pm,0,.002,0,letterG);const fl=new T.Shape();fl.moveTo(-.04,0);fl.lineTo(.04,0);fl.lineTo(0,-.028);fl.lineTo(-.04,0);const f=mesh(new T.ShapeGeometry(fl),M('#ece2cc',.9,{side:T.DoubleSide}),0,.0045,-.027,letterG,false);f.rotation.x=-Math.PI/2;
+  mesh(new T.CylinderGeometry(.007,.007,.003,16),M('#b8433a',.5),0,.006,0,letterG);blob(letterG,0,0,0,.11,.08,.3)}
+
 /* ---------- visitors ---------- */
 const ledge=box(WIN.x1-WIN.x0,.03,.14,M('#9aa0a4',.8),0,SILL_Y-.035,GZ-.12,true);
 const sparrow=new T.Group();sparrow.visible=false;scene.add(sparrow);
@@ -1642,7 +1768,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();const k=1+Math.sign(e.deltaY)
 const ray=new T.Raycaster();
 function tap(e){ray.setFromCamera(new T.Vector2(e.clientX/W*2-1,-(e.clientY/Hh)*2+1),cam);
   if(cat.visible){const hc=ray.intersectObject(cat,true);if(hc.length){cat.userData.wag=clock.t+2.5;sfx('purr');say('고양이가 꼬리를 살랑거려요.');return}}
-  const hits=ray.intersectObjects(potsG.map(P=>P.hit),false);if(!hits.length){lightTap(ray);return}const i=hits[0].object.userData.spot;
+  const hits=ray.intersectObjects(potsG.map(P=>P.hit),false).filter(h=>spotOpen(h.object.userData.spot));if(!hits.length){lightTap(ray);return}const i=hits[0].object.userData.spot;
   if(S.view===i){const P=potsG[i];if(S.slots[i].p){P.wig=1;sfx('tap');buzz(8);const now=performance.now();if(now-(tap.last||0)<380){toggleClose()}tap.last=now}return}
   if(S.view<0&&lightTap(ray,true))return;
   if(sheetOpen)closeSheet();focus(i)}
@@ -1673,7 +1799,7 @@ let chipEls=[];
 function chips(){const box=$('chips');if(chipEls.length!==SPOTS.length){box.innerHTML='';chipEls=SPOTS.map((_,i)=>{const b=document.createElement('button');b.type='button';b.className='chip';b.addEventListener('click',()=>{audio();sfx('tap');focus(i)});box.appendChild(b);return b})}
   const anyPlant=S.slots.some(s=>s.p);
   SPOTS.forEach((sp,i)=>{const b=chipEls[i],sl=S.slots[i],p=sl.p;let k='',ic='',lab='',tag='';
-    if(S.view>=0||sheetOpen&&!sheetShort||!S.welcomed){b.hidden=true;return}
+    if(S.view>=0||sheetOpen&&!sheetShort||!S.welcomed||!spotOpen(i)){b.hidden=true;return}
     if(!sl.on){k='add';ic=IC.plus;lab=`${KIND[sp.kind]} 놓기`;tag=''}else if(!p){k='add';ic=IC.plus;lab='씨앗 심기'}else if(thirsty(p)){k='w';ic=IC.water;lab=`${SP[p.sp].n} 물 주기`}else if(ready(p)){k='h';ic=IC.harvest;lab=`${SP[p.sp].n} 수확하기`}
     if(!k){b.hidden=true;return}const v=topOf(i);if(!v||v[0]<-20||v[0]>W+20||v[1]<60||v[1]>Hh-70){b.hidden=true;return}
     b.hidden=false;const cls='chip '+k+(!anyPlant&&i===1?' pulse':'');if(b.className!==cls)b.className=cls;if(b.dataset.ic!==k+tag){b.dataset.ic=k+tag;b.innerHTML=ic+(tag?`<span class="tag">${tag}</span>`:'')}
@@ -1686,7 +1812,7 @@ function potSeg(i){return`<div class="seg" role="group" aria-label="화분 고�
 let lastPanel='';
 function panel(force){const el=$('panel');if(S.view<0){el.classList.remove('on');lastPanel='';return}
   const i=S.view,sl=S.slots[i],p=sl.p,kind=SPOTS[i].kind,P=potsG[i];let h='';
-  if(!sl.on||!p){h=`<div class="ph"><div><h2>${sl.on?'빈 화분':KIND[kind]+' 자리'}</h2><p>${sl.on?'보슬보슬한 흙이 담겨 있어요':kind==='hang'?'창 앞에 화분을 매달 수 있어요':kind==='floor'?'큰 관엽식물을 둘 수 있어요':'작은 화분 하나가 들어가요'}</p></div></div>
+  if(!sl.on||!p){h=`<div class="ph"><div><h2>${sl.on?'빈 화분':(SPOTS[i].label||KIND[kind]+' 자리')}</h2><p>${sl.on?'보슬보슬한 흙이 담겨 있어요':kind==='hang'?'창 앞에 화분을 매달 수 있어요':kind==='floor'?'큰 관엽식물을 둘 수 있어요':'작은 화분 하나가 들어가요'}</p></div></div>
     <h3>화분</h3>${potSeg(i)}<button class="big" type="button" data-a="plant">${IC.seed}${kind==='floor'?'식물 들이기':'심을 식물 고르기'}</button>
     ${sl.on&&kind!=='sill'?`<div class="row2"><span></span><button class="lnk" type="button" data-a="remove">${IC.empty}화분 치우기</button></div>`:''}`}
   else{const s=SP[p.sp],m=s.miles,last=m[m.length-1][1],days=Math.max(1,Math.floor((Date.now()-p.t0)/864e5)+1),meta=P.meta||{},rd=ready(p),pi=pruneInfo(p),th=thirsty(p);
@@ -1725,7 +1851,7 @@ $('shB').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.pot&&S.view>=0){setPot(S.view,b.dataset.pot);openRepot(S.view);return}
   if(b.dataset.seg){dexSeg=b.dataset.seg;openDex();return}
   if(b.dataset.make){make(b.dataset.make);return}
-  if(b.dataset.dk){const [k,v]=b.dataset.dk.split(':');S.deco[k]=v;applyDeco();if(k==='view')applyTime();save();sfx('tap');openDeco(true);return}
+  if(b.dataset.dk){const [k,v]=b.dataset.dk.split(':');const dko=DECO[k].o.find(x=>x[0]===v);if(decoLocked(k,dko)){buyDeco(k,dko);return}S.deco[k]=v;applyDeco();if(k==='view')applyTime();save();sfx('tap');openDeco(true);return}
   if(b.dataset.item){const k=b.dataset.item;S.items[k]=!S.items[k];applyItems();save();openDeco(true);return}
   if(b.dataset.scene){S.scene=b.dataset.scene;applyTime();header();save();openDeco(true);return}
   if(b.dataset.photo!=null){const ph=ALBUM[+b.dataset.photo];if(ph){const v=$('viewer');v.innerHTML=`<img alt="" src="${ph.img}"><p>${esc(ph.cap)}</p><div style="display:flex;gap:10px"><button class="big ghost" type="button" data-v="close" style="width:auto;padding:10px 20px;color:#fff;background:rgba(255,255,255,.15)">닫기</button><button class="big ghost" type="button" data-v="del" style="width:auto;padding:10px 20px;color:#f2b9a8;background:rgba(255,255,255,.08)">지우기</button></div>`;v.hidden=false;v.dataset.i=b.dataset.photo}return}
@@ -1748,11 +1874,11 @@ function make(k){const r=RECIPES.find(x=>x.k===k);if(!r||!Object.entries(r.need)
   applyItems();sfx('make');buzz(20);markCare();save();openDex()}
 function openRec(){const photos=ALBUM.map((p,k)=>`<button type="button" data-photo="${k}" style="padding:0"><figure><img alt="${esc(p.cap)}" src="${p.img}" loading="lazy"><figcaption>${esc(p.cap)}</figcaption></figure></button>`).reverse().join('');
   const made=Object.values(S.made).reduce((a,b)=>a+b,0);
-  openSheet('rec','성장 기록',`<div class="stampbox"><h3 style="margin-top:4px">창가 도장 <span style="font-weight:500">· 하루에 하나씩, 모은 도장은 사라지지 않아요</span></h3>${stampRow((S.stamp&&S.stamp.n)||0)}${giftLine()}</div><div class="stats"><div><b>${S.care.length}</b><span>돌본 날</span></div><div><b>${S.hv}</b><span>거둔 횟수</span></div><div><b>${made}</b><span>만든 것</span></div></div>
+  openSheet('rec','성장 기록',`<div class="stampbox"><h3 style="margin-top:4px">창가 도장 <span style="font-weight:500">· 하루에 하나씩, 모은 도장은 사라지지 않아요</span></h3>${stampRow((S.stamp&&S.stamp.n)||0)}${giftLine()}</div>${lvCard()}<div class="stats"><div><b>${S.care.length}</b><span>돌본 날</span></div><div><b>${S.hv}</b><span>거둔 횟수</span></div><div><b>${made}</b><span>만든 것</span></div></div>
     <h3>앨범</h3>${photos?`<div class="album">${photos}</div>`:'<div class="empty">새싹이 나거나 꽃이 피면 그날의 모습이 저절로 담겨요.<br>화분을 누르고 사진 버튼으로 직접 찍을 수도 있어요.</div>'}
-    ${wordsHTML()}<h3>찾아온 손님</h3><div class="guests">${[['sparrow','참새',IC.bird,'아침 창밖'],['butterfly','나비',IC.fly,'꽃이 필 때'],['cat','고양이',IC.cat,'햇살 좋은 오후']].map(([k,n,ic,w])=>`<div class="${S.guest[k]?'':'no'}">${ic}<b>${n}</b>${S.guest[k]?`${S.guest[k]}번 다녀갔어요`:w}</div>`).join('')}</div>
+    ${wordsHTML()}${lettersHTML()}<h3>찾아온 손님</h3><div class="guests">${[['sparrow','참새',IC.bird,'아침 창밖'],['butterfly','나비',IC.fly,'꽃이 필 때'],['cat','고양이',IC.cat,'햇살 좋은 오후']].map(([k,n,ic,w])=>`<div class="${S.guest[k]?'':'no'}">${ic}<b>${n}</b>${S.guest[k]?`${S.guest[k]}번 다녀갔어요`:w}</div>`).join('')}</div>
     <h3>일지</h3>${S.log.length?`<ul class="log">${S.log.slice(0,40).map(l=>{const d=new Date(l.t);return`<li><time>${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</time><span>${esc(l.x)}</span></li>`}).join('')}</ul>`:'<div class="empty">돌본 일들이 여기에 차곡차곡 쌓여요.</div>'}`)}
-function openDeco(keep){const y=keep?$('shB').scrollTop:0;const row=k=>`<h3>${DECO[k].n}${k==='season'?` <span style="font-weight:500">· 지금은 ${SEASON_N[seasonNow()]||'비워 둠'}</span>`:''}</h3><div class="opts">${DECO[k].o.map(([v,n,c])=>{const isSvg=c&&c[0]==='<';return`<button class="op" type="button" data-dk="${k}:${v}" aria-pressed="${S.deco[k]===v}"><span class="sw" style="background:${isSvg?'rgba(255,255,255,.5)':c||'repeating-linear-gradient(45deg,transparent 0 6px,rgba(120,120,100,.15) 6px 8px)'}">${isSvg?c:''}</span>${n.replace(' · ','<br>')}</button>`}).join('')}</div>`;
+function openDeco(keep){const y=keep?$('shB').scrollTop:0;const row=k=>`<h3>${DECO[k].n}${k==='season'?` <span style="font-weight:500">· 지금은 ${SEASON_N[seasonNow()]||'비워 둠'}</span>`:''}</h3><div class="opts">${DECO[k].o.map(o=>{const [v,n,c]=o,lk=decoLocked(k,o);const isSvg=c&&c[0]==='<';return`<button class="op ${lk?'locked2':''}" type="button" data-dk="${k}:${v}" aria-pressed="${S.deco[k]===v}"><span class="sw" style="background:${isSvg?'rgba(255,255,255,.5)':c||'repeating-linear-gradient(45deg,transparent 0 6px,rgba(120,120,100,.15) 6px 8px)'}">${isSvg?c:''}</span>${n.replace(' · ','<br>')}${o[3]?`<span class="lk">${lk?`햇살 ${o[3]}`:'들였어요'}</span>`:''}</button>`}).join('')}</div>`;
   const owned=RECIPES.filter(r=>S.made[r.k]);
   openSheet('deco','꾸미기',`<h3>시간대</h3><div class="opts">${SCENES.map(([v,n])=>`<button class="op" type="button" data-scene="${v}" aria-pressed="${S.scene===v}"><span class="sw" style="background:${{auto:'linear-gradient(135deg,#bfd6e8,#f8d4ac 50%,#33405e)',morning:'linear-gradient(#bfd6e8,#f7eedb)',rain:'linear-gradient(#8e98a4,#c5cbd0)',sunset:'linear-gradient(#e7a27e,#f8d4ac)',night:'linear-gradient(#1d2538,#33405e)'}[v]}"></span>${n}</button>`).join('')}</div>
     ${['view','season','wallP','wall','wood','curtainS','curtain','rugS','rug','chair','lampS','light','garland'].map(row).join('')}
@@ -1761,7 +1887,7 @@ function openDeco(keep){const y=keep?$('shB').scrollTop:0;const row=k=>`<h3>${DE
 function openSettings(){const y=$('shB').scrollTop;const tg=(k,n,d)=>`<button class="tg" type="button" role="switch" data-set="${k}" aria-checked="${!!S[k]}"><span><b>${n}</b><small>${d}</small></span><i></i></button>`;
   openSheet('set','설정',`<h3>자라는 속도</h3><div class="seg">${SPEEDS.map(x=>`<button type="button" data-set="speed" data-v="${x.v}" aria-pressed="${S.speed===x.v}">${x.n}</button>`).join('')}</div><p class="sub">${(SPEEDS.find(x=>x.v===S.speed)||SPEEDS[1]).d}</p>
     <h3>소리</h3>${tg('sound','효과음','물 주기, 수확, 가위 소리')}${tg('amb','자연의 소리','빗소리와 아침 새소리')}${tg('music','배경 음악',`시간대마다 다른 곡이 흘러요 · 지금은 ‘${nowTrack()}’`)}
-    <h3>기록</h3><button class="tg" type="button" data-set="reset"><span><b>처음부터 다시</b><small>정원과 앨범을 모두 비워요</small></span></button>`);$('shB').scrollTop=y}
+    <h3>알림</h3>${tg('notify','식물 소식 알림','물이 필요하거나 거둘 때 살짝 알려 드려요 · 밤 10시부터 아침 8시까지는 조용히')}<h3>기록</h3><button class="tg" type="button" data-set="reset"><span><b>처음부터 다시</b><small>정원과 앨범을 모두 비워요</small></span></button>`);$('shB').scrollTop=y}
 $('bSet').addEventListener('click',()=>{audio();sfx('tap');sheetOpen==='set'?closeSheet():openSettings()});
 $('bSnd').addEventListener('click',()=>{audio();const on=!(S.sound||S.amb||S.music);S.sound=on;S.amb=on;if(!on)S.music=false;header();save();if(on)sfx('tap')});
 $('back').addEventListener('click',()=>{sfx('tap');focus(-1)});
@@ -1832,19 +1958,19 @@ const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xac00&&c<=0
 const STAMP_SVG='<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="currentColor" stroke-width="1.6" opacity=".9"/><circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.6 2.2" opacity=".7"/><path d="M20 29V17" stroke="currentColor" stroke-width="1.8"/><path d="M20 19c-6-.5-8.5-5-7.5-9 5 0 8 3.5 7.5 9Z" fill="currentColor"/><path d="M20 22.5c5.5-.3 8-4.2 7.4-7.8-4.6.2-7.6 3.4-7.4 7.8Z" fill="currentColor" opacity=".75"/></svg>';
 function stampRow(n,fresh){const b=Math.floor(Math.max(0,n-1)/7)*7;let h='';for(let i=1;i<=7;i++){const d=b+i,on=d<=n,gift=ORN_AT[d],rot=((hr(d,2)-.5)*28).toFixed(0);
     h+=`<span class="st ${on?'on':''} ${fresh&&d===n?'new':''}" style="--r:${rot}deg">${on?STAMP_SVG:gift?`<svg viewBox="0 0 60 60">${ORN_ICON[gift]}</svg>`:`<i>${d}</i>`}</span>`}return`<div class="stamps">${h}</div>`}
-function giftLine(got){if(got&&got.length)return got.map(o=>`<div class="gift"><span class="gi"><svg viewBox="0 0 60 60">${ORN_ICON[o.k]}</svg></span><span><b>${o.season?`${SEASON_KO[o.season]} 한정 선물`:'도장 선물'}</b>${josa(o.n,'을','를')} 창가에 두었어요</span></div>`).join('');
+function giftLine(got){if(got&&got.length)return got.map(o=>`<div class="gift"><span class="gi"><svg viewBox="0 0 60 60">${ORN_ICON[o.k]}</svg></span><span><b>${o.event?`${o.event} 선물`:o.season?`${SEASON_KO[o.season]} 한정 선물`:'도장 선물'}</b>${josa(o.n,'을','를')} 창가에 두었어요</span></div>`).join('');
   const ng=nextGift();return ng?`<p class="dg">도장 ${ng.left}개를 더 모으면 ${josa(ng.o.n,'이','가')} 찾아와요</p>`:`<p class="dg">도장 ${S.stamp.n}개를 모았어요</p>`}
 const WD=['일','월','화','수','목','금','토'];
 function showDaily(st,then){const d=new Date(),el=document.createElement('div');el.id='daily';
-  el.innerHTML=`<div class="dc"><p class="dd">${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일 · 창가 도장 ${st.n}번째</p><p class="dl">${dayLine()}</p>${stampRow(st.n,true)}${giftLine(st.got)}<button type="button" class="big">오늘도 천천히</button></div>`;
+  el.innerHTML=`<div class="dc"><p class="dd">${d.getMonth()+1}월 ${d.getDate()}일 ${WD[d.getDay()]}요일 · 창가 도장 ${st.n}번째</p><p class="dl">${dayLine()}</p>${eventLine()}${stampRow(st.n,true)}${giftLine(st.got)}<button type="button" class="big">오늘도 천천히</button></div>`;
   document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));setTimeout(()=>{sfx('plant')},650);if(st.got.length){applyOrn();setTimeout(()=>sfx('chime'),1300)}
   const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),600);save();then&&then()};el.querySelector('button').addEventListener('click',()=>{audio();sfx('tap');close()});el.addEventListener('click',e=>{if(e.target===el)close()})}
 function dailyCheck(then){const st=stampToday();if(st){save();showDaily(st,then);return true}return false}
 // small things row inside the decorating sheet
 function ornRow(){const n=(S.stamp&&S.stamp.n)||0,cur=realSeason();return`<h3>작은 소품 <span style="font-weight:500">· 창가 도장 ${n}개</span></h3><div class="opts">${ORN_ALL.map(o=>{const has=S.orn&&S.orn[o.k],lock=!has;
-    const note=has?(S.orn[o.k]===1?'놓여 있어요':'치워 뒀어요'):o.season?(o.season===cur?'도장 2개부터':`${SEASON_KO[o.season]}에 만나요`):`도장 ${o.at}개`;
-    return`<button class="op ${lock?'locked':''}" type="button" data-orn="${o.k}" aria-pressed="${S.orn&&S.orn[o.k]===1}" ${lock?'aria-disabled="true"':''}><span class="sw" style="background:${o.season?'#f3ece2':'rgba(255,255,255,.5)'}"><svg viewBox="0 0 60 60">${ORN_ICON[o.k]}</svg></span>${o.n}<span class="lk">${note}</span></button>`}).join('')}</div>`}
-$('shB').addEventListener('click',e=>{const b=e.target.closest('[data-orn]');if(!b)return;const k=b.dataset.orn;if(!S.orn||!S.orn[k]){const o=ORN_ALL.find(x=>x.k===k);say(o.season?`${SEASON_KO[o.season]}에 창가 도장을 찍으면 받을 수 있어요.`:`창가 도장 ${o.at}개를 모으면 받을 수 있어요.`);return}
+    const note=has?(S.orn[o.k]===1?'놓여 있어요':'치워 뒀어요'):o.event?`${o.event}에 만나요`:o.season?(o.season===cur?'도장 2개부터':`${SEASON_KO[o.season]}에 만나요`):`도장 ${o.at}개`;
+    return`<button class="op ${lock?'locked':''}" type="button" data-orn="${o.k}" aria-pressed="${S.orn&&S.orn[o.k]===1}" ${lock?'aria-disabled="true"':''}><span class="sw" style="background:${o.event?'#f6e6e2':o.season?'#f3ece2':'rgba(255,255,255,.5)'}"><svg viewBox="0 0 60 60">${ORN_ICON[o.k]}</svg></span>${o.n}<span class="lk">${note}</span></button>`}).join('')}</div>`}
+$('shB').addEventListener('click',e=>{const b=e.target.closest('[data-orn]');if(!b)return;const k=b.dataset.orn;if(!S.orn||!S.orn[k]){const o=ORN_ALL.find(x=>x.k===k);say(o.event?`${o.event}에 창가 도장을 찍으면 받을 수 있어요.`:o.season?`${SEASON_KO[o.season]}에 창가 도장을 찍으면 받을 수 있어요.`:`창가 도장 ${o.at}개를 모으면 받을 수 있어요.`);return}
   S.orn[k]=S.orn[k]===1?2:1;applyOrn();save();sfx('tap');openDeco(true)});
 // kind words now and then, never while you are busy
 let idleT=0;['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{idleT=0},{passive:true}));
@@ -1907,15 +2033,15 @@ function task(k){const T0=todayTasks();if(!T0.list.includes(k)||T0.done[k])retur
   const n=Object.keys(T0.done).length;if(n===T0.list.length&&!T0.bonus){T0.bonus=true;setTimeout(()=>{addSun(5);say('오늘의 작은 일을 다 했어요. 이걸로 충분해요.',5000)},1400)}else if(k!=='talk')say(`오늘의 작은 일 ‘${TASKS[k]}’ · 햇살 5`,2600);save()}
 function todo(){let b=$('todo');if(!b){b=document.createElement('button');b.type='button';b.id='todo';$('brand').appendChild(b);b.addEventListener('click',()=>{audio();sfx('tap');sheetOpen==='todo'?closeSheet():openTodo()})}
   const T0=todayTasks(),n=Object.keys(T0.done).length;b.innerHTML=`${SUN_IC}<b>${S.sun||0}</b><i></i><span>${n>=T0.list.length?'오늘 할 일 끝':`오늘의 작은 일 ${n}/${T0.list.length}`}</span>`;b.classList.toggle('done',n>=T0.list.length)}
-function openTodo(){const T0=todayTasks();openSheet('todo','오늘의 작은 일',`<p class="sub">하나만 해도 괜찮아요. 하면 햇살이 모이고, 햇살로 새 화분을 들일 수 있어요.</p>
+function openTodo(){const T0=todayTasks();openSheet('todo','오늘의 작은 일',`${eventLine()}<p class="sub">하나만 해도 괜찮아요. 하면 햇살이 모이고, 햇살로 새 화분을 들일 수 있어요.</p>
   <ul class="todo">${T0.list.map(k=>`<li class="${T0.done[k]?'ok':''}"><i>${T0.done[k]?'✓':''}</i><span>${TASKS[k]}</span><b>${SUN_IC}5</b></li>`).join('')}<li class="${T0.bonus?'ok':''}"><i>${T0.bonus?'✓':''}</i><span>세 가지 모두</span><b>${SUN_IC}5</b></li></ul>
-  ${shopRow()}`,true)}
+  ${shopRow()}${decoShopRow()}`,true)}
 function shopRow(){return`<h3>화분 가게 <span style="font-weight:500">· 햇살 ${S.sun||0}</span></h3><div class="opts">${SHOP.map(o=>{const has=S.shop&&S.shop[o.k];return`<button class="op ${has?'':'locked2'}" type="button" data-shop="${o.k}"><span class="sw" style="background:${potSwatch(o.k)}"></span>${o.n}<span class="lk">${has?'들였어요':`햇살 ${o.price}`}</span></button>`}).join('')}</div>`}
 $('shB').addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const o=SHOP.find(x=>x.k===b.dataset.shop);S.shop=S.shop||{};
   if(S.shop[o.k]){say('화분을 누르고 분갈이에서 고를 수 있어요.');return}
   if((S.sun||0)<o.price){say(`햇살이 ${o.price-(S.sun||0)}개 더 필요해요. 오늘의 작은 일을 하면 모여요.`);return}
   S.sun-=o.price;S.shop[o.k]=1;sfx('chime');buzz([10,30,10]);say(`${josa(o.n,'을','를')} 들였어요. 화분을 누르고 분갈이에서 바꿀 수 있어요.`,5200);logE(`${o.n} 화분을 들였어요`);save();todo();sheetOpen==='todo'?openTodo():openDeco(true)});
-$('shB').addEventListener('click',e=>{if(e.target.closest('[data-dk]'))task('deco')});
+$('shB').addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(b&&!b.classList.contains('locked2'))task('deco')});
 // pots: bought ones join the list, shown as swatches
 const _potOptsUnused=i=>POTFOR[SPOTS[i].kind].filter(k=>(!SHOP.some(o=>o.k===k)||(S.shop&&S.shop[k]))&&(k!=='long'||!S.slots[i].p||['basil','arugula','lettuce','mint','strawberry','chamomile','pansy'].includes(S.slots[i].p.sp)));
 potSeg=function(i){return`<div class="opts potop" role="group" aria-label="화분 고르기">${potOpts(i).map(k=>`<button class="op" type="button" data-pot="${k}" aria-pressed="${S.slots[i].pot===k}"><span class="sw" style="background:${k==='basket'?'#c9a477':potSwatch(k)}"></span>${POTS[k].n}</button>`).join('')}</div>`};
@@ -1926,6 +2052,61 @@ potSeg=function(i){return`<div class="opts potop" role="group" aria-label="화�
 {const st=stampToday;stampToday=function(){const r=st();if(r){S.sun=(S.sun||0)+5;setTimeout(todo,50)}return r}}
 // words you've said, kept in the records
 function wordsHTML(){const w=(S.words||[]).slice(0,12);return`<h3>건넨 말</h3>${w.length?`<ul class="words">${w.map(o=>`<li><q>${esc(o.x)}</q><span>${SP[o.sp]?SP[o.sp].n:''}에게 · ${new Date(o.t).getMonth()+1}.${new Date(o.t).getDate()}</span></li>`).join('')}</ul>`:'<div class="empty">화분을 누르고 ‘말 걸기’를 해 보세요. 건넨 말이 여기에 모여요.</div>'}`}
+
+/* ---------- garden level, event days, the sparrow's letters, sunlight shop for the room, gentle notifications ---------- */
+// level: care adds up quietly
+function xpInit(){if(S.xp==null){S.xp=(S.care?S.care.length*10:0)+(S.hv||0)*5+((S.stamp&&S.stamp.n)||0)*5;S.lvSeen=lvl()}if(S.lvSeen==null)S.lvSeen=lvl();if(lvl()>S.lvSeen)setTimeout(()=>gainXp(0),2500)}
+const lvQ=[];
+function gainXp(n){S.xp=(S.xp||0)+n;const L=lvl();if(L>(S.lvSeen||1)){for(let l=(S.lvSeen||1)+1;l<=L;l++){lvQ.push(l);if(l>=6)S.sun=(S.sun||0)+[0,0,0,0,0,0,30,40,50,60][l]}S.lvSeen=L;applyLevel();save();todo();chips();showLv()}}
+function showLv(){if(!lvQ.length)return;if($('daily')||$('letter')||!S.welcomed){setTimeout(showLv,1500);return}const L=lvQ.shift();const el=document.createElement('div');el.id='daily';el.className='lvc';
+  const pct=L>=LV.length-1?100:Math.round(((S.xp-LV[L])/(LV[L+1]-LV[L]))*100);
+  el.innerHTML=`<div class="dc"><p class="dd">창가 레벨 ${L}</p><p class="dl">창가가 한 뼘 자랐어요<br><em>${LV_N[L]}</em></p><div class="lvbar"><i style="width:${Math.max(4,pct)}%"></i></div><p class="dg">${LV_GIFT[L]||'새 화분 자리를 기다려 주세요'}</p><button type="button" class="big">좋아요</button></div>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));setTimeout(()=>sfx('chime'),500);logE(`창가가 Lv.${L} ${LV_N[L]}이 되었어요`);
+  const close=()=>{el.classList.remove('on');setTimeout(()=>{el.remove();showLv()},600)};el.querySelector('button').addEventListener('click',()=>{audio();sfx('tap');close()});el.addEventListener('click',e=>{if(e.target===el)close()})}
+function lvCard(){const L=lvl(),last=L>=LV.length-1,pct=last?100:Math.round(((S.xp-LV[L])/(LV[L+1]-LV[L]))*100),nx=SPOTS.find(s=>s.lv&&s.lv>L);
+  return`<div class="lvbox"><div class="lvh"><b>Lv.${L}</b><span>${LV_N[L]}</span></div><div class="lvbar"><i style="width:${Math.max(3,pct)}%"></i></div><p class="dg">${last?'정원이 다 자랐어요. 오래 함께해 줘서 고마워요.':`돌볼수록 창가가 자라요${nx?` · Lv.${nx.lv}에 ${nx.label}`:''}`}</p></div>`}
+{const mc=markCare;markCare=function(){const k=dkey(),n=!S.care.includes(k);mc();if(n)gainXp(10)}}
+{const h=harvest;harvest=function(){const r=S.view>=0&&ready(S.slots[S.view].p);h();if(r)gainXp(5)}}
+{const t=task;task=function(k){const T0=todayTasks(),was=T0.done[k];t(k);if(T0.list.includes(k)&&!was&&T0.done[k])gainXp(3)}}
+{const sp=speak;speak=function(x){const d=dkey(),first=S.talkXp!==d;sp(x);if(first){S.talkXp=d;gainXp(2)}}}
+{const mk=make;make=function(k){const a=Object.values(S.made).reduce((x,y)=>x+y,0);mk(k);if(Object.values(S.made).reduce((x,y)=>x+y,0)>a)gainXp(5)}}
+// events: a little banner, a keepsake, the sky changes
+function eventLine(){const e=eventNow();return e?`<p class="ev"><b>${e.n}</b>${e.line}</p>`:''}
+{const st=stampToday;stampToday=function(){const r=st();if(r){gainXpLater=5;const e=eventNow();if(e&&!S.orn[e.orn]){S.orn[e.orn]=1;const o=ORN_ALL.find(x=>x.k===e.orn);r.got.push(o);logE(`${e.n} 선물로 ${josa(o.n,'을','를')} 받았어요`)}}return r}}
+let gainXpLater=0;setInterval(()=>{if(gainXpLater&&S.welcomed&&!$('daily')){const n=gainXpLater;gainXpLater=0;gainXp(n)}},1200);
+{const as=applySeason;applySeason=function(){as();const e=eventNow();if(e&&e.part)setParticles(e.part)}}
+// letters from the sparrow
+{const mg=meetGuest;meetGuest=function(k){const first=!(S.guestDay&&S.guestDay[k]===dkey());mg(k);if(k!=='sparrow'||!first||S.letterPend||S.letterDay===dkey())return;
+  const since=S.letterLast?(Date.now()-S.letterLast)/864e5:9;if(Math.random()<.5||since>=3){S.letterPend=1;S.letterDay=dkey();letterG.visible=true;save();setTimeout(()=>{if(S.view<0)say('참새가 창턱에 쪽지를 두고 갔어요. 눌러서 열어 봐요.',6000)},2600)}}}
+const letterHit=new T.Mesh(new T.BoxGeometry(.22,.12,.18),new T.MeshBasicMaterial({visible:false}));letterG.add(letterHit);
+{const tp=tap;tap=function(e){if(letterG.visible&&!sheetOpen){ray.setFromCamera(new T.Vector2(e.clientX/W*2-1,-(e.clientY/Hh)*2+1),cam);if(ray.intersectObject(letterHit,false).length){openLetter();return}}tp(e)}}
+function openLetter(){S.letters=S.letters||[];const have=new Set(S.letters.map(l=>l.i));let pool=LETTERS.map((_,i)=>i).filter(i=>!have.has(i));if(!pool.length)pool=LETTERS.map((_,i)=>i);
+  const i=pool[Math.floor(Math.random()*pool.length)];S.letters.unshift({i,t:Date.now()});S.letterPend=0;S.letterLast=Date.now();letterG.visible=false;logE('참새의 쪽지를 받았어요');save();audio();sfx('chime');
+  const d=new Date(),el=document.createElement('div');el.id='letter';el.innerHTML=`<div class="lp"><p class="ld">${d.getMonth()+1}월 ${d.getDate()}일</p><p class="lt">${LETTERS[i]}</p><p class="ls">— 창밖의 참새</p><p class="lc">편지함에 ${S.letters.length}통 · 성장 기록에서 다시 볼 수 있어요</p><button type="button" class="big">잘 받았어요</button></div>`;
+  document.body.appendChild(el);requestAnimationFrame(()=>el.classList.add('on'));
+  const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),600)};el.querySelector('button').addEventListener('click',()=>{sfx('tap');close()});el.addEventListener('click',e=>{if(e.target===el)close()})}
+function lettersHTML(){const L=S.letters||[];return`<h3>편지함 <span style="font-weight:500">· ${L.length}/${LETTERS.length}통</span></h3>${L.length?`<ul class="letters">${L.slice(0,40).map(l=>{const d=new Date(l.t);return`<li><p>${LETTERS[l.i]}</p><time>${d.getMonth()+1}.${d.getDate()} · 창밖의 참새</time></li>`}).join('')}</ul>`:'<div class="empty">참새가 들르는 아침이면 가끔 창턱에 쪽지가 놓여 있어요.</div>'}`}
+// sunlight shop for curtains and views
+function buyDeco(k,o){S.shop=S.shop||{};if((S.sun||0)<o[3]){say(`햇살이 ${o[3]-(S.sun||0)}개 더 필요해요. 오늘의 작은 일을 하면 모여요.`);return}
+  S.sun-=o[3];S.shop[k+':'+o[0]]=1;S.deco[k]=o[0];applyDeco();if(k==='view')applyTime();sfx('chime');buzz([10,30,10]);say(`${josa(o[1],'을','를')} 들였어요.`,4200);logE(`${o[1]}${k==='view'?' 풍경':' 커튼'}을 들였어요`);task('deco');save();todo();sheetOpen==='todo'?openTodo():openDeco(true)}
+const decoShopRow=()=>{const items=[...DECO.view.o.filter(o=>o[3]).map(o=>['view',o]),...DECO.curtain.o.filter(o=>o[3]).map(o=>['curtain',o])];
+  return`<h3>창가 가게 <span style="font-weight:500">· 풍경과 커튼</span></h3><div class="opts">${items.map(([k,o])=>{const has=!decoLocked(k,o);return`<button class="op ${has?'':'locked2'}" type="button" data-dk="${k}:${o[0]}" aria-pressed="${S.deco[k]===o[0]}"><span class="sw" style="background:${o[2]}"></span>${o[1]}<span class="lk">${has?(S.deco[k]===o[0]?'쓰는 중':'들였어요'):`햇살 ${o[3]}`}</span></button>`}).join('')}</div>`};
+// level badge on the little pill
+{const td=todo;todo=function(){td();const b=$('todo');if(!b)return;let l=b.querySelector('.lvb');if(!l){l=document.createElement('em');l.className='lvb';b.prepend(l)}l.textContent='Lv.'+lvl()}}
+// gentle notifications while the app sits in the background
+const canNote=()=>{try{return'Notification'in window&&Notification.permission==='granted'}catch(e){return false}};
+let swReg=null;try{if('serviceWorker'in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}catch(e){}
+function note(body){try{const o={body,icon:'icon-192.png',badge:'icon-192.png',tag:'garden',lang:'ko'};if(swReg&&swReg.showNotification)swReg.showNotification('창가의 시간',o);else new Notification('창가의 시간',o);S.noteT=Date.now();save()}catch(e){}}
+function noteCheck(){if(!S.notify||!document.hidden||!canNote())return;const h=new Date().getHours();if(h<8||h>=22)return;if(S.noteT&&Date.now()-S.noteT<3*36e5)return;
+  sim((Date.now()-S.last)/864e5);S.last=Date.now();const ps=S.slots.map(s=>s.p).filter(Boolean);
+  const dry=ps.find(p=>thirsty(p));if(dry){note(`${josa(SP[dry.sp].n,'이','가')} 목말라 보여요. 물 한 잔 줄까요?`);return}
+  const rd=ps.find(p=>ready(p));if(rd){note(`${josa(SP[rd.sp].n,'을','를')} 거둘 수 있어요.`);return}
+  for(const p of ps){const st=stageName(p);if(st&&p.noteStage!==st){const had=p.noteStage!=null;p.noteStage=st;if(had){note(`${SP[p.sp].n}${isFoliage(p.sp)?'에 새잎이 났어요':' 잎이 하나 더 났어요'}. 잠깐 보러 올래요?`);return}}}
+  if(S.letterPend&&!S.letterNoted){S.letterNoted=1;note('참새가 창턱에 쪽지를 두고 갔어요.')}}
+setInterval(noteCheck,5*60e3);document.addEventListener('visibilitychange',()=>{if(document.hidden){S.slots.forEach(s=>{if(s.p&&s.p.noteStage==null)s.p.noteStage=stageName(s.p)});S.letterNoted=0}});
+$('shB').addEventListener('click',e=>{const b=e.target.closest('[data-set="notify"]');if(!b)return;if(!S.notify)return;
+  try{if(!('Notification'in window)){S.notify=false;save();openSettings();say('이 브라우저에서는 알림을 쓸 수 없어요. 앱으로 설치하면 쓸 수 있어요.');return}
+    Notification.requestPermission().then(p=>{if(p!=='granted'){S.notify=false;save();if(sheetOpen==='set')openSettings();say('알림이 꺼져 있어요. 브라우저 설정에서 허용하면 알려 드릴게요.')}else say('물이 필요하거나 거둘 때가 되면 살짝 알려 드릴게요. 밤에는 조용히 있을게요.',5200)}).catch(()=>{S.notify=false;save()})}catch(err){S.notify=false;save()}});
 
 /* ---------- loop ---------- */
 const clock={t:0};let lastT=performance.now(),acc=0,timeAcc=0,saveAcc=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1969,7 +2150,7 @@ function tick(){sim((Date.now()-S.last)/864e5);S.last=Date.now();let built=0;
 const start=()=>{let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!saved){try{saved=migrate(JSON.parse(localStorage.getItem(OLD)))}catch(e){}}else saved=migrate(saved);
   if(saved)S=saved;try{ALBUM=JSON.parse(localStorage.getItem(AKEY))||[]}catch(e){ALBUM=[]}
-  const away=(Date.now()-S.last)/864e5;S.view=-1;
+  const away=(Date.now()-S.last)/864e5;S.view=-1;xpInit();applyLevel();letterG.visible=!!S.letterPend;
   S.slots.forEach(sl=>{if(sl.p){sl.p.snaps=sl.p.snaps||[];if(sl.p.seed==null)sl.p.seed=Math.floor(Math.random()*1e5)}});
   sim(away);S.last=Date.now();
   applyDeco();applyTime();header();applyOrn();todo();
