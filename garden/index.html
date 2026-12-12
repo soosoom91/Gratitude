@@ -317,6 +317,10 @@ body.gaming #panel,body.gaming #chips,body.gaming #nav,body.gaming #back,body.ga
 #game canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 #game.wipe{background:linear-gradient(rgba(20,26,34,.25),rgba(20,26,34,0) 30%,rgba(20,26,34,0) 70%,rgba(20,26,34,.3))}
 #game .wbar{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 128px);width:160px;height:6px;margin-left:-80px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden;pointer-events:none}#game .wbar i{display:block;width:0;height:100%;background:#fff;transition:width .3s}
+
+#todo .tdots{display:inline-flex;gap:4px;align-items:center}#todo .tdots s{width:7px;height:7px;border-radius:50%;background:rgba(120,130,100,.22);text-decoration:none}#todo .tdots s.on{background:#8fa872}
+#msg{top:calc(max(18px,env(safe-area-inset-top)) + 122px)}
+body:has(#brand[hidden]) #msg{top:calc(max(18px,env(safe-area-inset-top)) + 64px)}
 </style>
 </head>
 <body>
@@ -2055,16 +2059,16 @@ function todayTasks(){const k=dkey();if(S.tasks&&S.tasks.d===k)return S.tasks;co
   S.tasks={d:k,list,done:{},bonus:false};return S.tasks}
 function addSun(n,why){S.sun=(S.sun||0)+n;todo();const el=document.createElement('span');el.className='sunpop';el.textContent=`+${n}`;const t=$('todo');if(t){t.appendChild(el);setTimeout(()=>el.remove(),1600)}}
 function task(k){const T0=todayTasks();if(!T0.list.includes(k)||T0.done[k])return;T0.done[k]=1;addSun(5);setTimeout(()=>{sfx('chime')},200);
-  const n=Object.keys(T0.done).length;if(n===T0.list.length&&!T0.bonus){T0.bonus=true;setTimeout(()=>{addSun(5);say('오늘의 작은 일을 다 했어요. 이걸로 충분해요.',5000)},1400)}else if(k!=='talk')say(`오늘의 작은 일 ‘${TASKS[k]}’ · 햇살 5`,2600);save()}
+  const n=Object.keys(T0.done).length;if(n===T0.list.length&&!T0.bonus){T0.bonus=true;setTimeout(()=>{addSun(5);say('오늘의 작은 돌봄을 다 했어요. 이걸로 충분해요.',5000)},1400)}else if(k!=='talk')say(`‘${TASKS[k]}’ 했어요 · 햇살 5`,2600);save()}
 function todo(){let b=$('todo');if(!b){b=document.createElement('button');b.type='button';b.id='todo';$('brand').appendChild(b);b.addEventListener('click',()=>{audio();sfx('tap');sheetOpen==='todo'?closeSheet():openTodo()})}
-  const T0=todayTasks(),n=Object.keys(T0.done).length;b.innerHTML=`${SUN_IC}<b>${S.sun||0}</b><i></i><span>${n>=T0.list.length?'오늘 할 일 끝':`오늘의 작은 일 ${n}/${T0.list.length}`}</span>`;b.classList.toggle('done',n>=T0.list.length)}
-function openTodo(){const T0=todayTasks();openSheet('todo','오늘의 작은 일',`${eventLine()}<p class="sub">하나만 해도 괜찮아요. 하면 햇살이 모이고, 햇살로 새 화분을 들일 수 있어요.</p>
+  const T0=todayTasks(),n=Object.keys(T0.done).length;const all=n>=T0.list.length;b.innerHTML=`${SUN_IC}<b>${S.sun||0}</b><i></i><span class="tdots">${T0.list.map((_,k)=>`<s class="${k<n?'on':''}"></s>`).join('')}</span>`;b.setAttribute('aria-label',`햇살 ${S.sun||0} · 오늘의 작은 돌봄 ${n}/${T0.list.length}`);b.classList.toggle('done',n>=T0.list.length)}
+function openTodo(){const T0=todayTasks();openSheet('todo','오늘의 작은 돌봄',`${eventLine()}<p class="sub">안 해도 괜찮아요. 하고 싶은 것만 골라요. 하면 햇살이 모이고, 햇살로 새 화분을 들일 수 있어요.</p>
   <ul class="todo">${T0.list.map(k=>`<li class="${T0.done[k]?'ok':''}"><i>${T0.done[k]?'✓':''}</i><span>${TASKS[k]}</span><b>${SUN_IC}5</b></li>`).join('')}<li class="${T0.bonus?'ok':''}"><i>${T0.bonus?'✓':''}</i><span>세 가지 모두</span><b>${SUN_IC}5</b></li></ul>
   ${gamesRow()}${shopRow()}${decoShopRow()}`,true)}
 function shopRow(){return`<h3>화분 가게 <span style="font-weight:500">· 햇살 ${S.sun||0}</span></h3><div class="opts">${SHOP.map(o=>{const has=S.shop&&S.shop[o.k];return`<button class="op ${has?'':'locked2'}" type="button" data-shop="${o.k}"><span class="sw" style="background:${potSwatch(o.k)}"></span>${o.n}<span class="lk">${has?'들였어요':`햇살 ${o.price}`}</span></button>`}).join('')}</div>`}
 $('shB').addEventListener('click',e=>{const b=e.target.closest('[data-shop]');if(!b)return;const o=SHOP.find(x=>x.k===b.dataset.shop);S.shop=S.shop||{};
   if(S.shop[o.k]){say('화분을 누르고 분갈이에서 고를 수 있어요.');return}
-  if((S.sun||0)<o.price){say(`햇살이 ${o.price-(S.sun||0)}개 더 필요해요. 오늘의 작은 일을 하면 모여요.`);return}
+  if((S.sun||0)<o.price){say(`햇살이 ${o.price-(S.sun||0)}개 더 필요해요. 작은 돌봄을 하면 조금씩 모여요.`);return}
   S.sun-=o.price;S.shop[o.k]=1;sfx('chime');buzz([10,30,10]);say(`${josa(o.n,'을','를')} 들였어요. 화분을 누르고 분갈이에서 바꿀 수 있어요.`,5200);logE(`${o.n} 화분을 들였어요`);save();todo();sheetOpen==='todo'?openTodo():openDeco(true)});
 $('shB').addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(b&&!b.classList.contains('locked2'))task('deco')});
 // pots: bought ones join the list, shown as swatches
@@ -2112,7 +2116,7 @@ function openLetter(){S.letters=S.letters||[];const have=new Set(S.letters.map(l
   const close=()=>{el.classList.remove('on');setTimeout(()=>el.remove(),600)};el.querySelector('button').addEventListener('click',()=>{sfx('tap');close()});el.addEventListener('click',e=>{if(e.target===el)close()})}
 function lettersHTML(){const L=S.letters||[];return`<h3>편지함 <span style="font-weight:500">· ${L.length}/${LETTERS.length}통</span></h3>${L.length?`<ul class="letters">${L.slice(0,40).map(l=>{const d=new Date(l.t);return`<li><p>${LETTERS[l.i]}</p><time>${d.getMonth()+1}.${d.getDate()} · 창밖의 참새</time></li>`}).join('')}</ul>`:'<div class="empty">참새가 들르는 아침이면 가끔 창턱에 쪽지가 놓여 있어요.</div>'}`}
 // sunlight shop for curtains and views
-function buyDeco(k,o){S.shop=S.shop||{};if((S.sun||0)<o[3]){say(`햇살이 ${o[3]-(S.sun||0)}개 더 필요해요. 오늘의 작은 일을 하면 모여요.`);return}
+function buyDeco(k,o){S.shop=S.shop||{};if((S.sun||0)<o[3]){say(`햇살이 ${o[3]-(S.sun||0)}개 더 필요해요. 작은 돌봄을 하면 조금씩 모여요.`);return}
   S.sun-=o[3];S.shop[k+':'+o[0]]=1;S.deco[k]=o[0];applyDeco();if(k==='view')applyTime();sfx('chime');buzz([10,30,10]);say(`${josa(o[1],'을','를')} 들였어요.`,4200);logE(`${o[1]}${k==='view'?' 풍경':' 커튼'}을 들였어요`);task('deco');save();todo();sheetOpen==='todo'?openTodo():openDeco(true)}
 const decoShopRow=()=>{const items=[...DECO.view.o.filter(o=>o[3]).map(o=>['view',o]),...DECO.curtain.o.filter(o=>o[3]).map(o=>['curtain',o])];
   return`<h3>창가 가게 <span style="font-weight:500">· 풍경과 커튼</span></h3><div class="opts">${items.map(([k,o])=>{const has=!decoLocked(k,o);return`<button class="op ${has?'':'locked2'}" type="button" data-dk="${k}:${o[0]}" aria-pressed="${S.deco[k]===o[0]}"><span class="sw" style="background:${o[2]}"></span>${o[1]}<span class="lk">${has?(S.deco[k]===o[0]?'쓰는 중':'들였어요'):`햇살 ${o[3]}`}</span></button>`}).join('')}</div>`};
